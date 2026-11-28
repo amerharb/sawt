@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-0.57.0-blue.svg)](https://github.com/amerharb/week)
+[![Version](https://img.shields.io/badge/version-0.58.0-blue.svg)](https://github.com/amerharb/week)
 # Week
 
 Small react project that draws the year as one line — the seasons, the months,

@@ -9,6 +9,16 @@ Each app also keeps its own `CHANGELOG.md`, covering the years it spent as a
 separate repository up to 0.17.0. Those files are frozen — everything from
 0.18.0 onwards is recorded here.
 
+## [0.58.0] (unreleased)
+<!--
+Deployment pendings and open questions: 0.57.0's, below, carried as they
+stand. 0.57.0 was merged on 2026-11-15 with its section still a draft, so
+its release notes are still to write.
+
+In this version so far:
+-->
+
+
 ## [0.57.0] (unreleased)
 <!--
 Deployment pendings, if still open by release time:
