@@ -240,9 +240,11 @@ browser, and the note under the thanks says so.
 ## Bringing a country out of beta
 
 A country added in bulk arrives with a recording and its names, and nothing else —
-`beta: true` keeps it out of production until it has been worked through. **The
-list is empty as of 0.41.0**, every country having been through these steps, but
-the next bulk import will fill it again. Seven steps, in this order, because each
+`beta: true` keeps it out of production until it has been worked through. **Ten
+countries are in it as of 0.58.0**: El Salvador, Guatemala, Haiti, Honduras,
+Malta, Moldova, Myanmar, Panama, San Marino and Tonga. Each has been taken
+through these steps and waits on a listen before its flag comes down. Seven
+steps, in this order, because each
 one settles a question the next depends on:
 
 1. **A reference recording** — Wikipedia, the Commons category for the anthem,
@@ -492,4 +494,24 @@ using them and has to travel with the app:
   voice and piano, from [IMSLP](https://imslp.org/wiki/Salve,_Oh_Patria_(Neumane,_Antonio)),
   public domain, read with the help of the sheet music on
   [nationalanthems.info](https://nationalanthems.info/ec.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); transposed to F
+
+- 🎺 Tonga — "Ko e fasi ʻo e tuʻi ʻo e ʻOtu Tonga", arranged and rendered by
+  Keith Terrett (2022), from [nationalanthems.info](https://nationalanthems.info/to.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); trimmed and mixed
+  down to mono for the app
+- 🎺 San Marino — the recording on
+  [nationalanthems.info](https://nationalanthems.info/sm.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), a rendering whose
+  page names no maker; trimmed and mixed down to mono for the app
+- 🎼 El Salvador — the rhythms and the interlude checked against the sheet
+  music on [nationalanthems.info](https://nationalanthems.info/sv.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 🎼 Moldova — the melody transcribed from the sheet music on
+  [nationalanthems.info](https://nationalanthems.info/md.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 🎼 Myanmar — the voice line printed by the Embassy of Myanmar in Washington,
+  from [Commons](https://commons.wikimedia.org/wiki/File:%27Gaba_Ma_Kyei%27_sheet_music.jpg),
+  public domain in the United States; checked against the sheet music on
+  [nationalanthems.info](https://nationalanthems.info/mm.htm),
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); transposed to F

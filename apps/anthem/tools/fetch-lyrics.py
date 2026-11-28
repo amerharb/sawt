@@ -196,6 +196,22 @@ SOURCES = {
 		'expect_lines': 8,
 		'pd': 'words Bjørnstjerne Bjørnson, died 1910; music Rikard Nordraak, died 1866',
 	},
+	'ht': {
+		'lang': 'fr',
+		'wiki': 'en',
+		# the English article carries the official French as its first <poem>,
+		# all five stanzas of eight lines
+		'site': 'wikipedia',
+		'page': 'La Dessalinienne',
+		'poem': 0,
+		# the anthem is ordinarily sung as its first stanza, as the band plays it
+		# once; a longer performance adds the fifth. The constitution names the
+		# anthem but sets no stanza count
+		'take': [[1, 8]],
+		'stanzas': 1,
+		'expect_lines': 8,
+		'pd': 'words Justin Lhérisson, died 1907; music Nicolas Geffrard, died 1930',
+	},
 	'ir': {
 		'lang': 'fa',
 		'wiki': 'en',
@@ -369,6 +385,25 @@ SOURCES = {
 		'pd': ('words and music Wage Rudolf Supratman, died 1938 — the same man '
 		       'wrote both, so one death year settles the whole anthem. Published '
 		       '1928, which puts it out in the United States as well'),
+	},
+	'to': {
+		'lang': 'to',
+		# multilingual Wikisource, wikisource.org, which answers on www. too. Its
+		# <poem> has the words in modern spelling as two quatrains, one straight
+		# apostrophe among the ʻ; the English article's has them as {{okina}}
+		# templates, which the reader below would cut lines at. The anthem is
+		# the one eight-line stanza of Schedule 1 of the National Anthem of
+		# Tonga Act (Act 25 of 1973, Cap. 60), so `take` joins the two. The file
+		# on disk is the act's text as the 1988 revised edition sets it, its
+		# apostrophes written ʻ — shaped by hand, like Puerto Rico's, so this
+		# refuses to overwrite it
+		'wiki': 'www',
+		'page': 'Ko e fasi ʻo e tuʻi ʻo e ʻOtu Tonga',
+		'poem': 0,
+		'take': [[1, 8]],
+		'stanzas': 1,
+		'expect_lines': 8,
+		'pd': 'words Prince ʻUelingatoni Ngū Tupoumālohi, died 1885; music Karl Gustavus Schmitt, died 1900',
 	},
 	'au': {
 		'lang': 'en',
@@ -617,6 +652,23 @@ SOURCES = {
 		'expect_lines': 4,
 		'pd': 'words Andrei Mureșanu, died 1863; music Anton Pann, died 1854',
 	},
+	'md': {
+		'lang': 'ro',
+		'wiki': 'ro',
+		# the anthem law (571-XIII of 22 July 1995) takes stanzas 1, 2, 5, 8 and 12
+		# of Mateevici's twelve, its Annex 1 printing the five in î spelling. The
+		# Romanian article's <poem> has all twelve in the law's order and words
+		# ("Care-o plîng", "Răsări-va"), the five in bold; Wikisource sets the
+		# poem as four 12-line blocks in another order, in â spelling, with "Care
+		# o plâng" and "Răsări-vă". `take` keeps the law's five
+		'site': 'wikipedia',
+		'page': 'Limba noastră',
+		'poem': 0,
+		'take': [[1, 4], [5, 8], [17, 20], [29, 32], [45, 48]],
+		'stanzas': 5,
+		'expect_lines': 4,
+		'pd': 'words Alexei Mateevici, died 1917; music Alexandru Cristea, died 1942',
+	},
 	'pr': {
 		'lang': 'es',
 		'wiki': 'en',
@@ -789,6 +841,22 @@ SOURCES = {
 		'expect_lines': 4,
 		'pd': 'words and music Perucho Figueredo, executed 1870',
 	},
+	'pa': {
+		'lang': 'es',
+		'wiki': 'en',
+		# the chorus and the first stanza, which is what is sung. The English
+		# article's first <poem> holds the chorus under a 'Coro:' label, then
+		# two stanzas numbered I and II, each two quatrains. `take` keeps the
+		# chorus once and stanza I. (The Spanish article "Himno Istmeño" is the
+		# older hymn to other words, "Del Istmo el Acta Santa".)
+		'site': 'wikipedia',
+		'page': 'Himno Istmeño',
+		'poem': 0,
+		'take': [[2, 5], [7, 10], [11, 14]],
+		'stanzas': 3,
+		'expect_lines': 4,
+		'pd': 'words Jerónimo de la Ossa, died 1907; music Santos Jorge, died 1941',
+	},
 	've': {
 		'lang': 'es',
 		'wiki': 'es',
@@ -855,6 +923,56 @@ SOURCES = {
 		'take': [[8, 15], [44, 47]],
 		'stanzas': 2,
 		'pd': 'words José Ignacio de Sanjinés, died 1864; music Leopoldo Benedetto Vincenti, died 1914',
+	},
+	'sv': {
+		'lang': 'es',
+		'wiki': 'es',
+		# the chorus and the first stanza: article 15 of the Ley de Símbolos
+		# Patrios (as reformed in 1992) has the anthem begin with the chorus and
+		# end with the first stanza. The article's first <poem> holds the whole
+		# poem under "CORO:" and "PRIMERA ESTROFA." labels, the twelve-line
+		# stanza set as three quatrains; `take` steps over the labels and keeps
+		# the stanza whole
+		'site': 'wikipedia',
+		'page': 'Himno Nacional de El Salvador',
+		'poem': 0,
+		'take': [[2, 5], [7, 18]],
+		'stanzas': 2,
+		'pd': 'words Juan José Cañas, died 1918; music Juan Aberle, died 1930',
+	},
+	'hn': {
+		'lang': 'es',
+		'wiki': 'en',
+		# the chorus, the seventh stanza and the chorus again, the form sung at
+		# official functions and in schools since the late 1920s. The English
+		# article's first <poem> is that short version, the chorus with its
+		# repeated words written out as sung, under "Coro:" and "VII" labels
+		# that `take` steps over
+		'site': 'wikipedia',
+		'page': 'National Anthem of Honduras',
+		'poem': 0,
+		'take': [[2, 9], [11, 18], [2, 9]],
+		'stanzas': 3,
+		'expect_lines': 8,
+		'pd': 'words Augusto C. Coello, died 1941; music Carlos Hartling, died 1920. Honduras protects life + 75, so the words have been free since 2017',
+	},
+	'mm': {
+		'lang': 'my',
+		'wiki': 'en',
+		# the short form, the second half from "ကမ္ဘာမကျေ", which is what is
+		# played abroad and what the band plays; the whole anthem adds a first
+		# half in Burmese style. No Wikisource page; the English article's first
+		# <poem> is the constitution's text, the two halves as two blocks, the
+		# repeat marks around the first couplet stripped with the others
+		'site': 'wikipedia',
+		'page': 'Kaba Ma Kyei',
+		'poem': 0,
+		'take': [[8, 13]],
+		'stanzas': 1,
+		'pd': ('music YMB Saya Tin, died 1950; words his 1930 song reworked in 1947 by '
+		       'U Sein Mya Maung (death year not found). The words are set out in '
+		       'section 439(a) of the 2008 constitution, and the Copyright Law of 2019 '
+		       '(section 16(c)) does not protect the constitution or legislation'),
 	},
 }
 

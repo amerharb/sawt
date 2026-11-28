@@ -16,6 +16,22 @@ stand. 0.57.0 was merged on 2026-11-15 with its section still a draft, so
 its release notes are still to write.
 
 In this version so far:
+  · **Anthem has ten new countries, in beta** — El Salvador, Guatemala,
+    Haiti, Honduras, Malta, Moldova, Myanmar, Panama, San Marino and Tonga,
+    each taken through the seven steps and written in with `beta: true`, so
+    production does not show them until each has had its listen. Eight
+    play the United States Navy Band's public-domain recording; San Marino
+    and Tonga, which the band never recorded, play renderings from
+    nationalanthems.info, CC BY 4.0, credited in Anthem's README, Tonga's
+    by Keith Terrett. Every one has a 🎼 melody, its key measured from its
+    recording; eight have their words. Malta's (Dun Karm, died 1961) and
+    Guatemala's (José María Bonilla Ruano's revision of 1934, he died in
+    1957) are still in copyright. Myanmar's words rest on its 2019
+    copyright act, which leaves the constitution unprotected, as the
+    reviser's death year is unknown. None has a 🎤 or 👥: every sung
+    recording found was a YouTube copy, a stadium crowd, or of unclear
+    ownership. Maltese, Burmese and Tongan join the anthem languages, and
+    Tonga's public-domain MIDI is committed. New paths, versioned by hash
 -->
 
 
