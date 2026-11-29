@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-0.57.0-blue.svg)](https://github.com/amerharb/anthem)
+[![Version](https://img.shields.io/badge/version-0.58.0-blue.svg)](https://github.com/amerharb/anthem)
 # Anthem
 
 Small React project to play national anthems and guess the country. Pick an
@@ -31,11 +31,15 @@ Sister project of [Flag](../flag),
 - Denmark 🇩🇰
 - Ecuador 🇪🇨
 - Egypt 🇪🇬
+- El Salvador 🇸🇻
 - Estonia 🇪🇪
 - Finland 🇫🇮
 - France 🇫🇷
 - Germany 🇩🇪
 - Greece 🇬🇷
+- Guatemala 🇬🇹
+- Haiti 🇭🇹
+- Honduras 🇭🇳
 - Hungary 🇭🇺
 - India 🇮🇳
 - Indonesia 🇮🇩
@@ -48,18 +52,23 @@ Sister project of [Flag](../flag),
 - Lebanon 🇱🇧
 - Liberia 🇱🇷
 - Luxembourg 🇱🇺
+- Malta 🇲🇹
 - Mexico 🇲🇽
+- Moldova 🇲🇩
+- Myanmar 🇲🇲
 - Netherlands 🇳🇱
 - New Zealand 🇳🇿
 - Norway 🇳🇴
 - Oman 🇴🇲
 - Pakistan 🇵🇰
 - Palestine 🇵🇸
+- Panama 🇵🇦
 - Peru 🇵🇪
 - Poland 🇵🇱
 - Portugal 🇵🇹
 - Puerto Rico 🇵🇷
 - Romania 🇷🇴
+- San Marino 🇸🇲
 - Serbia 🇷🇸
 - Slovakia 🇸🇰
 - South Korea 🇰🇷
@@ -68,6 +77,7 @@ Sister project of [Flag](../flag),
 - Switzerland 🇨🇭
 - Syria 🇸🇾
 - Thailand 🇹🇭
+- Tonga 🇹🇴
 - Tunisia 🇹🇳
 - Turkey 🇹🇷
 - Ukraine 🇺🇦
@@ -241,7 +251,7 @@ browser, and the note under the thanks says so.
 
 A country added in bulk arrives with a recording and its names, and nothing else —
 `beta: true` keeps it out of production until it has been worked through. **The
-list is empty as of 0.41.0**, every country having been through these steps, but
+list is empty as of 0.58.0**, every country having been through these steps, but
 the next bulk import will fill it again. Seven steps, in this order, because each
 one settles a question the next depends on:
 
@@ -492,4 +502,24 @@ using them and has to travel with the app:
   voice and piano, from [IMSLP](https://imslp.org/wiki/Salve,_Oh_Patria_(Neumane,_Antonio)),
   public domain, read with the help of the sheet music on
   [nationalanthems.info](https://nationalanthems.info/ec.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); transposed to F
+
+- 🎺 Tonga — "Ko e fasi ʻo e tuʻi ʻo e ʻOtu Tonga", arranged and rendered by
+  Keith Terrett (2022), from [nationalanthems.info](https://nationalanthems.info/to.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); trimmed and mixed
+  down to mono for the app
+- 🎺 San Marino — the recording on
+  [nationalanthems.info](https://nationalanthems.info/sm.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), a rendering whose
+  page names no maker; trimmed and mixed down to mono for the app
+- 🎼 El Salvador — the rhythms and the interlude checked against the sheet
+  music on [nationalanthems.info](https://nationalanthems.info/sv.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 🎼 Moldova — the melody transcribed from the sheet music on
+  [nationalanthems.info](https://nationalanthems.info/md.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 🎼 Myanmar — the voice line printed by the Embassy of Myanmar in Washington,
+  from [Commons](https://commons.wikimedia.org/wiki/File:%27Gaba_Ma_Kyei%27_sheet_music.jpg),
+  public domain in the United States; checked against the sheet music on
+  [nationalanthems.info](https://nationalanthems.info/mm.htm),
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); transposed to F
