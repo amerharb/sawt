@@ -68,5 +68,4 @@ export const ht: Country = {
 		composed: '1903',
 		adopted: '1904-01-01',
 	},
-	beta: true,
 }

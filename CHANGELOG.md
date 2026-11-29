@@ -16,11 +16,10 @@ stand. 0.57.0 was merged on 2026-11-15 with its section still a draft, so
 its release notes are still to write.
 
 In this version so far:
-  · **Anthem has ten new countries, in beta** — El Salvador, Guatemala,
-    Haiti, Honduras, Malta, Moldova, Myanmar, Panama, San Marino and Tonga,
-    each taken through the seven steps and written in with `beta: true`, so
-    production does not show them until each has had its listen. Eight
-    play the United States Navy Band's public-domain recording; San Marino
+  · **Anthem has ten new countries** — El Salvador, Guatemala, Haiti,
+    Honduras, Malta, Moldova, Myanmar, Panama, San Marino and Tonga, for
+    seventy-seven, each taken through the seven steps and heard on a review
+    page before its beta flag came down. Eight play the United States Navy Band's public-domain recording; San Marino
     and Tonga, which the band never recorded, play renderings from
     nationalanthems.info, CC BY 4.0, credited in Anthem's README, Tonga's
     by Keith Terrett. Every one has a 🎼 melody, its key measured from its
@@ -31,7 +30,10 @@ In this version so far:
     reviser's death year is unknown. None has a 🎤 or 👥: every sung
     recording found was a YouTube copy, a stadium crowd, or of unclear
     ownership. Maltese, Burmese and Tongan join the anthem languages, and
-    Tonga's public-domain MIDI is committed. New paths, versioned by hash
+    Tonga's public-domain MIDI is committed. San Marino's is the anthem as
+    it stands: a bill before its Council in 2026 would set an official
+    instrumental version and words revised from Carducci, and when it is
+    passed the recording and melody follow it. New paths, versioned by hash
 -->
 
 

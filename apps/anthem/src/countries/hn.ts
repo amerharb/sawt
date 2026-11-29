@@ -77,5 +77,4 @@ export const hn: Country = {
 		composed: '1903',
 		adopted: '1915-11-13',
 	},
-	beta: true,
 }

@@ -96,5 +96,4 @@ export const gt: Country = {
 		composed: '1896',
 		adopted: '1897-02-19',
 	},
-	beta: true,
 }

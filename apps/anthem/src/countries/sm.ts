@@ -24,8 +24,11 @@ export const sm: Country = {
 		// constitutional law of 26 September 2025 (n. 2) named the anthem among the
 		// state's symbols, titled it "Terra di Libertà" and left its music and
 		// words to an ordinary law. A bill for that law, before the Council in
-		// 2026, would add a text revised from Carducci with a living co-author.
-		// Neither law restricts how the anthem may be used.
+		// 2026, would add a text revised from Carducci with a living co-author,
+		// and set an official instrumental version. Neither restricts how the
+		// anthem may be used. This file is the anthem as it stands: when that
+		// law is passed, the recording and the melody follow its official
+		// version, and its words are looked at again.
 		/*
 		 * nationalanthems.info's recording, CC BY 4.0, credited in the README;
 		 * there is no United States Navy Band recording on Commons. It sounds
@@ -67,5 +70,4 @@ export const sm: Country = {
 		composed: '1894',
 		adopted: '1894-09-11',
 	},
-	beta: true,
 }

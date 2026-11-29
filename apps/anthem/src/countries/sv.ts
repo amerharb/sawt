@@ -78,5 +78,4 @@ export const sv: Country = {
 		composed: '1879-09-15',
 		adopted: '1953-12-11',
 	},
-	beta: true,
 }

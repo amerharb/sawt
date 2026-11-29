@@ -76,5 +76,4 @@ export const mt: Country = {
 		composed: '1922',
 		adopted: '1941-02-22',
 	},
-	beta: true,
 }

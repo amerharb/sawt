@@ -71,5 +71,4 @@ export const md: Country = {
 		composed: '1917',
 		adopted: '1995-07-22',
 	},
-	beta: true,
 }

@@ -31,11 +31,15 @@ Sister project of [Flag](../flag),
 - Denmark 🇩🇰
 - Ecuador 🇪🇨
 - Egypt 🇪🇬
+- El Salvador 🇸🇻
 - Estonia 🇪🇪
 - Finland 🇫🇮
 - France 🇫🇷
 - Germany 🇩🇪
 - Greece 🇬🇷
+- Guatemala 🇬🇹
+- Haiti 🇭🇹
+- Honduras 🇭🇳
 - Hungary 🇭🇺
 - India 🇮🇳
 - Indonesia 🇮🇩
@@ -48,18 +52,23 @@ Sister project of [Flag](../flag),
 - Lebanon 🇱🇧
 - Liberia 🇱🇷
 - Luxembourg 🇱🇺
+- Malta 🇲🇹
 - Mexico 🇲🇽
+- Moldova 🇲🇩
+- Myanmar 🇲🇲
 - Netherlands 🇳🇱
 - New Zealand 🇳🇿
 - Norway 🇳🇴
 - Oman 🇴🇲
 - Pakistan 🇵🇰
 - Palestine 🇵🇸
+- Panama 🇵🇦
 - Peru 🇵🇪
 - Poland 🇵🇱
 - Portugal 🇵🇹
 - Puerto Rico 🇵🇷
 - Romania 🇷🇴
+- San Marino 🇸🇲
 - Serbia 🇷🇸
 - Slovakia 🇸🇰
 - South Korea 🇰🇷
@@ -68,6 +77,7 @@ Sister project of [Flag](../flag),
 - Switzerland 🇨🇭
 - Syria 🇸🇾
 - Thailand 🇹🇭
+- Tonga 🇹🇴
 - Tunisia 🇹🇳
 - Turkey 🇹🇷
 - Ukraine 🇺🇦
@@ -240,11 +250,9 @@ browser, and the note under the thanks says so.
 ## Bringing a country out of beta
 
 A country added in bulk arrives with a recording and its names, and nothing else —
-`beta: true` keeps it out of production until it has been worked through. **Ten
-countries are in it as of 0.58.0**: El Salvador, Guatemala, Haiti, Honduras,
-Malta, Moldova, Myanmar, Panama, San Marino and Tonga. Each has been taken
-through these steps and waits on a listen before its flag comes down. Seven
-steps, in this order, because each
+`beta: true` keeps it out of production until it has been worked through. **The
+list is empty as of 0.58.0**, every country having been through these steps, but
+the next bulk import will fill it again. Seven steps, in this order, because each
 one settles a question the next depends on:
 
 1. **A reference recording** — Wikipedia, the Commons category for the anthem,

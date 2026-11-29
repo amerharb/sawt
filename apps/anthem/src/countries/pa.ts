@@ -82,5 +82,4 @@ export const pa: Country = {
 		composed: '1903',
 		adopted: '1949-12-15',
 	},
-	beta: true,
 }

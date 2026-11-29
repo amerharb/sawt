@@ -78,5 +78,4 @@ export const to: Country = {
 		// October 1974.
 		adopted: '1874',
 	},
-	beta: true,
 }

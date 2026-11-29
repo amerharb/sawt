@@ -82,5 +82,4 @@ export const mm: Country = {
 		composed: '1930',
 		adopted: '1947-09-22',
 	},
-	beta: true,
 }
