@@ -9,6 +9,93 @@ Each app also keeps its own `CHANGELOG.md`, covering the years it spent as a
 separate repository up to 0.17.0. Those files are frozen — everything from
 0.18.0 onwards is recorded here.
 
+## [0.59.0] 2026-12-05
+
+Week reads and speaks Spanish: Español joins the interface languages, the first
+app in sawt with a Spanish dictionary, and is Week's ninth sound language, all
+23 names said by Elvira, the voice Colour already speaks Spanish in.
+
+Needs saha ≥ 0.6.0, sada ≥ 0.10.0 and baab ≥ 0.5.0, unchanged from 0.58.0;
+production runs saha 0.7.0, sada 0.12.0 and baab 0.6.0 — each said so at
+`/health` on 2026-12-05.
+
+### Added
+- **Week reads in Spanish** — Español joins the interface languages, the first
+  app with a Spanish dictionary: its 172 keys machine-drafted in the familiar
+  tú, as German's are in du, and every day, month and season named — Domingo
+  to Sábado, Enero to Diciembre (on the line Ene to Dic, Sept for September),
+  Invierno to Otoño. A browser set to Spanish opens Week in it, and `?l=es`
+  links to it
+- **Week speaks Spanish** — Spanish is a sound language too, Week's ninth: all
+  23 names said by Elvira (es-ES), the voice Colour speaks Spanish in,
+  recorded by `tools/regen-audio.py` from the item files and heard on a review
+  page before they were kept. `language.es` names it in all ten dictionaries.
+  An interface in Spanish now starts on Spanish sounds. New paths, so no cache
+  raise
+
+### Fixed
+- **The sun's four days no longer run into each other on a phone** — at 375 px
+  "23 Sep" ran into "21 Dec" in every language, Spanish's "Sept" a little
+  more: the crowded fallback was measured at the weight of plain text but
+  drawn bold, and checked where the labels would stand before the last one was
+  clamped clear of the arrow. Each fallback is now checked where its labels
+  stand, at the weight they are drawn in, and where even the signs crowd only
+  the dates are kept. A desktop shows all four in full, as before
+
+Deployment notes: nothing to configure. After the merge, check that Vercel
+started ten production builds — 0.58.0's merge started all ten, as its statuses
+on GitHub show — then that Week offers Español under 👁️ and Spanish in its sound
+list, and that a tap on Verano says it. New this version: Week's Spanish dictionary,
+all 172 keys, was machine-drafted and wants a native reader like the rest.
+Still open from 0.57.0: a courtyard round on Week's timeline, which local dev
+cannot reach — a room of two new Weeks (23 names), and one with a Week from
+0.56.0 in it (the days alone, the months and seasons dimmed). Still open from
+0.58.0: San Marino plays the anthem as it stands, and its recording and 🎼
+follow the official version when the bill before its Council is passed, which
+nothing flags, so it is checked by hand; Tonga's and San Marino's 🎺 are
+renderings, not performances; Myanmar's words rest on its 2019 copyright act
+leaving the constitution unprotected, U Sein Mya Maung's death year being
+unknown; and Guatemala's ban on singing a shortened version is not read as a
+block, the app singing nothing. The Install Command pending stands: none of the
+ten Vercel projects sets one, so each runs Vercel's default install, where the
+root README says to override it with `npm ci --include-workspace-root
+--workspace=<app>`. Carried by choice: Face's home tile stays beta-gated, a
+one-word change in `apps/home/src/apps.ts`. Outside this repository: Fly.io's
+data processing agreement is pre-signed by Fly and active only once the
+customer signs it (fly.io/documents). Still open: the strings want a native
+reader, Arabic first — the feedback sheet's 21 `feedback.*` and the sign-in
+sheet's 40 `baab.*` and `tab.profile`, machine-drafted in eight languages, 68
+dictionaries with Week's Hebrew, now with Week's Spanish besides — the notice's
+Arabic, German and Swedish, which bind as much as its English, and Colour's
+Spanish and Turkish names with their `language.es` and `language.tr`. English
+0–12 in Number are still the recordings of an archive.org upload that states no
+licence, where thirteen and up are Ava's; German's 84 words past twenty were
+heard but not read by a German speaker. Six apps have no round length — color,
+week, face, number, verb and dino — so a round is the whole board: ten cards in
+Dino, 105 in Number's English, German and Swedish, and 23 in Week.
+ARCHITECTURE.md §12 wants one drawing for both machines, and §12's solo states
+are still unnamed in `useGame`; the item lists still lock for the whole of a
+room. Sign-in mail goes through Resend, a US company sending through Amazon Web
+Services; moving it to a European provider is in baab's TODO. Vercel takes its
+Node version from `engines`, whose range moves to a newer major the day Vercel
+adds one, where CI's `node-version: 24` moves only by hand. baab's `/v1/verify`
+still answers `{status:"ok"}` where the profile would save a round trip, and a
+session lasts 180 days from sign-in whatever its use. Anthem: 👥 and 🎤 stay
+beta, seven countries with a choir and three with a solo voice, out of
+seventy-seven; Australia's 🎤 is open, Peter Dawson's 1927 being too long and
+opening on an orchestral introduction; China and Pakistan carry no words;
+Pakistan, Finland, Brazil and Estonia have no 🎤 or 👥 for want of a sung
+recording newer than a 78; Romania's words differ from the law's in a little
+punctuation; Bangladesh's 🎼 rests on a share-alike engraving; Puerto Rico's 🎺
+is the 1860s danza by choice and its 🎼 rests on one 548 px sheet; Azerbaijan's
+words are carried as Ahmad Javad's, as its laws have them; Andorra's Greek and
+the United States' Swedish names differ from Map's; the Dominican Republic
+waits on a call about Law 210-19; Saudi Arabia and Jordan are left in term; and
+the Philippines, Iceland, Lithuania and Costa Rica are left out on their anthem
+laws. The Ghibli prompts were not recorded. Window Seat's spacing and
+placements are to be shown side by side with the system font before any is
+chosen.
+
 ## [0.58.0] 2026-11-29
 
 Anthem has ten new countries, for seventy-seven: El Salvador, Guatemala, Haiti,

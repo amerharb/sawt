@@ -82,6 +82,7 @@ function App() {
 		{ code: 'he', display: 'עברית' },
 		{ code: 'el', display: 'Ελληνικά' },
 		{ code: 'tr', display: 'Türkçe' },
+		{ code: 'es', display: 'Español' },
 	]
 	const ALL_LANGUAGES = LANGUAGE_DEFS.filter(isVisible)
 

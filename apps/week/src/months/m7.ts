@@ -14,6 +14,7 @@ export const july: Month = {
 		zh: '七月',
 		uk: 'Липень',
 		he: 'יולי',
+		es: 'Julio',
 	},
 	short: {
 		en: 'Jul',
@@ -25,5 +26,6 @@ export const july: Month = {
 		tr: 'Tem',
 		zh: '7月',
 		he: 'יולי',
+		es: 'Jul',
 	},
 }

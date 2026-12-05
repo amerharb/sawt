@@ -14,6 +14,7 @@ export const november: Month = {
 		zh: '十一月',
 		uk: 'Листопад',
 		he: 'נובמבר',
+		es: 'Noviembre',
 	},
 	short: {
 		en: 'Nov',
@@ -25,5 +26,6 @@ export const november: Month = {
 		tr: 'Kas',
 		zh: '11月',
 		he: 'נוב׳',
+		es: 'Nov',
 	},
 }

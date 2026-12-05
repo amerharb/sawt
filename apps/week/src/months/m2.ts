@@ -14,6 +14,7 @@ export const february: Month = {
 		zh: '二月',
 		uk: 'Лютий',
 		he: 'פברואר',
+		es: 'Febrero',
 	},
 	short: {
 		en: 'Feb',
@@ -25,5 +26,6 @@ export const february: Month = {
 		tr: 'Şub',
 		zh: '2月',
 		he: 'פבר׳',
+		es: 'Feb',
 	},
 }

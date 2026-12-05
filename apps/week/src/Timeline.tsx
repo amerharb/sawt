@@ -87,7 +87,7 @@ function textWidth(text: string, size: number, weight = 400): number {
 
 // Intl's locale for an interface language: day before month in English too
 const LOCALE: Record<UiLanguage, string> = {
-	en: 'en-GB', ar: 'ar', de: 'de', el: 'el', sv: 'sv', th: 'th', tr: 'tr', zh: 'zh-CN', he: 'he',
+	en: 'en-GB', ar: 'ar', de: 'de', el: 'el', sv: 'sv', th: 'th', tr: 'tr', zh: 'zh-CN', he: 'he', es: 'es',
 }
 
 /*
@@ -237,10 +237,17 @@ export default function Timeline({ today, firstDay, hemisphere, dir, ui, t, days
 		const longest = (i === 1) === (hemisphere === 'north')
 		return longest ? { sign: '☀️', text: t('sun.longest') } : { sign: '🌙', text: t('sun.shortest') }
 	}
+	// a label kept over the line, clear of the arrow at either end
+	const clamp = (x: number, w: number) => {
+		const lo = Math.min(X(X0), X(X1)), hi = Math.max(X(X0), X(X1))
+		return Math.min(Math.max(x, lo + w / 2), hi - w / 2)
+	}
 	/*
 	 * Each one says what it is and when, on two lines: "☀️ Longest day" over
 	 * "21 Jun". Where the four do not all fit, the words go and the sign
-	 * stays beside the date.
+	 * stays beside the date; where even that crowds, the sign goes too. Each
+	 * try is checked where its labels will stand, clamped clear of the ends,
+	 * and at the weight they are drawn in.
 	 */
 	const sunMarks = turns.map((day, i) => {
 		const { sign, text } = sunLabel(i)
@@ -249,14 +256,14 @@ export default function Timeline({ today, firstDay, hemisphere, dir, ui, t, days
 		const width = Math.max(textWidth(`${sign} ${text}`, 11, 600), textWidth(date, 11))
 		return { i, x, top: `${sign} ${text}`, bottom: date, width }
 	})
-	const sunLabels = spaced(sunMarks).length === 4
-		? sunMarks
-		: sunMarks.map(s => ({ ...s, top: `${sunLabel(s.i).sign} ${s.bottom}`, bottom: '', width: textWidth(`☀️ ${s.bottom}`, 11) }))
-	// a label kept over the line, clear of the arrow at either end
-	const clamp = (x: number, w: number) => {
-		const lo = Math.min(X(X0), X(X1)), hi = Math.max(X(X0), X(X1))
-		return Math.min(Math.max(x, lo + w / 2), hi - w / 2)
-	}
+	const allFit = (labels: typeof sunMarks) =>
+		spaced(labels.map(s => ({ x: clamp(s.x, s.width), width: s.width }))).length === labels.length
+	const signed = sunMarks.map(s => {
+		const top = `${sunLabel(s.i).sign} ${s.bottom}`
+		return { ...s, top, bottom: '', width: textWidth(top, 11, 600) }
+	})
+	const dated = sunMarks.map(s => ({ ...s, top: s.bottom, bottom: '', width: textWidth(s.bottom, 11, 600) }))
+	const sunLabels = allFit(sunMarks) ? sunMarks : allFit(signed) ? signed : dated
 
 	// the months' names, for all of them or none: February is the narrowest
 	const narrowest = Math.min(...spans.map(m => span(m.start, m.start + m.days, 1).w))

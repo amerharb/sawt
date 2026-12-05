@@ -14,6 +14,7 @@ export const june: Month = {
 		zh: '六月',
 		uk: 'Червень',
 		he: 'יוני',
+		es: 'Junio',
 	},
 	short: {
 		en: 'Jun',
@@ -25,5 +26,6 @@ export const june: Month = {
 		tr: 'Haz',
 		zh: '6月',
 		he: 'יוני',
+		es: 'Jun',
 	},
 }

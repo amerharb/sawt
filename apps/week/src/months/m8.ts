@@ -14,6 +14,7 @@ export const august: Month = {
 		zh: '八月',
 		uk: 'Серпень',
 		he: 'אוגוסט',
+		es: 'Agosto',
 	},
 	short: {
 		en: 'Aug',
@@ -25,5 +26,6 @@ export const august: Month = {
 		tr: 'Ağu',
 		zh: '8月',
 		he: 'אוג׳',
+		es: 'Ago',
 	},
 }

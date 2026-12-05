@@ -14,6 +14,7 @@ export const january: Month = {
 		zh: '一月',
 		uk: 'Січень',
 		he: 'ינואר',
+		es: 'Enero',
 	},
 	short: {
 		en: 'Jan',
@@ -25,5 +26,6 @@ export const january: Month = {
 		tr: 'Oca',
 		zh: '1月',
 		he: 'ינו׳',
+		es: 'Ene',
 	},
 }

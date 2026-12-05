@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-0.58.0-blue.svg)](https://github.com/amerharb/week)
+[![Version](https://img.shields.io/badge/version-0.59.0-blue.svg)](https://github.com/amerharb/week)
 # Week
 
 Small react project that draws the year as one line — the seasons, the months,
@@ -44,10 +44,11 @@ Spoken (what you hear and guess):
 - Hebrew
 - Greek
 - Turkish
+- Spanish
 
-The interface is separately available in nine languages: English, Arabic,
-German, Greek, Swedish, Thai, Turkish, Simplified Chinese and Hebrew. Arabic and
-Hebrew lay the whole timeline out right to left: January on the right, the
+The interface is separately available in ten languages: English, Arabic, German,
+Greek, Swedish, Thai, Turkish, Simplified Chinese, Hebrew and Spanish. Arabic
+and Hebrew lay the whole timeline out right to left: January on the right, the
 week's days running leftwards, the globe on the right. Arabic names the months
 the Levant's way, كانون الثاني to كانون الأول, on screen and in the voice.
 
@@ -247,7 +248,8 @@ To add a language:
 The names of the days, months and seasons are synthesized with Microsoft Edge
 neural text-to-speech voices: English (Ava), Arabic (Fatima, from the
 Emirates), German (Katja), Swedish (Sofie), Ukrainian (Polina), Hebrew (Hila),
-Greek (Athina) and Turkish (Emel).
+Greek (Athina), Turkish (Emel) and Spanish (Elvira, from Spain, the voice of
+Colour's Spanish).
 The game's correct/wrong/give-up feedback sounds are shared with the
 [Color](../color) and
 [Flag](../flag) sister projects.
