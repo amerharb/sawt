@@ -14,6 +14,7 @@ export const december: Month = {
 		zh: '十二月',
 		uk: 'Грудень',
 		he: 'דצמבר',
+		es: 'Diciembre',
 	},
 	short: {
 		en: 'Dec',
@@ -25,5 +26,6 @@ export const december: Month = {
 		tr: 'Ara',
 		zh: '12月',
 		he: 'דצמ׳',
+		es: 'Dic',
 	},
 }

@@ -40,7 +40,8 @@ Deployment pendings, if still open by release time:
 Open questions carried in:
   · the feedback sheet's strings were machine-drafted in eight languages —
     68 dictionaries, Week's Hebrew included — and have not had a native
-    reader. Arabic first, since it is in front of children; the keys are the
+    reader. Week's Spanish, added in 0.59.0, wants one for all of its 172
+    keys. Arabic first, since it is in front of children; the keys are the
     21 `feedback.*` in every app's i18n/<lang>.json. The sign-in strings
     want the same reader: the 40 `baab.*` keys and `tab.profile`, drafted the
     same way. Thirty were proofread once — the hash made a keyed one, not an
@@ -229,6 +230,16 @@ Open questions carried in:
     chorus — so it is not read as a block
 
 In this version so far:
+  · **Week reads in Spanish** — Español joins the interface languages, the
+    first app with a Spanish dictionary: its 172 keys machine-drafted in the
+    familiar tú, as German's are in du, and every day, month and season named
+    — Domingo to Sábado, Enero to Diciembre (on the line Ene to Dic, Sept for
+    September), Invierno to Otoño. Interface only for now: what Week says
+    aloud stays in its eight voices. A browser set to Spanish opens Week in
+    it, and `?l=es` links to it. The sun's four days no longer run into each
+    other on a phone: each fallback is checked where its labels stand,
+    clamped clear of the ends, at the weight they are drawn in, and where
+    even the signs crowd only the dates are kept
 -->
 
 

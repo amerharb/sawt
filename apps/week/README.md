@@ -45,9 +45,9 @@ Spoken (what you hear and guess):
 - Greek
 - Turkish
 
-The interface is separately available in nine languages: English, Arabic,
-German, Greek, Swedish, Thai, Turkish, Simplified Chinese and Hebrew. Arabic and
-Hebrew lay the whole timeline out right to left: January on the right, the
+The interface is separately available in ten languages: English, Arabic, German,
+Greek, Swedish, Thai, Turkish, Simplified Chinese, Hebrew and Spanish. Arabic
+and Hebrew lay the whole timeline out right to left: January on the right, the
 week's days running leftwards, the globe on the right. Arabic names the months
 the Levant's way, كانون الثاني to كانون الأول, on screen and in the voice.
 

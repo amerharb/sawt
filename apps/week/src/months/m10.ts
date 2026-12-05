@@ -14,6 +14,7 @@ export const october: Month = {
 		zh: '十月',
 		uk: 'Жовтень',
 		he: 'אוקטובר',
+		es: 'Octubre',
 	},
 	short: {
 		en: 'Oct',
@@ -25,5 +26,6 @@ export const october: Month = {
 		tr: 'Eki',
 		zh: '10月',
 		he: 'אוק׳',
+		es: 'Oct',
 	},
 }

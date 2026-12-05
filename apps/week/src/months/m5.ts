@@ -14,6 +14,7 @@ export const may: Month = {
 		zh: '五月',
 		uk: 'Травень',
 		he: 'מאי',
+		es: 'Mayo',
 	},
 	short: {
 		en: 'May',
@@ -25,5 +26,6 @@ export const may: Month = {
 		tr: 'May',
 		zh: '5月',
 		he: 'מאי',
+		es: 'May',
 	},
 }

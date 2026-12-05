@@ -14,6 +14,7 @@ export const april: Month = {
 		zh: '四月',
 		uk: 'Квітень',
 		he: 'אפריל',
+		es: 'Abril',
 	},
 	short: {
 		en: 'Apr',
@@ -25,5 +26,6 @@ export const april: Month = {
 		tr: 'Nis',
 		zh: '4月',
 		he: 'אפר׳',
+		es: 'Abr',
 	},
 }

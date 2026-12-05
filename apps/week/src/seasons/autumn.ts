@@ -13,5 +13,6 @@ export const autumn: Season = {
 		zh: '秋天',
 		uk: 'Осінь',
 		he: 'סתיו',
+		es: 'Otoño',
 	},
 }
