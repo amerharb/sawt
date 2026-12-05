@@ -52,6 +52,7 @@ VOICES = {
 	'he': 'he-IL-HilaNeural',
 	'el': 'el-GR-AthinaNeural',
 	'tr': 'tr-TR-EmelNeural',
+	'es': 'es-ES-ElviraNeural',
 }
 
 # (language, code) -> what to say, where it differs from what is shown

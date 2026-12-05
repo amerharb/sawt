@@ -1,7 +1,7 @@
 import { UiLanguage } from './i18n'
 
 // the languages the names are *spoken* in
-export type Language = 'en' | 'ar' | 'de' | 'sv' | 'uk' | 'he' | 'el' | 'tr'
+export type Language = 'en' | 'ar' | 'de' | 'sv' | 'uk' | 'he' | 'el' | 'tr' | 'es'
 
 /*
  * One thing on the timeline that has a name and a sound: a day, a month or a

@@ -89,7 +89,7 @@ export function fromSaved(
 }
 
 // every content (sound) language, all visible from the first visit
-const SPOKEN_LANGUAGES: Language[] = ['en', 'ar', 'de', 'sv', 'uk', 'he', 'el', 'tr']
+const SPOKEN_LANGUAGES: Language[] = ['en', 'ar', 'de', 'sv', 'uk', 'he', 'el', 'tr', 'es']
 // the subset offered as interface languages (those with an i18n dictionary)
 // map a BCP-47 tag to one of the interface languages, or null
 function uiTagToCode(tag: string): UiLanguage | null {

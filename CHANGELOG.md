@@ -234,12 +234,17 @@ In this version so far:
     first app with a Spanish dictionary: its 172 keys machine-drafted in the
     familiar tú, as German's are in du, and every day, month and season named
     — Domingo to Sábado, Enero to Diciembre (on the line Ene to Dic, Sept for
-    September), Invierno to Otoño. Interface only for now: what Week says
-    aloud stays in its eight voices. A browser set to Spanish opens Week in
-    it, and `?l=es` links to it. The sun's four days no longer run into each
+    September), Invierno to Otoño. A browser set to Spanish opens Week in it,
+    and `?l=es` links to it. The sun's four days no longer run into each
     other on a phone: each fallback is checked where its labels stand,
     clamped clear of the ends, at the weight they are drawn in, and where
     even the signs crowd only the dates are kept
+  · **Week speaks Spanish** — Spanish is a sound language too, Week's ninth:
+    all 23 names said by Elvira (es-ES), the voice Colour speaks Spanish in,
+    recorded by `tools/regen-audio.py` from the item files and heard on a
+    review page before they were kept. `language.es` names it in all ten
+    dictionaries. An interface in Spanish now starts on Spanish sounds. New
+    paths, so no cache raise
 -->
 
 
