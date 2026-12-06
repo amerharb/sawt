@@ -974,6 +974,28 @@ SOURCES = {
 		       'section 439(a) of the 2008 constitution, and the Copyright Law of 2019 '
 		       '(section 16(c)) does not protect the constitution or legislation'),
 	},
+	'kz': {
+		'lang': 'kk',
+		'wiki': 'en',
+		# no Wikisource page; the English article's first <poem> is the Cyrillic
+		# text, the two verses with the chorus between them under a "Қайырмасы:"
+		# label, and only the label after the second. Annex 3 of the
+		# constitutional law on state symbols prints the chorus again after the
+		# second verse, which `take` writes out
+		'site': 'wikipedia',
+		'page': 'Menıñ Qazaqstanym',
+		'poem': 0,
+		'take': [[1, 8], [10, 13], [14, 21], [10, 13]],
+		'stanzas': 4,
+		'pd': ('NOT an author-death-year claim. Jumeken Najimedenov died in 1983, and '
+		       'Nursultan Nazarbayev, who revised the words in 2006, is living. The '
+		       'ground is Kazakh law: the anthem is a state symbol (constitutional law '
+		       '258-III of 2007, article 1), its words are set out in that law\'s '
+		       'annex 3, and article 8 of the 1996 copyright law leaves both state '
+		       'symbols and laws outside copyright. Where the term is life plus '
+		       'seventy, Najimedenov\'s words are protected until the end of 2053 and '
+		       'the claim fails there'),
+	},
 }
 
 

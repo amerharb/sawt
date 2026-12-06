@@ -48,6 +48,7 @@ Sister project of [Flag](../flag),
 - Ireland 🇮🇪
 - Italy 🇮🇹
 - Japan 🇯🇵
+- Kazakhstan 🇰🇿
 - Latvia 🇱🇻
 - Lebanon 🇱🇧
 - Liberia 🇱🇷
@@ -523,3 +524,10 @@ using them and has to travel with the app:
   public domain in the United States; checked against the sheet music on
   [nationalanthems.info](https://nationalanthems.info/mm.htm),
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); transposed to F
+- 🎼 Kazakhstan — the melody transcribed from the sheet music on
+  [nationalanthems.info](https://nationalanthems.info/kz.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Philip Schäfer's
+  engraving, which is also on
+  [Commons](https://commons.wikimedia.org/wiki/File:Kazakhstan_National_Anthem.png),
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); transposed
+  to D minor

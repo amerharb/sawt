@@ -84,7 +84,7 @@ Open questions carried in:
   · 👥 and 🎤 stay beta in production: seven countries have a choir — five
     since 0.52.0 (Czechia, the United Kingdom, Indonesia, South Korea,
     Bangladesh) and Chile and Azerbaijan in 0.55.0 — and three a solo voice
-    (Switzerland, Czechia, the United States), out of seventy-seven
+    (Switzerland, Czechia, the United States), out of seventy-eight
   · Australia's 🎤 is open. Peter Dawson's 1927 is public domain and is the
     Australian voice for this anthem, but it runs 173 s against the 88 s of
     the longest vocal in the app, and opens on an orchestral introduction none
@@ -228,8 +228,25 @@ Open questions carried in:
   · Guatemala's decree 43-97 forbids singing a shortened version. The app
     sings nothing — 🎺 and 🎼 play what the Navy Band plays, a stanza and the
     chorus — so it is not read as a block
+  · Kazakhstan, added in 0.60.0, is carried on Kazakh law, as Iran is on
+    Iran's: the anthem is a state symbol whose music and words are set out
+    in constitutional law 258-III, and article 8 of the copyright law leaves
+    state symbols and laws outside copyright. Where the term is life plus
+    seventy it is a song like any other — Qaldayaqov's music protected until
+    the end of 2062, Najimedenov's words until 2053, and Nazarbayev, who
+    revised them, living. The same law forbids building other works on the
+    anthem; 🎼 is the tune itself, so it is not read as a block. 🎼 rests on
+    Philip Schäfer's engraving, CC BY 4.0 on nationalanthems.info and CC
+    BY-SA 3.0 on Commons, credited both ways
 
 In this version so far:
+  · **Anthem adds Kazakhstan**, for seventy-eight countries — Менің
+    Қазақстаным, the Navy Band's recording (verse, chorus, verse, chorus,
+    chorus at about 106, no intro), a 🎼 in D minor at 106 read from the
+    sheet on nationalanthems.info and moved down a whole tone to the band,
+    and both verses with the chorus after each, as the law prints them. No
+    🎤 or 👥: the sung recordings are the government's, and their exemption
+    covers the anthem, not the performers
 -->
 
 
