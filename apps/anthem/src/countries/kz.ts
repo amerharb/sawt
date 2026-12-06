@@ -48,7 +48,7 @@ export const kz: Country = {
 		 * from the band's site; Commons and nationalanthems.info carry the same
 		 * recording. Verse, chorus, verse, chorus, chorus, at about 106, the last
 		 * chord held. Mixed down to mono, the near-silence at both ends trimmed
-		 * with a short fade; the mono sum peaks at −0.1 dB, so nothing clips.
+		 * with a short fade; the mono sum peaks at −0.5 dB, so nothing clips.
 		 *
 		 * No intro: the band starts on the pickup.
 		 *

@@ -68,8 +68,10 @@ Sister project of [Flag](../flag),
 - Poland 🇵🇱
 - Portugal 🇵🇹
 - Puerto Rico 🇵🇷
+- Qatar 🇶🇦
 - Romania 🇷🇴
 - San Marino 🇸🇲
+- Saudi Arabia 🇸🇦
 - Serbia 🇷🇸
 - Slovakia 🇸🇰
 - South Korea 🇰🇷
@@ -275,9 +277,9 @@ one settles a question the next depends on:
 6. **Look for a sung recording.** 🎤 for one singer, 👥 for a choir. Public
    domain, or freely licensed with its credit added under Credits below, as the
    United Kingdom's 👥 is.
-7. **Fetch the lyrics** with `tools/fetch-lyrics.py`, if the words are out of
-   copyright. Do this last: it is independent of everything above, and the
-   copyright question is about the *poet*, not the recording.
+7. **Fetch the lyrics** with `tools/fetch-lyrics.py`. Do this last: it is
+   independent of everything above, and its question is about the *poet*, not
+   the recording.
 
 Then drop `beta: true`.
 
@@ -334,8 +336,17 @@ changed file.
 
 The anthem's words, where they are carried, live outside the bundle at
 `public/lyrics/<code>/<language>.txt` — one file per language, listed in
-`anthem.lyrics`. Only words old enough to be public domain are included, and
-several anthems here are still in copyright.
+`anthem.lyrics`.
+
+**Since 0.60.0, an anthem still in its author's term is carried by choice.**
+Until then the app carried only music and words that were free: their authors
+long dead, or the country's own law putting the anthem outside copyright, as
+Iran's and Kazakhstan's do. Anthem sites treat national anthems as free to play,
+and Anthem now does the same, so Qatar and Saudi Arabia are here though their
+composers and poets are in term. That is a choice, not a licence, and each such
+country file says so, with the term written out. Recordings are unchanged: a
+recording is carried only if its performance is free, the Navy Band's or one
+freely licensed, because that question is about the performers.
 
 `tools/fetch-lyrics.py` fetches them from Wikisource. It works from an allowlist
 rather than a blocklist: a country it has never been told about is refused, and
@@ -531,3 +542,7 @@ using them and has to travel with the app:
   [Commons](https://commons.wikimedia.org/wiki/File:Kazakhstan_National_Anthem.png),
   [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); transposed
   to D minor
+- 🎼 Saudi Arabia — the melody transcribed from the "orchestra basic line"
+  written out at Radio Riyadh by Tarek Ali, on
+  [nationalanthems.info](https://nationalanthems.info/sa.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

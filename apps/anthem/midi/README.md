@@ -109,6 +109,7 @@ provenance is looked up.
 | Limba noastră (Moldova) | the sheet on [nationalanthems.info](https://nationalanthems.info/md.htm) — CC BY 4.0, credited in the app's README, **not committed**; the law's own score (Annex 1) is online only as a thumbnail too small to read | a single line in F, 4/4, ♩ = 60: 24 bars and 96 beats, three strains of eight with the first coming back as the last, no pickup. **F from the recording**: the sheet's own key fits at 0.145 against 0.076 for any other, and the held notes measure B♭, A, F, D and C♯ from their fundamentals where the sheet has them; the band follows the reading within 0.24 s a bar. Tempo 88, the band's pace |
 | Inno Nazionale della Repubblica (San Marino) | the `<score>` block in [Italian Wikipedia's article](https://it.wikipedia.org/wiki/Inno_nazionale_della_Repubblica) | G major, 2/2, no tempo marking: an 8-bar first strain sung twice and a 21-bar second strain, 148 beats with the repeat written out. **A♭ from the recording**: a semitone up fits at 0.426 against 0.102 for any other key, and the held notes measure E♭, C, A♭ and F from their fundamentals; the chorale's flat seventh comes out as G♭. Tempo 66, the band's pace |
 | Менің Қазақстаным (Kazakhstan) | the sheet on [nationalanthems.info](https://nationalanthems.info/kz.htm) (`kz~.gif`) — CC BY 4.0, credited in the app's README, **not committed**; Philip Schäfer's engraving, which [Commons](https://commons.wikimedia.org/wiki/File:Kazakhstan_National_Anthem.png) has too under CC BY-SA 3.0. The law's own score (annex 3 of constitutional law 258-III) is online only as a 17 × 22 thumbnail | a single line in E minor, 2/4, Maestoso with no number: an 18-bar verse opening on a beat's rest and a 16-bar chorus, 68 beats, with triplets in six bars of the verse; the opening and closing rests dropped, 66. **D minor from the recording**: a whole tone down costs 0.282 where no other key comes under 0.40, and the held notes measure A, B♭, C and D from their fundamentals. The Navy Band plays verse, chorus, verse, chorus, chorus, at 104 to 107.5 section by section. Tempo 106, the band's pace |
+| عاش المليك (Saudi Arabia) | the "orchestra basic line" written out at Radio Riyadh by Tarek Ali, on [nationalanthems.info](https://nationalanthems.info/sa.htm) (`sa~.jpg`) — CC BY 4.0, credited in the app's README, **not committed** | a single line in F, 4/4, Andante with no number: a 4-bar first strain between repeat signs and an 8-bar second strain, 64 beats with the repeat written out; the closing rest dropped, 63. Its ninth bar is engraved with a barline after the third beat, before the rest and pickup that finish it, and is read as one bar like the first. **F from the recording**: the sheet's own key costs 0.372 where no other comes under 0.50, the Navy Band plays its form from first note to last, and the held notes measure F from their fundamentals. The band takes the first strain at 84 to 85 and the second at 78 to 80. Tempo 82, the band's pace |
 
 Text notation beats a MIDI file where it exists — there is no melody line to guess
 at and no arranger's octave doublings to see through. Worth looking for a
@@ -165,6 +166,17 @@ Checked again in October 2026, with the same result: none of the 43 Wikipedia
 editions of Mawtini carries a `<score>` or a notation file (the one PDF linked
 from three of them is an art-project page), nationalanthems.info has music and
 words but no sheet, and a web search turns up only commercial arrangements.
+
+**Qatar (السلام الأميري / As-Salam al-Amiri).** The only sheet is
+nationalanthems.info's `qa~.jpg`, a 630 × 414 scan with its staff lines about
+four pixels apart. Fitting the lines and detecting the noteheads reads the
+opening fanfare cleanly, a descending scale in octaves, but in the tune beams,
+ties and slurs run into the noteheads, and many notes could be a step either
+way. The Navy Band's recording cannot settle them: its strongest pitches at
+almost every moment are the chord's B♭ and F, the band playing a minor third
+above the sheet. Both MIDI files on BitMidi (`79460.mid`, World Atlas, and
+`87075.mid`) are the anthem of 1954 to 1996, fitting the band at 0.52 at best.
+What would work: the same sheet at a higher resolution, or any legible one.
 
 **Palestine (فدائي / Fida'i).** No notation either: none of its 36 Wikipedia
 editions, nothing on Commons, no sheet on nationalanthems.info, and the only

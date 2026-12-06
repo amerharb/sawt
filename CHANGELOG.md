@@ -84,7 +84,7 @@ Open questions carried in:
   · 👥 and 🎤 stay beta in production: seven countries have a choir — five
     since 0.52.0 (Czechia, the United Kingdom, Indonesia, South Korea,
     Bangladesh) and Chile and Azerbaijan in 0.55.0 — and three a solo voice
-    (Switzerland, Czechia, the United States), out of seventy-eight
+    (Switzerland, Czechia, the United States), out of eighty
   · Australia's 🎤 is open. Peter Dawson's 1927 is public domain and is the
     Australian voice for this anthem, but it runs 173 s against the 88 s of
     the longest vocal in the app, and opens on an orchestral introduction none
@@ -153,16 +153,9 @@ Open questions carried in:
     start or end of programming. Its words (José María Zeledón, died 1949)
     and music (Manuel María Gutiérrez, died 1887) are free, and the Navy
     Band's recording is public domain; the law is the whole question
-  · Saudi Arabia and Jordan were looked at in 0.54.0 and left, and Saudi
-    Arabia again in 0.55.0. Its tune is the Egyptian Abdul Rahman al-Khatib's,
-    from 1947, and Wikidata gives his death as 9 June 2013; Tariq Abdul-Hakim
-    (died 2012) renewed it and Siraj Omar arranged it. The new copyright law
-    (M/169, in force since 12 August 2026) keeps the term at life plus fifty,
-    so the music is protected at home until about 2063, and Ibrahim Khafaji's
-    words (he died in 2017) until 2067. Commons calls its recording public
-    domain on US rules only. Jordan's words (al-Rifa'i, died 1985) are free
-    there from 2036, and its composer al-Tanir's death year is unknown —
-    before 1976 would free the music alone, like China's
+  · Jordan was looked at in 0.54.0 and left in term: its words (al-Rifa'i,
+    died 1985) are free there from 2036, and its composer al-Tanir's death
+    year is unknown. Under 0.60.0's rule that no longer keeps it out
   · Puerto Rico's 🎺 is the Navy Band's 1860s danza, chosen by ear over its
     recording of the march Ley Núm. 2 has at government ceremonies, and its
     🎼 was read from a 548 px sheet and checked against both Navy recordings,
@@ -238,6 +231,18 @@ Open questions carried in:
     anthem; 🎼 is the tune itself, so it is not read as a block. 🎼 rests on
     Philip Schäfer's engraving, CC BY 4.0 on nationalanthems.info and CC
     BY-SA 3.0 on Commons, credited both ways
+  · since 0.60.0 an anthem still in its author's term is carried by choice,
+    as the anthem sites carry it: Qatar and Saudi Arabia came in so, their
+    files saying it is a choice and not a licence, with the term written
+    out. Recordings are unchanged, carried only when the performance is
+    free. The rule opens what was left on terms alone — Jordan, Bosnia and
+    Herzegovina, Morocco, and China's and Pakistan's words — but not the
+    countries left out on anthem laws (the Philippines, Iceland, Lithuania,
+    Costa Rica), nor Greenland, which has no free recording
+  · Qatar has no 🎼. nationalanthems.info's sheet is a 630 × 414 scan whose
+    tune cannot be read note by note, the Navy Band plays it inside full
+    harmony, and BitMidi's two files are the anthem of 1954 to 1996. A
+    legible sheet would settle it (midi/README.md, "Not yet sourced")
 
 In this version so far:
   · **Anthem adds Kazakhstan**, for seventy-eight countries — Менің
@@ -247,6 +252,15 @@ In this version so far:
     and both verses with the chorus after each, as the law prints them. No
     🎤 or 👥: the sung recordings are the government's, and their exemption
     covers the anthem, not the performers
+  · **Anthem adds Qatar and Saudi Arabia**, for eighty countries — the first
+    carried by choice while their authors are in term, as the anthem sites
+    carry them. Qatar's السلام الأميري: the Navy Band's recording at about 97,
+    its side drum's two bars the 🥁 intro, cut at 2.51 s, the chorus, both
+    verses and the chorus again as words, and no 🎼. Saudi Arabia's عاش
+    المليك: the Navy Band's recording at about 82, no intro, a 🎼 in F major
+    at 82 read from Radio Riyadh's "orchestra basic line" on
+    nationalanthems.info, and Khafaji's words of 1984. No 🎤 or 👥 for
+    either, nothing sung being free
 -->
 
 
