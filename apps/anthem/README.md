@@ -48,6 +48,7 @@ Sister project of [Flag](../flag),
 - Ireland 🇮🇪
 - Italy 🇮🇹
 - Japan 🇯🇵
+- Jordan 🇯🇴
 - Kazakhstan 🇰🇿
 - Latvia 🇱🇻
 - Lebanon 🇱🇧

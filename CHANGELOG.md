@@ -84,7 +84,7 @@ Open questions carried in:
   · 👥 and 🎤 stay beta in production: seven countries have a choir — five
     since 0.52.0 (Czechia, the United Kingdom, Indonesia, South Korea,
     Bangladesh) and Chile and Azerbaijan in 0.55.0 — and three a solo voice
-    (Switzerland, Czechia, the United States), out of eighty
+    (Switzerland, Czechia, the United States), out of eighty-one
   · Australia's 🎤 is open. Peter Dawson's 1927 is public domain and is the
     Australian voice for this anthem, but it runs 173 s against the 88 s of
     the longest vocal in the app, and opens on an orchestral introduction none
@@ -153,9 +153,6 @@ Open questions carried in:
     start or end of programming. Its words (José María Zeledón, died 1949)
     and music (Manuel María Gutiérrez, died 1887) are free, and the Navy
     Band's recording is public domain; the law is the whole question
-  · Jordan was looked at in 0.54.0 and left in term: its words (al-Rifa'i,
-    died 1985) are free there from 2036, and its composer al-Tanir's death
-    year is unknown. Under 0.60.0's rule that no longer keeps it out
   · Puerto Rico's 🎺 is the Navy Band's 1860s danza, chosen by ear over its
     recording of the march Ley Núm. 2 has at government ceremonies, and its
     🎼 was read from a 548 px sheet and checked against both Navy recordings,
@@ -235,10 +232,11 @@ Open questions carried in:
     as the anthem sites carry it: Qatar and Saudi Arabia came in so, their
     files saying it is a choice and not a licence, with the term written
     out. Recordings are unchanged, carried only when the performance is
-    free. The rule opens what was left on terms alone — Jordan, Bosnia and
-    Herzegovina, Morocco, and China's and Pakistan's words — but not the
-    countries left out on anthem laws (the Philippines, Iceland, Lithuania,
-    Costa Rica), nor Greenland, which has no free recording
+    free. Jordan came in on it next. The rule opens what was left on terms
+    alone — Bosnia and Herzegovina, Morocco, and China's and Pakistan's
+    words — but not the countries left out on anthem laws (the Philippines,
+    Iceland, Lithuania, Costa Rica), nor Greenland, which has no free
+    recording
   · Qatar has no 🎼. nationalanthems.info's sheet is a 630 × 414 scan whose
     tune cannot be read note by note, the Navy Band plays it inside full
     harmony, and BitMidi's two files are the anthem of 1954 to 1996. A
@@ -261,6 +259,13 @@ In this version so far:
     at 82 read from Radio Riyadh's "orchestra basic line" on
     nationalanthems.info, and Khafaji's words of 1984. No 🎤 or 👥 for
     either, nothing sung being free
+  · **Anthem adds Jordan**, for eighty-one countries — السلام الملكي
+    الأردني, carried by choice like Qatar and Saudi Arabia, al-Rifai's words
+    being in term until 2035. The Navy Band's recording of the short form,
+    its side-drum roll the 🥁 intro, cut at 2.60 s; a 🎼 in F major at 78
+    from the 1991 World Atlas MIDI on BitMidi, the anthem unchanged since
+    1946; and the first stanza as words. No 🎤 or 👥, nothing sung on
+    Commons
 -->
 
 

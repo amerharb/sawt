@@ -1028,6 +1028,24 @@ SOURCES = {
 		       'on the rule adopted in 0.60.0: national anthems are treated as free '
 		       'to play, as the anthem sites that carry them all do, which is a '
 		       'choice and not a licence'),
+	},	'jo': {
+		'lang': 'ar',
+		'wiki': 'en',
+		# no Wikisource page; the English article's first <poem> is the Arabic,
+		# fully vowelled, the whole anthem in four numbered stanzas with a
+		# chorus. The short form that is played, and that the band plays, is
+		# the first stanza alone, "عاش المليك" between repeat marks that are
+		# stripped with the others
+		'site': 'wikipedia',
+		'page': 'Royal Jordanian Anthem',
+		'poem': 0,
+		'take': [[2, 4]],
+		'stanzas': 1,
+		'pd': ('words Abdul Munim al-Rifai, died 1985, so in term under Jordan\'s '
+		       'life plus fifty until the end of 2035; music Abdul Qader al-Tanir, '
+		       'death year not found. Carried on the rule adopted in 0.60.0: '
+		       'national anthems are treated as free to play, which is a choice '
+		       'and not a licence'),
 	},
 }
 
