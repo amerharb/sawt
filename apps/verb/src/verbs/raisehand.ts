@@ -9,5 +9,6 @@ export const raisehand: Verb = {
 		// sich melden — the German classroom word; Perfekt is "hat sich gemeldet"
 		de: { do: 'Melde dich!', doing: 'Meldet sich', did: 'Meldete sich', done: 'Hat sich gemeldet' },
 		sv: { do: 'Räck upp handen!', doing: 'Räcker upp handen', did: 'Räckte upp handen', done: 'Har räckt upp handen' },
+		es: { do: '¡Levanta la mano!', doing: 'Está levantando la mano', did: 'Levantó la mano', done: 'Ha levantado la mano' },
 	},
 }

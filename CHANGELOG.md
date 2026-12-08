@@ -50,8 +50,10 @@ Open questions carried in:
     whose language they are. The privacy notice's Arabic, German and Swedish
     want one more than any of these, binding as much as its English. So do
     Colour's Spanish and Turkish names and their `language.es` and
-    `language.tr` in eight dictionaries, drafted in 0.52.0 and 0.53.0, and
-    Week's Spanish dictionary, all 172 keys, drafted in 0.59.0
+    `language.tr` in eight dictionaries, drafted in 0.52.0 and 0.53.0,
+    Week's Spanish dictionary, all 172 keys, drafted in 0.59.0, and Verb's 28
+    Spanish words with its `language.es` in eight dictionaries, drafted in
+    0.60.0
   · six apps have no round length — color, week, face, number, verb and
     dino — so their 🕹️ tab is the animals alone. Adding one is a real setting
     with storage and url state behind it, and on a fifteen-colour board 20 and
@@ -266,6 +268,14 @@ In this version so far:
     from the 1991 World Atlas MIDI on BitMidi, the anthem unchanged since
     1946; and the first stanza as words. No 🎤 or 👥, nothing sung on
     Commons
+  · **Verb speaks Spanish** — its fifth sound language: all seven verbs at
+    all four moments, 28 words said by Elvira (es-ES), the voice Week and
+    Colour speak Spanish in, recorded by `tools/regen-audio.py` and heard on a
+    review page. The command is tú, ¡Come!, as Week's Spanish is; ⏳ doing is
+    the progressive, Está comiendo, because the plain present, come, is the
+    command's own word; ⏪ is the pretérito, Comió, and ⌛ the perfecto, Ha
+    comido. `language.es` names it in all eight dictionaries. New paths, so
+    no cache raise
 -->
 
 

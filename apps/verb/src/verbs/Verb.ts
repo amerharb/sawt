@@ -2,7 +2,7 @@
 // of the interface languages in src/i18n.
 import type { Scene } from '../moments'
 
-export type Language = 'en' | 'ar' | 'de' | 'sv'
+export type Language = 'en' | 'ar' | 'de' | 'sv' | 'es'
 
 export type Verb = {
 	// a short English slug — doubles as the animation file name

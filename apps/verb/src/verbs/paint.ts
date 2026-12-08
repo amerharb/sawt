@@ -8,5 +8,6 @@ export const paint: Verb = {
 		ar: { do: 'اُرْسُمْ', doing: 'يرسم', done: 'رسم' },
 		de: { do: 'Mal!', doing: 'Malt', did: 'Malte', done: 'Hat gemalt' },
 		sv: { do: 'Måla!', doing: 'Målar', did: 'Målade', done: 'Har målat' },
+		es: { do: '¡Pinta!', doing: 'Está pintando', did: 'Pintó', done: 'Ha pintado' },
 	},
 }

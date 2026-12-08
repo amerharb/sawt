@@ -8,5 +8,6 @@ export const listen: Verb = {
 		ar: { do: 'اِسْتَمِعْ', doing: 'يستمع', done: 'استمع' },
 		de: { do: 'Hör zu!', doing: 'Hört zu', did: 'Hörte zu', done: 'Hat zugehört' },
 		sv: { do: 'Lyssna!', doing: 'Lyssnar', did: 'Lyssnade', done: 'Har lyssnat' },
+		es: { do: '¡Escucha!', doing: 'Está escuchando', did: 'Escuchó', done: 'Ha escuchado' },
 	},
 }

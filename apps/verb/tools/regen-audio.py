@@ -31,6 +31,7 @@ VOICES = {
 	'ar': 'ar-SA-HamedNeural',
 	'de': 'de-DE-KatjaNeural',
 	'sv': 'sv-SE-SofieNeural',
+	'es': 'es-ES-ElviraNeural',
 }
 
 # lang -> scene -> code -> what to say.
@@ -62,6 +63,14 @@ SPEAK = {
 		'doing': { 'eat': 'äter', 'swim': 'simmar', 'listen': 'lyssnar', 'paint': 'målar', 'cut': 'klipper', 'raisehand': 'räcker upp handen', 'share': 'delar' },
 		'did': { 'eat': 'åt', 'swim': 'simmade', 'listen': 'lyssnade', 'paint': 'målade', 'cut': 'klippte', 'raisehand': 'räckte upp handen', 'share': 'delade' },
 		'done': { 'eat': 'har ätit', 'swim': 'har simmat', 'listen': 'har lyssnat', 'paint': 'har målat', 'cut': 'har klippt', 'raisehand': 'har räckt upp handen', 'share': 'har delat' },
+	},
+	# Spanish speaks to the child as tú, as Week's Spanish does; its doing is
+	# the progressive, because the plain present "come" is the do! word itself
+	'es': {
+		'do': { 'eat': '¡come!', 'swim': '¡nada!', 'listen': '¡escucha!', 'paint': '¡pinta!', 'cut': '¡corta!', 'raisehand': '¡levanta la mano!', 'share': '¡comparte!' },
+		'doing': { 'eat': 'está comiendo', 'swim': 'está nadando', 'listen': 'está escuchando', 'paint': 'está pintando', 'cut': 'está cortando', 'raisehand': 'está levantando la mano', 'share': 'está compartiendo' },
+		'did': { 'eat': 'comió', 'swim': 'nadó', 'listen': 'escuchó', 'paint': 'pintó', 'cut': 'cortó', 'raisehand': 'levantó la mano', 'share': 'compartió' },
+		'done': { 'eat': 'ha comido', 'swim': 'ha nadado', 'listen': 'ha escuchado', 'paint': 'ha pintado', 'cut': 'ha cortado', 'raisehand': 'ha levantado la mano', 'share': 'ha compartido' },
 	},
 }
 

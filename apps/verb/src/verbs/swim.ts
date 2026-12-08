@@ -9,5 +9,6 @@ export const swim: Verb = {
 		// schwimmen takes sein: ist geschwommen, not hat
 		de: { do: 'Schwimm!', doing: 'Schwimmt', did: 'Schwamm', done: 'Ist geschwommen' },
 		sv: { do: 'Simma!', doing: 'Simmar', did: 'Simmade', done: 'Har simmat' },
+		es: { do: '¡Nada!', doing: 'Está nadando', did: 'Nadó', done: 'Ha nadado' },
 	},
 }

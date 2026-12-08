@@ -30,13 +30,16 @@ export const MOMENT_ICONS: Record<Scene, string> = {
  * ambiguous while it plays (it looks like doing) — so its ماضي speaks over
  * the done aftermath scene, the one picture that is unambiguously "past" at
  * every instant. German's did is Präteritum (aß) by the owner's choice; its
- * done is the spoken Perfekt.
+ * done is the spoken Perfekt. Spanish's doing is the progressive, "está
+ * comiendo": its plain present, "come", is the same word as the do! command
+ * "¡come!", so a child would hear one word over two scenes.
  */
 export const MOMENTS: Record<Language, Scene[]> = {
 	en: ['do', 'doing', 'did', 'done'],
 	ar: ['do', 'doing', 'done'],
 	de: ['do', 'doing', 'did', 'done'],
 	sv: ['do', 'doing', 'did', 'done'],
+	es: ['do', 'doing', 'did', 'done'],
 }
 
 // when the selected language does not offer the current moment, fall to the
