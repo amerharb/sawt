@@ -8,5 +8,6 @@ export const share: Verb = {
 		ar: { do: 'شَارِكْ', doing: 'يشارك', done: 'شارك' },
 		de: { do: 'Teil!', doing: 'Teilt', did: 'Teilte', done: 'Hat geteilt' },
 		sv: { do: 'Dela!', doing: 'Delar', did: 'Delade', done: 'Har delat' },
+		es: { do: '¡Comparte!', doing: 'Está compartiendo', did: 'Compartió', done: 'Ha compartido' },
 	},
 }

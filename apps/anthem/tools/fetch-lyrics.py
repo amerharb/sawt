@@ -6,11 +6,14 @@ Fetch an anthem's words from Wikisource into public/lyrics/<code>/<language>.txt
     python3 tools/fetch-lyrics.py cz --dry    # fetch and report, write nothing
     python3 tools/fetch-lyrics.py --list      # what is configured, and why it is allowed
 
-Only words old enough to be public domain belong in this repo, and several anthems
-here are not. Rather than keep a blocklist of the ones to avoid — which fails open,
-since a country nobody thought about would sail through — SOURCES is an allowlist
-and every entry must carry `pd`, a note naming the author and their death year.
-A country that is not listed is refused, so adding one means looking the term up.
+Until 0.60.0 only words old enough to be public domain belonged in this repo;
+since then words still in their poet's term are carried by choice, as anthem sites
+carry them (see the app's README). Either way the term is looked up and written
+down. Rather than keep a blocklist — which fails open, since a country nobody
+thought about would sail through — SOURCES is an allowlist and every entry must
+carry `pd`, a note naming the author and their death year, or saying plainly that
+the words are in term and carried by choice. A country that is not listed is
+refused, so adding one means looking the term up.
 
 The fetcher also checks the stanza count it gets back. Several of these pages hold
 a whole poem when the anthem is only its first stanza, and the Czech act says so
@@ -973,6 +976,76 @@ SOURCES = {
 		       'U Sein Mya Maung (death year not found). The words are set out in '
 		       'section 439(a) of the 2008 constitution, and the Copyright Law of 2019 '
 		       '(section 16(c)) does not protect the constitution or legislation'),
+	},
+	'kz': {
+		'lang': 'kk',
+		'wiki': 'en',
+		# no Wikisource page; the English article's first <poem> is the Cyrillic
+		# text, the two verses with the chorus between them under a "Қайырмасы:"
+		# label, and only the label after the second. Annex 3 of the
+		# constitutional law on state symbols prints the chorus again after the
+		# second verse, which `take` writes out
+		'site': 'wikipedia',
+		'page': 'Menıñ Qazaqstanym',
+		'poem': 0,
+		'take': [[1, 8], [10, 13], [14, 21], [10, 13]],
+		'stanzas': 4,
+		'pd': ('NOT an author-death-year claim. Jumeken Najimedenov died in 1983, and '
+		       'Nursultan Nazarbayev, who revised the words in 2006, is living. The '
+		       'ground is Kazakh law: the anthem is a state symbol (constitutional law '
+		       '258-III of 2007, article 1), its words are set out in that law\'s '
+		       'annex 3, and article 8 of the 1996 copyright law leaves both state '
+		       'symbols and laws outside copyright. Where the term is life plus '
+		       'seventy, Najimedenov\'s words are protected until the end of 2053 and '
+		       'the claim fails there'),
+	},	'sa': {
+		'lang': 'ar',
+		'wiki': 'en',
+		# no Wikisource page; the English article's first <poem> is the Arabic,
+		# fully vowelled, one stanza with a footnote on its fourth line
+		'site': 'wikipedia',
+		'page': 'National Anthem of Saudi Arabia',
+		'poem': 0,
+		'pd': ('NOT a public-domain claim. Ibrahim Khafaji wrote the words in 1984 '
+		       'and died in 2017, so they are in term under Saudi Arabia\'s life plus '
+		       'fifty until the end of 2067. Carried on the rule adopted in 0.60.0: '
+		       'national anthems are treated as free to play, as the anthem sites '
+		       'that carry them all do, which is a choice and not a licence'),
+	},
+	'qa': {
+		'lang': 'ar',
+		'wiki': 'en',
+		# no Wikisource page; the English article's first <poem> is the Arabic,
+		# fully vowelled: the chorus, two verses, the second between repeat marks
+		'site': 'wikipedia',
+		'page': 'As-Salām al-Amīrī',
+		'poem': 0,
+		# the chorus again after the verses, where the article has only its label
+		'take': [[2, 5], [6, 8], [9, 12], [2, 5]],
+		'stanzas': 4,
+		'pd': ('NOT a public-domain claim. Sheikh Mubarak bin Saif Al Thani, who '
+		       'wrote the words for the anthem adopted in 1996, is living. Carried '
+		       'on the rule adopted in 0.60.0: national anthems are treated as free '
+		       'to play, as the anthem sites that carry them all do, which is a '
+		       'choice and not a licence'),
+	},	'jo': {
+		'lang': 'ar',
+		'wiki': 'en',
+		# no Wikisource page; the English article's first <poem> is the Arabic,
+		# fully vowelled, the whole anthem in four numbered stanzas with a
+		# chorus. The short form that is played, and that the band plays, is
+		# the first stanza alone, "عاش المليك" between repeat marks that are
+		# stripped with the others
+		'site': 'wikipedia',
+		'page': 'Royal Jordanian Anthem',
+		'poem': 0,
+		'take': [[2, 4]],
+		'stanzas': 1,
+		'pd': ('words Abdul Munim al-Rifai, died 1985, so in term under Jordan\'s '
+		       'life plus fifty until the end of 2035; music Abdul Qader al-Tanir, '
+		       'death year not found. Carried on the rule adopted in 0.60.0: '
+		       'national anthems are treated as free to play, which is a choice '
+		       'and not a licence'),
 	},
 }
 

@@ -74,8 +74,10 @@ import { ie } from './countries/ie'
 import { india } from './countries/in'
 import { ir } from './countries/ir'
 import { it } from './countries/it'
+import { jo } from './countries/jo'
 import { jp } from './countries/jp'
 import { kr } from './countries/kr'
+import { kz } from './countries/kz'
 import { lr } from './countries/lr'
 import { lu } from './countries/lu'
 import { lv } from './countries/lv'
@@ -93,8 +95,10 @@ import { pk } from './countries/pk'
 import { pr } from './countries/pr'
 import { ps } from './countries/ps'
 import { pt } from './countries/pt'
+import { qa } from './countries/qa'
 import { ro } from './countries/ro'
 import { rs } from './countries/rs'
+import { sa } from './countries/sa'
 import { sk } from './countries/sk'
 import { sm } from './countries/sm'
 import { sv } from './countries/sv'
@@ -187,7 +191,7 @@ const INVITED_TO = new URLSearchParams(window.location.search).get('room') ?? un
 
 function App() {
 	// everything the build supports (after the beta feature flag)
-	const ALL_COUNTRIES: Country[] = [sy, iq, lb, ae, om, us, th, tr, gr, se, ad, al, ar, at, au, az, bd, be, bg, bo, br, ca, ch, cl, cn, co, cu, cz, de, dk, ec, ee, eg, es, fi, fr, gb, hr, hu, id, ie, india, ir, it, jp, kr, lr, lu, lv, mx, nl, no, nz, pe, pk, pl, pr, ps, pt, ro, rs, sk, tn, ua, uy, va, ve, hn, ht, md, pa, sm, sv, mt, mm, to, gt].filter(isVisible)
+	const ALL_COUNTRIES: Country[] = [sy, iq, lb, ae, om, us, th, tr, gr, se, ad, al, ar, at, au, az, bd, be, bg, bo, br, ca, ch, cl, cn, co, cu, cz, de, dk, ec, ee, eg, es, fi, fr, gb, hr, hu, id, ie, india, ir, it, jp, kr, lr, lu, lv, mx, nl, no, nz, pe, pk, pl, pr, ps, pt, ro, rs, sk, tn, ua, uy, va, ve, hn, ht, md, pa, sm, sv, mt, mm, to, gt, kz, qa, sa, jo].filter(isVisible)
 
 	// true while flight-mode downloads are in progress, to show it on the toggle
 	const [caching, setCaching] = useState(false)

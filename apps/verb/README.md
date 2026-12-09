@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-0.59.0-blue.svg)](https://github.com/amerharb/sawt)
+[![Version](https://img.shields.io/badge/version-0.60.0-blue.svg)](https://github.com/amerharb/sawt)
 # Verb
 
 Small React project to learn action words: a child performs each verb in a
@@ -14,20 +14,23 @@ languages — so the app models **moments** instead: language-neutral points in
 time, each filled by every language with its own natural form. The switch in
 the app bar flips every card's animation and word at once:
 
-| | moment | the animation | ar | en | de | sv |
-| --- | --- | --- | --- | --- | --- | --- |
-| ❗ | do! | loops anticipation — the action never starts | كُلْ | Eat! | Iss! | Ät! |
-| ⏳ | doing | loops the action forever | يأكل | Eating | Isst | Äter |
-| ⏪ | did | plays the event **once** before your eyes, then rests | — | Ate | Aß | Åt |
-| ⌛ | done | never shows the action — only the result it left | أكل | Has eaten | Hat gegessen | Har ätit |
+| | moment | the animation | ar | en | de | sv | es |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ❗ | do! | loops anticipation — the action never starts | كُلْ | Eat! | Iss! | Ät! | ¡Come! |
+| ⏳ | doing | loops the action forever | يأكل | Eating | Isst | Äter | Está comiendo |
+| ⏪ | did | plays the event **once** before your eyes, then rests | — | Ate | Aß | Åt | Comió |
+| ⌛ | done | never shows the action — only the result it left | أكل | Has eaten | Hat gegessen | Har ätit | Ha comido |
 
 The animation behavior *is* the grammar: looping = ongoing, played-once =
 completed, aftermath-only = the present state a past act left behind (tap a
-⏪ card to run its event again). Two deliberate language choices: **Arabic
+⏪ card to run its event again). Three deliberate language choices: **Arabic
 shows three moments** — قد أكل adds nothing a child would hear, so its ماضي
 speaks over the aftermath scene, the one picture that is unambiguously past
-at every instant; and **German's ⏪ is Präteritum** (aß / schwamm) with the
-spoken Perfekt living at ⌛ — where swimming takes *sein*: ist geschwommen.
+at every instant; **German's ⏪ is Präteritum** (aß / schwamm) with the
+spoken Perfekt living at ⌛ — where swimming takes *sein*: ist geschwommen;
+and **Spanish's ⏳ is the progressive**, está comiendo, because its plain
+present, come, is the same word as the ❗ command ¡come!, and a child would
+hear one word over two scenes.
 The app never names any of this; the scene carries the meaning.
 
 ## The animations
@@ -64,6 +67,7 @@ glasses, teal dress — the app's second recurring character.
 - English
 - German (Deutsch)
 - Swedish (Svenska)
+- Spanish (Español)
 
 ## Interface languages
 - English

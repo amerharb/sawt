@@ -8,5 +8,6 @@ export const eat: Verb = {
 		ar: { do: 'كُلْ', doing: 'يأكل', done: 'أكل' },
 		de: { do: 'Iss!', doing: 'Isst', did: 'Aß', done: 'Hat gegessen' },
 		sv: { do: 'Ät!', doing: 'Äter', did: 'Åt', done: 'Har ätit' },
+		es: { do: '¡Come!', doing: 'Está comiendo', did: 'Comió', done: 'Ha comido' },
 	},
 }
