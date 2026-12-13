@@ -29,6 +29,7 @@ import argparse
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +47,7 @@ VOICES = {
 	'he': 'he-IL-HilaNeural',
 	'es': 'es-ES-ElviraNeural',
 	'tr': 'tr-TR-EmelNeural',
+	'pt': 'pt-PT-RaquelNeural',
 }
 
 # (language, code) -> what to say, where it differs from what is shown
@@ -104,10 +106,27 @@ def main() -> None:
 	out.mkdir(parents=True, exist_ok=True)
 	tmp = out / '_tmp.mp3'
 	for code, _, spoken in plan:
-		subprocess.run(['python3', '-m', 'edge_tts', '-v', voice, '-t', spoken,
-		                '--write-media', str(tmp)], check=True, capture_output=True)
-		if tmp.stat().st_size < 2000:
-			sys.exit(f'{code}: synthesis came back empty')
+		# The speech service sometimes answers a word with no audio at all, and
+		# keeps refusing that exact request: Portuguese's Raquel did it on a third
+		# of the colours in December 2026 ("Branco", "ciano", "azul-petróleo"),
+		# while "branco", "Branco." or the same word a hair faster came back, and
+		# "ciano" only with a comma after it. So a refused word is asked for again
+		# in those harmless variants — lower case, a closing full stop or comma,
+		# the rate one per cent either way — and the one that answers is said.
+		forms = [spoken, spoken.lower()]
+		variants = [(t, r) for t in dict.fromkeys(forms + [f + '.' for f in forms] + [f + ',' for f in forms])
+		            for r in ('+0%', '+1%', '-1%')]
+		for text, rate in variants:
+			tmp.unlink(missing_ok=True)
+			done = subprocess.run(['python3', '-m', 'edge_tts', '-v', voice, '-t', text, f'--rate={rate}',
+			                       '--write-media', str(tmp)], capture_output=True)
+			if done.returncode == 0 and tmp.exists() and tmp.stat().st_size >= 2000:
+				if (text, rate) != (spoken, '+0%'):
+					print(f'  {code}  said as "{text}" at rate {rate}')
+				break
+			time.sleep(1)
+		else:
+			sys.exit(f'{code}: no audio for any variant of "{spoken}"')
 		# match the rest of the library: mono, 24 kHz, 64 kbps AAC
 		subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(tmp),
 		                '-ac', '1', '-ar', '24000', '-c:a', 'aac', '-b:a', '64k',

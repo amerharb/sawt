@@ -11,5 +11,6 @@ export const brown: Color = {
 		he: 'חום',
 		es: 'Marrón',
 		tr: 'Kahverengi',
+		pt: 'Castanho',
 	},
 }

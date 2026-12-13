@@ -11,5 +11,6 @@ export const green: Color = {
 		he: 'ירוק',
 		es: 'Verde',
 		tr: 'Yeşil',
+		pt: 'Verde',
 	},
 }

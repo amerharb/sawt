@@ -23,5 +23,6 @@ export const purple: Color = {
 		he: 'ארגמן',
 		es: 'Morado',
 		tr: 'Mor',
+		pt: 'Roxo',
 	},
 }

@@ -11,5 +11,6 @@ export const cyan: Color = {
 		he: 'ציאן',
 		es: 'Cian',
 		tr: 'Camgöbeği',
+		pt: 'Ciano',
 	},
 }

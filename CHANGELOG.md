@@ -51,9 +51,10 @@ Open questions carried in:
     want one more than any of these, binding as much as its English. So do
     Colour's Spanish and Turkish names and their `language.es` and
     `language.tr` in eight dictionaries, drafted in 0.52.0 and 0.53.0,
-    Week's Spanish dictionary, all 172 keys, drafted in 0.59.0, and Verb's 28
+    Week's Spanish dictionary, all 172 keys, drafted in 0.59.0, Verb's 28
     Spanish words with its `language.es` in eight dictionaries, drafted in
-    0.60.0
+    0.60.0, and Colour's fifteen Portuguese names with its `language.pt`,
+    drafted in 0.61.0
   · six apps have no round length — color, week, face, number, verb and
     dino — so their 🕹️ tab is the animals alone. Adding one is a real setting
     with storage and url state behind it, and on a fifteen-colour board 20 and
@@ -245,6 +246,16 @@ Open questions carried in:
     legible sheet would settle it (midi/README.md, "Not yet sourced")
 
 In this version so far:
+  · **Colour speaks Portuguese** — its ninth sound language: all fifteen
+    colours said by Raquel (pt-PT), the voice Flag speaks Portuguese in, so
+    the names are Portugal's — Castanho, Cinzento, Cor-de-rosa — and teal is
+    Azul-petróleo, the petrol blue four other languages name it after.
+    `language.pt` names it in all eight dictionaries, Flag's own words. The
+    speech service refused Raquel a third of the words as written, a
+    different third each run, so `tools/regen-audio.py` now asks again in
+    harmless variants (lower case, a closing full stop or comma, the rate
+    one per cent either way) and prints which one it said. Not reviewed by
+    ear, as Spanish was not. New paths, so no cache raise
 -->
 
 

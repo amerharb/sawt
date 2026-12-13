@@ -11,5 +11,6 @@ export const black: Color = {
 		he: 'שחור',
 		es: 'Negro',
 		tr: 'Siyah',
+		pt: 'Preto',
 	},
 }

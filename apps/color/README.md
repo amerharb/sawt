@@ -53,11 +53,18 @@ three carry different words for `#8000FF` and `#800080`:
 | Swedish | Violett | Lila | Magenta |
 | Spanish | Violeta | Morado | Magenta |
 | Turkish | Menekşe | Mor | Fuşya |
+| Portuguese | Violeta | Roxo | Magenta |
 
 The distinction is spectral violet (`#8000FF`) against non-spectral purple
 (`#800080`) — values the palette now hits exactly. German and Swedish keep *Lila*
 for the purple rather than *Purpur*, which names a redder and more literary colour
-than this swatch, and Spanish takes *Morado* over *Púrpura* for the same reason.
+than this swatch, and Spanish takes *Morado* over *Púrpura* for the same reason,
+as Portuguese takes *Roxo*.
+
+Portuguese is Portugal's, as Flag's is, said by the same voice: `#804000` is
+*Castanho* rather than Brazil's *Marrom*, `#808080` *Cinzento* rather than
+*Cinza*, and `#FF80C0` *Cor-de-rosa*. `#008080` is *Azul-petróleo*, the same
+petrol blue German, Swedish, Arabic and Turkish name it after.
 
 ## Languages supported
 Spoken (what you hear and guess):
@@ -69,6 +76,7 @@ Spoken (what you hear and guess):
 - Hebrew
 - Spanish
 - Turkish
+- Portuguese
 
 The interface is separately available in eight languages: English, Arabic,
 German, Greek, Swedish, Thai, Turkish and Simplified Chinese.
@@ -244,7 +252,7 @@ A new colour is recorded the same way, one language at a time, with
 ### For sound
 Color name pronunciations synthesized with Microsoft Edge neural
 text-to-speech voices: English (Ava), Arabic (Amany), German (Katja),
-Swedish (Sofie), Ukrainian (Polina), Hebrew (Hila), Spanish (Elvira) and Turkish
-(Emel), like the sister projects.
+Swedish (Sofie), Ukrainian (Polina), Hebrew (Hila), Spanish (Elvira), Turkish
+(Emel) and Portuguese (Raquel), like the sister projects.
 The game's correct/wrong feedback sounds are shared with the
 [Flag](../flag) sister project.

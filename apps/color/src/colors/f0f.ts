@@ -23,5 +23,6 @@ export const magenta: Color = {
 		he: 'מג\'נטה',
 		es: 'Magenta',
 		tr: 'Fuşya',
+		pt: 'Magenta',
 	},
 }
