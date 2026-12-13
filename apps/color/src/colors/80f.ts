@@ -19,5 +19,6 @@ export const violet: Color = {
 		he: 'סגול',
 		es: 'Violeta',
 		tr: 'Menekşe',
+		pt: 'Violeta',
 	},
 }

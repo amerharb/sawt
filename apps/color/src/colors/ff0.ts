@@ -11,5 +11,6 @@ export const yellow: Color = {
 		he: 'צהוב',
 		es: 'Amarillo',
 		tr: 'Sarı',
+		pt: 'Amarelo',
 	},
 }

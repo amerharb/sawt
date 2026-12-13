@@ -11,5 +11,6 @@ export const orange: Color = {
 		he: 'כתום',
 		es: 'Naranja',
 		tr: 'Turuncu',
+		pt: 'Laranja',
 	},
 }

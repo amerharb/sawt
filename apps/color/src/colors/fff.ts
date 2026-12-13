@@ -11,5 +11,6 @@ export const white: Color = {
 		he: 'לבן',
 		es: 'Blanco',
 		tr: 'Beyaz',
+		pt: 'Branco',
 	},
 }

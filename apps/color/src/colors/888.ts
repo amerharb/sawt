@@ -11,5 +11,6 @@ export const gray: Color = {
 		he: 'אפור',
 		es: 'Gris',
 		tr: 'Gri',
+		pt: 'Cinzento',
 	},
 }

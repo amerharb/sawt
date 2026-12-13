@@ -15,6 +15,7 @@ export const august: Month = {
 		uk: 'Серпень',
 		he: 'אוגוסט',
 		es: 'Agosto',
+		pt: 'Agosto',
 	},
 	short: {
 		en: 'Aug',

@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-0.60.0-blue.svg)](https://github.com/amerharb/week)
+[![Version](https://img.shields.io/badge/version-0.61.0-blue.svg)](https://github.com/amerharb/week)
 # Week
 
 Small react project that draws the year as one line — the seasons, the months,
@@ -45,6 +45,7 @@ Spoken (what you hear and guess):
 - Greek
 - Turkish
 - Spanish
+- Portuguese, as it is said in Portugal
 
 The interface is separately available in ten languages: English, Arabic, German,
 Greek, Swedish, Thai, Turkish, Simplified Chinese, Hebrew and Spanish. Arabic
@@ -248,8 +249,9 @@ To add a language:
 The names of the days, months and seasons are synthesized with Microsoft Edge
 neural text-to-speech voices: English (Ava), Arabic (Fatima, from the
 Emirates), German (Katja), Swedish (Sofie), Ukrainian (Polina), Hebrew (Hila),
-Greek (Athina), Turkish (Emel) and Spanish (Elvira, from Spain, the voice of
-Colour's Spanish).
+Greek (Athina), Turkish (Emel), Spanish (Elvira, from Spain, the voice of
+Colour's Spanish) and Portuguese (Raquel, from Portugal, the voice of Flag's and
+Colour's Portuguese).
 The game's correct/wrong/give-up feedback sounds are shared with the
 [Color](../color) and
 [Flag](../flag) sister projects.

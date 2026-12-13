@@ -11,5 +11,6 @@ export const teal: Color = {
 		he: 'כחול נפט',
 		es: 'Verde azulado',
 		tr: 'Petrol mavisi',
+		pt: 'Azul-petróleo',
 	},
 }

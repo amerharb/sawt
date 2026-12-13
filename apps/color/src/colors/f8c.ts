@@ -11,5 +11,6 @@ export const pink: Color = {
 		he: 'ורוד',
 		es: 'Rosa',
 		tr: 'Pembe',
+		pt: 'Cor-de-rosa',
 	},
 }

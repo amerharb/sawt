@@ -14,5 +14,6 @@ export const friday: Day = {
 		uk: 'П’ятниця',
 		he: 'יום שישי',
 		es: 'Viernes',
+		pt: 'Sexta-feira',
 	},
 }

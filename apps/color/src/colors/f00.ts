@@ -11,5 +11,6 @@ export const red: Color = {
 		he: 'אדום',
 		es: 'Rojo',
 		tr: 'Kırmızı',
+		pt: 'Vermelho',
 	},
 }

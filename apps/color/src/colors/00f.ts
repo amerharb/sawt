@@ -11,5 +11,6 @@ export const blue: Color = {
 		he: 'כחול',
 		es: 'Azul',
 		tr: 'Mavi',
+		pt: 'Azul',
 	},
 }
