@@ -15,6 +15,7 @@ export const january: Month = {
 		uk: 'Січень',
 		he: 'ינואר',
 		es: 'Enero',
+		pt: 'Janeiro',
 	},
 	short: {
 		en: 'Jan',

@@ -14,5 +14,6 @@ export const winter: Season = {
 		uk: 'Зима',
 		he: 'חורף',
 		es: 'Invierno',
+		pt: 'Inverno',
 	},
 }

@@ -15,6 +15,7 @@ export const july: Month = {
 		uk: 'Липень',
 		he: 'יולי',
 		es: 'Julio',
+		pt: 'Julho',
 	},
 	short: {
 		en: 'Jul',

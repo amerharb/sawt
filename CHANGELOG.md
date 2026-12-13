@@ -53,8 +53,8 @@ Open questions carried in:
     `language.tr` in eight dictionaries, drafted in 0.52.0 and 0.53.0,
     Week's Spanish dictionary, all 172 keys, drafted in 0.59.0, Verb's 28
     Spanish words with its `language.es` in eight dictionaries, drafted in
-    0.60.0, and Colour's fifteen Portuguese names with its `language.pt`,
-    drafted in 0.61.0
+    0.60.0, and Colour's fifteen and Week's 23 Portuguese names with their
+    `language.pt` in eight and ten dictionaries, drafted in 0.61.0
   · six apps have no round length — color, week, face, number, verb and
     dino — so their 🕹️ tab is the animals alone. Adding one is a real setting
     with storage and url state behind it, and on a fifteen-colour board 20 and
@@ -256,6 +256,14 @@ In this version so far:
     harmless variants (lower case, a closing full stop or comma, the rate
     one per cent either way) and prints which one it said. Not reviewed by
     ear, as Spanish was not. New paths, so no cache raise
+  · **Week speaks Portuguese** — its tenth sound language, all 23 names said
+    by Raquel (pt-PT), as Colour's are: Domingo, Segunda-feira to
+    Sexta-feira and Sábado, Janeiro to Dezembro, Inverno to Outono. The days
+    are the full forms rather than Portugal's everyday segunda and terça.
+    `language.pt` names it in all ten dictionaries, Spanish's included.
+    `tools/regen-audio.py` takes Colour's loop of harmless variants, though
+    Raquel answered all 23 as written. Sound only: the interface stays in its
+    ten languages. Not reviewed by ear. New paths, so no cache raise
 -->
 
 
