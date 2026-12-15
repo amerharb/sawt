@@ -246,6 +246,12 @@ Open questions carried in:
     legible sheet would settle it (midi/README.md, "Not yet sourced")
 
 In this version so far:
+  · **Jordan's words are the whole anthem** — four stanzas, with the chorus
+    written out after the second, third and fourth, 27 lines where 0.60.0
+    carried the short form's three. The recording and the 🎼 are unchanged,
+    still the short form the band plays. `fetch-lyrics.py` takes them from
+    the same page, skipping its stanza numbers and chorus labels; "عاش
+    المليك" is still written once where it is sung twice
 -->
 
 

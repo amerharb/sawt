@@ -19,11 +19,12 @@ export const jo: Country = {
 		name: {
 			en: 'Peace to the King of Jordan',
 		},
-		// The short form, the first stanza alone, which is what is played and
-		// what the band plays; the whole anthem, four stanzas and a chorus, is
-		// kept for special occasions. From the English Wikipedia's vowelled
-		// Arabic (see fetch-lyrics.py), whose repeat marks around "عاش المليك"
-		// are stripped, so the line is written once where it is sung twice.
+		// The whole anthem: four stanzas, the chorus after the second, third
+		// and fourth, written out each time. What is played, and what the band
+		// plays, is the short form, the first stanza alone; the rest is kept
+		// for special occasions. From the English Wikipedia's vowelled Arabic
+		// (see fetch-lyrics.py), whose repeat marks around "عاش المليك" are
+		// stripped, so the line is written once where it is sung twice.
 		//
 		// Carried as a choice, not on a public-domain claim: since 0.60.0 the
 		// app treats national anthems as free to play. Abdul Munim al-Rifai
