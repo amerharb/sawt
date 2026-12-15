@@ -9,6 +9,101 @@ Each app also keeps its own `CHANGELOG.md`, covering the years it spent as a
 separate repository up to 0.17.0. Those files are frozen — everything from
 0.18.0 onwards is recorded here.
 
+## [0.62.0] 2026-12-15
+
+Anthem adds Morocco, and Jordan's words are now the whole anthem.
+
+Needs saha ≥ 0.6.0, sada ≥ 0.10.0 and baab ≥ 0.5.0, unchanged from 0.61.0;
+production runs saha 0.7.0, sada 0.12.0 and baab 0.6.0 — each said so at
+`/health` on 2026-12-15.
+
+### Added
+- **Anthem adds Morocco** — النشيد الشريف, its eighty-second country, on the
+  rule of 0.60.0: Léo Morgan's music is in term until 2054 and Ali Squalli
+  Houssaini's words until 2088, so it is carried by choice. 🎺 is the United
+  States Navy Band's recording, the anthem once in F minor; the band starts on
+  the first sung note, so there is no intro. 🎼 is the tune of a band MIDI on
+  Commons, checked against the official score printed with Dahir 1-05-99 of
+  2005, at that score's ♩ = 72, chosen by ear over the band's 67. The words are
+  all twenty lines, from Wikipedia's vowelled Arabic, with line 8's "ذِكْرَىٰ"
+  corrected by hand to "ذِكْرُ", the "ذكر" of the official text in the dahir's
+  annex. The dahir fixes the words and the score and sets no limit on the
+  anthem's use. No 🎤 or 👥: nothing sung is on Commons
+
+### Changed
+- **Jordan's words are the whole anthem** — four stanzas, the chorus written out
+  after the second, third and fourth: 27 lines where 0.60.0 carried the short
+  form's three. The recording and 🎼 stay the short form the band plays.
+  `fetch-lyrics.py` takes them from the same page, skipping its stanza numbers
+  and chorus labels; "عاش المليك" is still written once where it is sung twice
+
+Deployment notes: nothing to configure. After the merge, check that Vercel
+started ten production builds — 0.61.0's merge started all ten, as its statuses
+on GitHub show — then that Anthem lists Morocco, plays its 🎺 from the first note
+with no 🥁, and plays its 🎼. New this version: Morocco's words carry a hand
+correction to the dahir's text, so a re-fetch with `--force` would undo it, as
+it would Egypt's and Puerto Rico's; Morocco's MIDI stays out of the repository,
+its PD-self tag on Commons not trusted, the file being one of the 1991 World
+Atlas set. Still open from 0.61.0: Colour's fifteen and Week's 23 Portuguese
+names, and `language.pt` in eight and ten dictionaries, were machine-drafted and
+not heard by anyone who speaks Portuguese, and want a reader like the rest.
+Still open from 0.60.0: Kazakhstan rests on Kazakh law, which fails where the
+term is life plus seventy: Qaldayaqov's music is protected there until the end
+of 2062, Najimedenov's words until 2053, and Nazarbayev, who revised them, is
+living; its anthem law forbids building other works on the anthem, which 🎼,
+being the tune itself, is not read as doing. The new rule opens what was left on
+terms alone — Bosnia and Herzegovina, and China's and Pakistan's words, Morocco
+having come in on it in this version — but not the countries left out on anthem
+laws, nor Greenland, which has no free recording. Qatar has no 🎼 until a legible
+sheet turns up; BitMidi's two files are the anthem of 1954 to 1996. Still open
+from 0.57.0: a courtyard round on Week's timeline, which local dev cannot reach
+— a room of two new Weeks (23 names), and one with a Week from 0.56.0 in it (the
+days alone, the months and seasons dimmed). Still open from 0.58.0: San Marino
+plays the anthem as it stands, and its recording and 🎼 follow the official
+version when the bill before its Council is passed, which nothing flags, so it
+is checked by hand; Tonga's and San Marino's 🎺 are renderings, not performances;
+Myanmar's words rest on its 2019 copyright act leaving the constitution
+unprotected, U Sein Mya Maung's death year being unknown; and Guatemala's ban on
+singing a shortened version is not read as a block, the app singing nothing. The
+Install Command pending stands: none of the ten Vercel projects sets one, so
+each runs Vercel's default install, where the root README says to override it
+with `npm ci --include-workspace-root --workspace=<app>`. Carried by choice:
+Face's home tile stays beta-gated, a one-word change in `apps/home/src/apps.ts`.
+Outside this repository: Fly.io's data processing agreement is pre-signed by Fly
+and active only once the customer signs it (fly.io/documents). Still open: the
+strings want a native reader, Arabic first — the feedback sheet's 21
+`feedback.*` and the sign-in sheet's 40 `baab.*` and `tab.profile`,
+machine-drafted in eight languages, 68 dictionaries with Week's Hebrew, and
+Week's Spanish dictionary besides — Verb's Spanish words, the notice's Arabic,
+German and Swedish, which bind as much as its English, and Colour's Spanish and
+Turkish names with their `language.es` and `language.tr`. English 0–12 in Number
+are still the recordings of an archive.org upload that states no licence, where
+thirteen and up are Ava's; German's 84 words past twenty were heard but not read
+by a German speaker. Six apps have no round length — color, week, face, number,
+verb and dino — so a round is the whole board: ten cards in Dino, 105 in
+Number's English, German and Swedish, and 23 in Week. ARCHITECTURE.md §12 wants
+one drawing for both machines, and §12's solo states are still unnamed in
+`useGame`; the item lists still lock for the whole of a room. Sign-in mail goes
+through Resend, a US company sending through Amazon Web Services; moving it to a
+European provider is in baab's TODO. Vercel takes its Node version from
+`engines`, whose range moves to a newer major the day Vercel adds one, where
+CI's `node-version: 24` moves only by hand. baab's `/v1/verify` still answers
+`{status:"ok"}` where the profile would save a round trip, and a session lasts
+180 days from sign-in whatever its use. Anthem: 👥 and 🎤 stay beta, seven
+countries with a choir and three with a solo voice, out of eighty-two;
+Australia's 🎤 is open, Peter Dawson's 1927 being too long and opening on an
+orchestral introduction; China and Pakistan carry no words, which the new rule
+now allows; Pakistan, Finland, Brazil and Estonia have no 🎤 or 👥 for want of a
+sung recording newer than a 78; Romania's words differ from the law's in a
+little punctuation; Bangladesh's 🎼 rests on a share-alike engraving; Puerto
+Rico's 🎺 is the 1860s danza by choice and its 🎼 rests on one 548 px sheet;
+Azerbaijan's words are carried as Ahmad Javad's, as its laws have them;
+Andorra's Greek and the United States' Swedish names differ from Map's; the
+Dominican Republic waits on a call about Law 210-19; and the Philippines,
+Iceland, Lithuania and Costa Rica are left out on their anthem laws. The Ghibli
+prompts were not recorded. Window Seat's spacing and placements are to be shown
+side by side with the system font before any is chosen.
+
 ## [0.61.0] 2026-12-13
 
 Colour and Week speak Portuguese, as it is said in Portugal, in the voice Flag

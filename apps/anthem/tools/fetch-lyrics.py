@@ -1028,24 +1028,49 @@ SOURCES = {
 		       'on the rule adopted in 0.60.0: national anthems are treated as free '
 		       'to play, as the anthem sites that carry them all do, which is a '
 		       'choice and not a licence'),
-	},	'jo': {
+	},
+	'jo': {
 		'lang': 'ar',
 		'wiki': 'en',
 		# no Wikisource page; the English article's first <poem> is the Arabic,
 		# fully vowelled, the whole anthem in four numbered stanzas with a
 		# chorus. The short form that is played, and that the band plays, is
-		# the first stanza alone, "عاش المليك" between repeat marks that are
-		# stripped with the others
+		# the first stanza alone; the file carries the whole anthem, the
+		# chorus written out after the second, third and fourth stanzas where
+		# the page prints only its label. `take` skips the stanza numbers and
+		# those labels. "عاش المليك" sits between repeat marks, stripped with
+		# the others, so it is written once where it is sung twice
 		'site': 'wikipedia',
 		'page': 'Royal Jordanian Anthem',
 		'poem': 0,
-		'take': [[2, 4]],
-		'stanzas': 1,
+		'take': [[2, 4], [6, 9], [11, 14], [16, 19], [11, 14], [22, 25], [11, 14]],
+		'stanzas': 7,
 		'pd': ('words Abdul Munim al-Rifai, died 1985, so in term under Jordan\'s '
 		       'life plus fifty until the end of 2035; music Abdul Qader al-Tanir, '
 		       'death year not found. Carried on the rule adopted in 0.60.0: '
 		       'national anthems are treated as free to play, which is a choice '
 		       'and not a licence'),
+	},
+	'ma': {
+		'lang': 'ar',
+		'wiki': 'en',
+		# no Wikisource page; the English article's first <poem> is the Arabic,
+		# fully vowelled, citing the Academy of the Kingdom of Morocco's 2005
+		# book on the national songs. Twenty short lines in one block, which is
+		# how nationalanthems.info sets them too, and all of it is sung. The
+		# file was then corrected by hand in one word, line 8's "ذِكْرَىٰ" to
+		# "ذِكْرُ", the "ذكر" of the official text in the annex to Dahir 1-05-99
+		# of 2005, so a re-fetch would undo it
+		'site': 'wikipedia',
+		'page': 'Cherifian Anthem',
+		'poem': 0,
+		'stanzas': 1,
+		'expect_lines': 20,
+		'pd': ('words Ali Squalli Houssaini, died 2018, so in term under Morocco\'s '
+		       'life plus seventy until the end of 2088; music Léo Morgan, died '
+		       '1984, in term until the end of 2054. Carried on the rule adopted in '
+		       '0.60.0: national anthems are treated as free to play, which is a '
+		       'choice and not a licence'),
 	},
 }
 
