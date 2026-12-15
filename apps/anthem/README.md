@@ -57,6 +57,7 @@ Sister project of [Flag](../flag),
 - Malta 🇲🇹
 - Mexico 🇲🇽
 - Moldova 🇲🇩
+- Morocco 🇲🇦
 - Myanmar 🇲🇲
 - Netherlands 🇳🇱
 - New Zealand 🇳🇿

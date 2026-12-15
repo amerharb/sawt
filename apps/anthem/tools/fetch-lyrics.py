@@ -1051,6 +1051,27 @@ SOURCES = {
 		       'national anthems are treated as free to play, which is a choice '
 		       'and not a licence'),
 	},
+	'ma': {
+		'lang': 'ar',
+		'wiki': 'en',
+		# no Wikisource page; the English article's first <poem> is the Arabic,
+		# fully vowelled, citing the Academy of the Kingdom of Morocco's 2005
+		# book on the national songs. Twenty short lines in one block, which is
+		# how nationalanthems.info sets them too, and all of it is sung. The
+		# file was then corrected by hand in one word, line 8's "ذِكْرَىٰ" to
+		# "ذِكْرُ", the "ذكر" of the official text in the annex to Dahir 1-05-99
+		# of 2005, so a re-fetch would undo it
+		'site': 'wikipedia',
+		'page': 'Cherifian Anthem',
+		'poem': 0,
+		'stanzas': 1,
+		'expect_lines': 20,
+		'pd': ('words Ali Squalli Houssaini, died 2018, so in term under Morocco\'s '
+		       'life plus seventy until the end of 2088; music Léo Morgan, died '
+		       '1984, in term until the end of 2054. Carried on the rule adopted in '
+		       '0.60.0: national anthems are treated as free to play, which is a '
+		       'choice and not a licence'),
+	},
 }
 
 

@@ -252,6 +252,15 @@ In this version so far:
     still the short form the band plays. `fetch-lyrics.py` takes them from
     the same page, skipping its stanza numbers and chorus labels; "عاش
     المليك" is still written once where it is sung twice
+  · **Anthem adds Morocco** — النشيد الشريف, on the 0.60.0 rule: Léo
+    Morgan's music is in term until 2054, Ali Squalli Houssaini's words
+    until 2088. 🎺 is the Navy Band's tape, the anthem once in F minor with
+    no intro. 🎼 is the tune of a band MIDI on Commons, checked against the
+    official score printed with Dahir 1-05-99 of 2005; tempo 72, the
+    score's marking, chosen by ear over the band's 67. The words are all
+    twenty lines, from Wikipedia, with line 8's "ذِكْرَىٰ" corrected by hand
+    to "ذِكْرُ", the "ذكر" of the official text in the dahir's annex. The
+    dahir fixes the words and the score and sets no limit on the anthem's use
 -->
 
 
