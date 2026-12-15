@@ -88,8 +88,10 @@ export type Country = {
 			// lives outside the bundle, one file per language, at
 			// `public/lyrics/<code>/<language>.txt` — the same shape as the sound
 			// folders. A country with more than one official version (Belgium,
-			// Switzerland) lists each. Only lyrics old enough to be public domain
-			// are carried; several anthems in this project are still in copyright.
+			// Switzerland) lists each. Until 0.60.0 only lyrics old enough to be
+			// public domain were carried; since then words still in their poet's
+			// term are carried by choice, as anthem sites carry them, and the
+			// country file says so with the term written out.
 			lyrics?: NativeLanguage[],
 			composed?: string, // ISO date 'yyyy-mm-dd', 'yyyy-mm' or 'yyyy'
 			adopted?: string, // ISO date 'yyyy-mm-dd', 'yyyy-mm' or 'yyyy' some countries have no adoption day
