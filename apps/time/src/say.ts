@@ -2,13 +2,19 @@
  * Saying the time aloud, by stitching short recorded clips together rather
  * than recording every time whole.
  *
- * The analog clock in English needs twenty-four clips: the twelve hours, "o'clock",
- * and eleven ways of saying the minutes — "five past" round to "half past",
- * then "twenty-five to" back down to "five to". A time is one or two of them:
+ * The analog clock in English needs thirty-five clips: the twelve hours, eleven
+ * ways of saying the minutes — "five past" round to "half past", then
+ * "twenty-five to" back down to "five to" — and the twelve o'clock times,
+ * each recorded whole. A time is one or two of them:
  *
- *   6:00  →  six · o'clock
+ *   6:00  →  six o'clock
  *   6:15  →  quarter past · six
  *   5:45  →  quarter to · six      (counted to the next hour)
+ *
+ * The o'clock times are whole because a word is said differently where it
+ * stands: an hour recorded on its own falls, as the last word of a sentence
+ * does, which is right at the end of "quarter past six" but wrong at the
+ * start of "six o'clock", where it leads on to the next word.
  *
  * Stitching was chosen over 144 whole phrases because the digital clock will
  * need the same thing at the minute, in 24-hour time — an hour and one of
@@ -39,7 +45,18 @@ export const ANALOG_CLIPS: Record<SoundLanguage, Record<string, string>> = {
 		h10: 'ten',
 		h11: 'eleven',
 		h12: 'twelve',
-		oclock: "o'clock",
+		oclock1: "one o'clock",
+		oclock2: "two o'clock",
+		oclock3: "three o'clock",
+		oclock4: "four o'clock",
+		oclock5: "five o'clock",
+		oclock6: "six o'clock",
+		oclock7: "seven o'clock",
+		oclock8: "eight o'clock",
+		oclock9: "nine o'clock",
+		oclock10: "ten o'clock",
+		oclock11: "eleven o'clock",
+		oclock12: "twelve o'clock",
 		past5: 'five past',
 		past10: 'ten past',
 		past15: 'quarter past',
@@ -61,7 +78,7 @@ const nextHour = (hour: number) => (hour % 12) + 1
 export function analogClips(lang: SoundLanguage, time: ClockTime): string[] {
 	switch (lang) {
 		case 'en':
-			if (time.minute === 0) return [`h${time.hour}`, 'oclock']
+			if (time.minute === 0) return [`oclock${time.hour}`]
 			if (time.minute <= 30) return [`past${time.minute}`, `h${time.hour}`]
 			return [`to${60 - time.minute}`, `h${nextHour(time.hour)}`]
 	}

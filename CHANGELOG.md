@@ -273,14 +273,16 @@ In this version so far:
     English and Arabic come next — and no game: 🕹️ holds its place, disabled.
     Interface in English and Arabic. The landing page has its tile, beta
   · **Time says the time in English** — as an analog clock is read: "six
-    o'clock", "quarter past six", "quarter to six". Stitched from 24 short clips
-    by Ava — the twelve hours, "o'clock" and eleven ways of saying the minutes —
-    played back to back through Web Audio, each trimmed of its silence, rather
-    than 144 whole phrases, so the digital clock can be said the same way at the
-    minute. `src/say.ts` holds the clips and the order they go in, and
-    `tools/regen-audio.py` records them from it. When it is said is a setting
-    while both are tried: once the hands rest after a tap (⏳), or only on 🔊 (👆);
-    🔊 says it either way. Not heard by anyone yet, the joins above all
+    o'clock", "quarter past six", "quarter to six". Stitched from short clips by
+    Ava — eleven ways of saying the minutes and the twelve hours that follow
+    them — played back to back through Web Audio, each trimmed of its silence,
+    rather than 144 whole phrases, so the digital clock can be said the same way
+    at the minute. The twelve o'clock times are recorded whole: an hour said on
+    its own falls like the end of a sentence, which sounded wrong at the start
+    of "three o'clock". 35 clips. `src/say.ts` holds them and the order they go
+    in, and `tools/regen-audio.py` records them from it. When it is said is a
+    setting while both are tried: once the hands rest after a tap (⏳), or only
+    on 🔊 (👆); 🔊 says it either way
 -->
 
 

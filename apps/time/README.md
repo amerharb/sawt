@@ -22,9 +22,12 @@ before anything is built on it:
   between the two.
 - **The time is said aloud in English**, as people read an analog clock:
   "six o'clock", "quarter past six", "quarter to six". It is stitched from
-  short clips rather than recorded whole — the twelve hours, "o'clock" and
-  eleven ways of saying the minutes, 24 clips in all — so that the digital
-  clock, read to the minute, can be said the same way later. `src/say.ts`
+  short clips rather than recorded whole — eleven ways of saying the minutes
+  and the twelve hours that follow them — so that the digital clock, read to
+  the minute, can be said the same way later. The twelve o'clock times are
+  the exception, each recorded whole: an hour said on its own falls, as the
+  last word of a sentence does, which is wrong at the start of "six o'clock".
+  35 clips in all. `src/say.ts`
   holds the clips and the rule for putting them together; each language has
   its own, since Arabic puts the hour first ("الرابعة والنصف"), and Arabic is
   next.

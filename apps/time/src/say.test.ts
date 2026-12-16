@@ -36,6 +36,6 @@ describe('English, analog', () => {
 			}
 		}
 		expect([...used].sort()).toEqual(Object.keys(ANALOG_CLIPS.en).sort())
-		expect(used.size).toBe(24)
+		expect(used.size).toBe(35)
 	})
 })
