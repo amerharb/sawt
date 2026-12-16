@@ -20,13 +20,32 @@ before anything is built on it:
 - **The digital clock** is a placeholder. It is to be a flip clock, set to the
   minute rather than to five, and designed later. 🔢 in the bar and ⚙️ switch
   between the two.
-- **No sounds yet.** Saying the time comes next, in English and Arabic: the
-  analog clock read as people say it — "quarter to six", "الرابعة والنصف".
+- **The time is said aloud in English**, as people read an analog clock:
+  "six o'clock", "quarter past six", "quarter to six". It is stitched from
+  short clips rather than recorded whole — the twelve hours, "o'clock" and
+  eleven ways of saying the minutes, 24 clips in all — so that the digital
+  clock, read to the minute, can be said the same way later. `src/say.ts`
+  holds the clips and the rule for putting them together; each language has
+  its own, since Arabic puts the hour first ("الرابعة والنصف"), and Arabic is
+  next.
+- **When it is said** is a setting in ⚙️, while both are tried out: once the
+  hands have rested a moment after a tap (⏳), or only when 🔊 is pressed
+  (👆). 🔊 in the bar says it either way.
 - **No game yet.** 🕹️ holds its place in the bar, disabled. Whether a round
   deals clock faces as cards, as the other apps do, or says a time for the
   child to set the hands to, is still open.
 
 The interface is in English and Arabic. The clock itself never mirrors.
+
+## Recording
+
+```bash
+python3 tools/regen-audio.py en
+```
+
+records every clip of a language from the words in `src/say.ts`, trimmed of
+the silence at both ends so two clips join without a pause. Edge does not say
+the same words the same way twice, so record only what is new.
 
 ## Run it
 
@@ -40,3 +59,8 @@ Like every app here, Time is its own Vercel project, Root Directory
 `apps/time` — see the root README. Its subdomain, `time.sawt.info`, needs the
 project to exist and a CNAME at the domain's DNS before it answers, so the
 landing page's tile is beta until then.
+
+## Credits
+
+The clips are synthesized with Microsoft Edge neural text-to-speech: English
+by Ava, the voice the other apps speak English in.

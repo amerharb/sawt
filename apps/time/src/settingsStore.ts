@@ -10,17 +10,23 @@ export type Theme = 'system' | 'light' | 'dark'
 // which face the clock shows; the digital one is a placeholder for now
 export type ClockKind = 'analog' | 'digital'
 
+// when the time is said: once the hands have rested a moment after a tap,
+// or only when 🔊 is pressed — both are offered while it is being tried out
+export type SpeakWhen = 'pause' | 'press'
+
 export type Settings = {
 	theme: Theme,
 	// the interface language (button titles, settings labels)
 	uiLanguage: UiLanguage,
 	clock: ClockKind,
+	speak: SpeakWhen,
 }
 
 export const DEFAULT_SETTINGS: Settings = {
 	theme: 'system',
 	uiLanguage: 'en',
 	clock: 'analog',
+	speak: 'pause',
 }
 
 const STORAGE_KEY = 'time:settings'
@@ -55,6 +61,7 @@ export function loadSettings(): Settings {
 			// a language or clock this build does not know falls back to the default
 			if (!UI_LANGUAGE_CODES.includes(saved.uiLanguage)) saved.uiLanguage = DEFAULT_SETTINGS.uiLanguage
 			if (saved.clock !== 'analog' && saved.clock !== 'digital') saved.clock = DEFAULT_SETTINGS.clock
+			if (saved.speak !== 'pause' && saved.speak !== 'press') saved.speak = DEFAULT_SETTINGS.speak
 			return saved
 		}
 	} catch {

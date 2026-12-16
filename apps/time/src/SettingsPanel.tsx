@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ClockKind, Settings, Theme } from './settingsStore'
+import { ClockKind, Settings, SpeakWhen, Theme } from './settingsStore'
 import { CLOCK_OPTIONS } from './clockOptions'
 
 // structural type so this stays app-agnostic (no import from i18n)
@@ -11,10 +11,15 @@ const THEME_OPTIONS: { value: Theme, icon: string, key: string }[] = [
 	{ value: 'dark', icon: '🌙', key: 'theme.dark' },
 ]
 
+const SPEAK_OPTIONS: { value: SpeakWhen, icon: string, key: string }[] = [
+	{ value: 'pause', icon: '⏳', key: 'speak.pause' },
+	{ value: 'press', icon: '👆', key: 'speak.press' },
+]
+
 /*
- * One panel for now, what you see: the theme, the interface language and
- * which clock is shown. The other apps' tabs — sounds, the game, the account
- * — come to Time with the things they hold.
+ * One panel for now: the theme, the interface language, which clock is
+ * shown and when the time is said. The other apps' tabs — sounds, the game,
+ * the account — come to Time with the things they hold.
  */
 type Props = {
 	settings: Settings,
@@ -101,6 +106,24 @@ export default function SettingsPanel({ settings, t, uiLanguages, onChange }: Re
 									aria-label={t(opt.key)}
 									title={t(opt.key)}
 									onClick={() => setClock(opt.value)}
+								>
+									{opt.icon}
+								</button>
+							))}
+						</div>
+					</div>
+
+					<div className="settings-row">
+						<div className="settings-segmented" role="group" aria-label={t('group.speak')}>
+							{SPEAK_OPTIONS.map(opt => (
+								<button
+									key={opt.value}
+									type="button"
+									className={settings.speak === opt.value ? 'segment selected' : 'segment'}
+									aria-pressed={settings.speak === opt.value}
+									aria-label={t(opt.key)}
+									title={t(opt.key)}
+									onClick={() => onChange({ ...settings, speak: opt.value })}
 								>
 									{opt.icon}
 								</button>
