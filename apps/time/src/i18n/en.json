@@ -1,0 +1,16 @@
+{
+  "settings.title": "Settings",
+  "group.theme": "Theme",
+  "theme.system": "System",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "uiLanguage": "Interface language",
+  "group.clock": "Clock",
+  "clock.analog": "Analog clock",
+  "clock.digital": "Digital clock",
+  "clock.digitalLater": "The digital clock comes later",
+  "clock.label": "Clock: tap a number to move the hour hand, or the outer ring to move the minute hand",
+  "clock.hour": "Hour {n}",
+  "clock.minute": "Minute {n}",
+  "game.later": "The game comes later"
+}

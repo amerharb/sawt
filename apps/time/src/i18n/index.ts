@@ -1,0 +1,34 @@
+/*
+ * Tiny UI-string localization, as in the other apps. The interface follows
+ * the selected UI language; any key missing in it falls back to English
+ * (en.json is the full key set), and an unknown key resolves to itself.
+ *
+ * Two interface languages to begin with, English and Arabic, the two the
+ * clock will first be read aloud in.
+ */
+import en from './en.json'
+import ar from './ar.json'
+
+export type UiLanguage = 'en' | 'ar'
+
+export type Translate = (key: string) => string
+
+// the interface languages offered in the dropdown, under their own names
+export const UI_LANGUAGES: { code: UiLanguage, display: string, rtl?: boolean }[] = [
+	{ code: 'en', display: 'English' },
+	{ code: 'ar', display: 'عربي', rtl: true },
+]
+
+const DICTS: Record<string, Partial<Record<string, string>>> = { en, ar }
+
+// a translate function for the given language, falling back to English
+export function translator(lang: string): Translate {
+	const dict = DICTS[lang] ?? {}
+	const base: Partial<Record<string, string>> = en
+	return (key) => dict[key] ?? base[key] ?? key
+}
+
+// the direction the interface language reads in
+export function uiDirection(lang: string): 'rtl' | 'ltr' {
+	return UI_LANGUAGES.find(l => l.code === lang)?.rtl ? 'rtl' : 'ltr'
+}

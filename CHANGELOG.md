@@ -36,6 +36,13 @@ Deployment pendings, if still open by release time:
   · a courtyard round on Week's timeline, open since 0.57.0, which local
     dev cannot reach: a room of two new Weeks (23 names), and one with a Week from 0.56.0 in it
     (the days alone, the months and seasons dimmed)
+  · Time has no Vercel project and no DNS record yet. The project is made as the
+    root README says — Root Directory `apps/time`, Skip deployment, the Install
+    Command — and `time.sawt.info` attached to it; then a CNAME for `time` at
+    Squarespace, where sawt.info's DNS is, to the target Vercel gives. There is
+    no wildcard record, so every app's subdomain has its own. Until it answers,
+    Time's tile on the landing page stays beta. Once the project exists, a merge
+    starts eleven production builds, not ten
 
 Open questions carried in:
   · the feedback sheet's strings were machine-drafted in eight languages —
@@ -252,6 +259,16 @@ Open questions carried in:
     dahir's score, which is the source that settles it
 
 In this version so far:
+  · **Time, a first draft** — a new app for reading a clock, to try how the
+    clock looks and how its hands are set. The analog face is two rings, each
+    moving its own hand: tap an hour number on the inner ring and the hour hand
+    goes there, tap a minute on the outer ring, in fives, and the minute hand
+    does; a tap anywhere in a number's slice counts. The hour hand moves on with
+    the minutes, and each hand shares a colour with its ring, red for hours and
+    blue for minutes. The digital clock is a placeholder, to be a flip clock set
+    to the minute; 🔢 in the bar and ⚙️ switch between them. No sounds yet —
+    English and Arabic come next — and no game: 🕹️ holds its place, disabled.
+    Interface in English and Arabic. The landing page has its tile, beta
 -->
 
 

@@ -1,0 +1,16 @@
+{
+  "settings.title": "الإعدادات",
+  "group.theme": "السمة",
+  "theme.system": "النظام",
+  "theme.light": "فاتح",
+  "theme.dark": "داكن",
+  "uiLanguage": "لغة الواجهة",
+  "group.clock": "الساعة",
+  "clock.analog": "ساعة بعقارب",
+  "clock.digital": "ساعة رقمية",
+  "clock.digitalLater": "الساعة الرقمية قادمة لاحقًا",
+  "clock.label": "الساعة: اضغط رقمًا لتحريك عقرب الساعات، أو الحلقة الخارجية لتحريك عقرب الدقائق",
+  "clock.hour": "الساعة {n}",
+  "clock.minute": "الدقيقة {n}",
+  "game.later": "اللعبة قادمة لاحقًا"
+}

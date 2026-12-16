@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest'
+import { digits, handAngles, HOURS, MINUTES, nowOnFace, polar, shortestTurn } from './clock'
+
+describe('handAngles', () => {
+	it('points both hands at 12 at twelve o\'clock', () => {
+		expect(handAngles({ hour: 12, minute: 0 })).toEqual({ hour: 0, minute: 0 })
+	})
+
+	it('moves the hour hand on with the minutes', () => {
+		// half past four: the hour hand halfway between the 4 and the 5
+		expect(handAngles({ hour: 4, minute: 30 })).toEqual({ hour: 135, minute: 180 })
+		// quarter to six: three quarters of the way from the 5 to the 6
+		expect(handAngles({ hour: 5, minute: 45 })).toEqual({ hour: 172.5, minute: 270 })
+	})
+})
+
+describe('shortestTurn', () => {
+	it('goes forward past 12 rather than back round the face', () => {
+		// 55 past to 5 past: on 60 degrees, not back 300
+		expect(shortestTurn(330, 30)).toBe(390)
+	})
+
+	it('goes back the short way too', () => {
+		expect(shortestTurn(30, 330)).toBe(-30)
+	})
+
+	it('keeps counting from wherever the hand has got to', () => {
+		// after two full turns the hand is at 720 + 90; 3 o'clock is where it is
+		expect(shortestTurn(810, 90)).toBe(810)
+		expect(shortestTurn(810, 120)).toBe(840)
+	})
+})
+
+describe('nowOnFace', () => {
+	it('brings the minute to the nearest five', () => {
+		expect(nowOnFace(new Date(2026, 0, 1, 16, 32))).toEqual({ hour: 4, minute: 30 })
+		expect(nowOnFace(new Date(2026, 0, 1, 16, 33))).toEqual({ hour: 4, minute: 35 })
+	})
+
+	it('rolls into the next hour at the top', () => {
+		expect(nowOnFace(new Date(2026, 0, 1, 11, 58))).toEqual({ hour: 12, minute: 0 })
+		expect(nowOnFace(new Date(2026, 0, 1, 23, 58))).toEqual({ hour: 12, minute: 0 })
+	})
+
+	it('calls midnight and noon 12', () => {
+		expect(nowOnFace(new Date(2026, 0, 1, 0, 0)).hour).toBe(12)
+		expect(nowOnFace(new Date(2026, 0, 1, 12, 0)).hour).toBe(12)
+	})
+})
+
+describe('the face', () => {
+	it('has twelve places, hours and minutes in step', () => {
+		expect(HOURS).toHaveLength(12)
+		expect(MINUTES).toEqual([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55])
+	})
+
+	it('puts 3 to the right and 6 at the bottom', () => {
+		const three = polar(10, 90)
+		const six = polar(10, 180)
+		expect(three.x).toBeCloseTo(10)
+		expect(three.y).toBeCloseTo(0)
+		expect(six.x).toBeCloseTo(0)
+		expect(six.y).toBeCloseTo(10)
+	})
+})
+
+describe('digits', () => {
+	it('pads the minute', () => {
+		expect(digits({ hour: 4, minute: 5 })).toBe('4:05')
+		expect(digits({ hour: 12, minute: 30 })).toBe('12:30')
+	})
+})
