@@ -36,13 +36,16 @@ Deployment pendings, if still open by release time:
   · a courtyard round on Week's timeline, open since 0.57.0, which local
     dev cannot reach: a room of two new Weeks (23 names), and one with a Week from 0.56.0 in it
     (the days alone, the months and seasons dimmed)
-  · Time has no Vercel project and no DNS record yet. The project is made as the
-    root README says — Root Directory `apps/time`, Skip deployment, the Install
-    Command — and `time.sawt.info` attached to it; then a CNAME for `time` at
-    Squarespace, where sawt.info's DNS is, to the target Vercel gives. There is
-    no wildcard record, so every app's subdomain has its own. Until it answers,
-    Time's tile on the landing page stays beta. Once the project exists, a merge
-    starts eleven production builds, not ten
+  · Time's Vercel project, `time`, was made on 2026-12-16 with Face's settings —
+    Root Directory `apps/time`, Vite, Node 24.x, Skip deployment on — and
+    `time.sawt.info` is attached to it. Made through the API it came with Git
+    deployments off and Node 26.x, both set by hand to match; like the other
+    ten, it sets no Install Command. Left: a CNAME for `time` at Squarespace,
+    where sawt.info's DNS is, to `f7e7940c8e162868.vercel-dns-017.com` (Vercel's
+    first choice; `cname.vercel-dns.com` is its second). There is no wildcard
+    record, so every app's subdomain has its own. Until it answers, Time's tile
+    on the landing page stays beta. A merge now starts eleven production builds,
+    not ten, and Time's first is at this version's merge
 
 Open questions carried in:
   · the feedback sheet's strings were machine-drafted in eight languages —

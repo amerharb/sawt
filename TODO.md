@@ -21,3 +21,15 @@
   TODO, "More mail languages"); each then joins `MAIL_LANGUAGES` in
   `packages/game/src/baab.ts`, named in itself, and a new account's
   preference list already reaches it.
+
+## Time
+
+- **Add Time to sada's allowed apps** — sada checks every report against its
+  own lists in `src/model.rs`: `APPS` (the game apps, for rounds and
+  settings), `FEEDBACK_APPS` (who may send 💬) and `SITES` (`time.sawt.info`,
+  for the open event). Time is in none of them, so for now it posts nothing —
+  no `postOpen`, no game, no 💬. Add `time` to all three (tests hold `APPS`
+  to the other two), deploy sada, and only then give Time its
+  `postOpen('time')`, its 💬 and, with the game, its rounds. saha's `APPS`
+  (the courtyard) and baab's `APPS` (where a magic link may return to) are
+  copies of the same list, for when Time gets 🏟️ and 👤.
