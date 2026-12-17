@@ -61,6 +61,13 @@ TABLES = {'analog': 'ANALOG_CLIPS', 'digital': 'DIGITAL_CLIPS'}
 # the word a leading clip is recorded in front of, then cut away
 CARRIER = {'en': 'twenty'}
 
+# Leading clips that come out wrong inside the carrier, recorded instead as
+# "<words>," — the comma keeps the voice up as if more followed — and trimmed
+# of the pause. Edge says "four twenty" and "five twenty" so tightly that the
+# cut clipped "four"'s vowel and caught the t of "twenty" after "five"; the
+# comma takes were picked by ear in December 2026.
+BY_COMMA = {('en', 'd4'), ('en', 'd5')}
+
 # the silence left at each end of a clip after trimming, so a word's first
 # consonant and last breath are not clipped off
 KEEP = 0.03
@@ -183,7 +190,8 @@ def main() -> None:
 
 	print(f'{args.lang} {args.clock} — {voice}')
 	for code in which:
-		how = f'   (inside "… {CARRIER[args.lang]}")' if leads(args.clock, code) else ''
+		how = ('   (as "…,")' if (args.lang, code) in BY_COMMA
+		       else f'   (inside "… {CARRIER[args.lang]}")' if leads(args.clock, code) else '')
 		print(f'  {code:>7}  {have[code]}{how}')
 	if args.dry:
 		return
@@ -193,7 +201,11 @@ def main() -> None:
 	tmp = out / '_tmp.mp3'
 	for code in which:
 		spoken = have[code]
-		if leads(args.clock, code):
+		if leads(args.clock, code) and (args.lang, code) in BY_COMMA:
+			said = record(voice, spoken + ',', tmp)
+			print(f'  {code}  said as "{said}", by comma')
+			shape = TRIM
+		elif leads(args.clock, code):
 			cut = record_leading(voice, spoken, CARRIER[args.lang], tmp)
 			# up to the cut, the silence before the word trimmed, a short fade at the end
 			shape = (f'atrim=end={cut:.3f},silenceremove=start_periods=1:start_silence={KEEP}:start_threshold=-50dB,'

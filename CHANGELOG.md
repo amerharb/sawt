@@ -331,8 +331,13 @@ In this version so far:
     Edge's word timings run 0.13 to 0.18 s ahead of its sound, and cutting at
     them clipped the end off every hour, "two" most of its vowel; the cut is now
     found in the sound itself, at the quiet before the t of "twenty", near where
-    the timings point; `tools/regen-audio.py --clock digital` does it. In Arabic
-    the flip clock is silent and shows its digits
+    the timings point. Two hours would not come out of it whole — Edge says
+    "four twenty" and "five twenty" so tightly that the cut clipped "four"'s
+    vowel and caught the t after "five" — so those two are recorded as "four,"
+    and "five,", the comma keeping the voice up, and "four" was picked by ear
+    from two such takes; the sound cache's version went to 2 for them;
+    `tools/regen-audio.py --clock digital` does it. In Arabic the flip clock is
+    silent and shows its digits
   · **Time keeps its sounds, with ✈️** — in its own IndexedDB cache,
     `time-audio`, as the other apps keep theirs: every clip said is kept, and ✈️
     in 👂 keeps every clip of the languages shown, for both clocks — 154 with
