@@ -33,5 +33,11 @@
   "digital.hourUp": "One hour on",
   "digital.hourDown": "One hour back",
   "digital.minuteUp": "One minute on",
-  "digital.minuteDown": "One minute back"
+  "digital.minuteDown": "One minute back",
+  "flight.label": "flight mode",
+  "flight.title": "Flight mode: cache all visible sounds",
+  "cache.count": "Cached sound files",
+  "cache.clear": "Clear sound cache",
+  "cache.clearTitle": "Clear sound cache: delete the downloaded sound files",
+  "cache.clearTitleDisabled": "Clear sound cache (not available in flight mode)"
 }

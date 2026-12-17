@@ -33,5 +33,11 @@
   "digital.hourUp": "ساعة إلى الأمام",
   "digital.hourDown": "ساعة إلى الوراء",
   "digital.minuteUp": "دقيقة إلى الأمام",
-  "digital.minuteDown": "دقيقة إلى الوراء"
+  "digital.minuteDown": "دقيقة إلى الوراء",
+  "flight.label": "وضع الطيران",
+  "flight.title": "وضع الطيران: تخزين كل الأصوات المرئية",
+  "cache.count": "ملفات الصوت المخزّنة",
+  "cache.clear": "مسح ذاكرة الأصوات",
+  "cache.clearTitle": "مسح ذاكرة الأصوات: حذف ملفات الصوت المنزّلة",
+  "cache.clearTitleDisabled": "مسح ذاكرة الأصوات (غير متاح في وضع الطيران)"
 }

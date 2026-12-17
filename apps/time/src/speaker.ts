@@ -8,6 +8,8 @@
  * tools/regen-audio.py), so GAP is the whole of the pause between two words.
  */
 
+import { getAudioBlob } from './audioCache'
+
 // the breath between two clips of one time, in seconds
 const GAP = 0.05
 
@@ -34,15 +36,17 @@ export function unlockAudio(): void {
 	audioContext()
 }
 
-// each clip fetched and decoded once
+// each clip fetched and decoded once a visit; fetched from the sound cache
+// when it is there, and kept in it when it is not, as the other apps keep
+// what they play (see audioCache.ts)
 const buffers = new Map<string, Promise<AudioBuffer>>()
 function load(audio: AudioContext, url: string): Promise<AudioBuffer> {
 	let buffer = buffers.get(url)
 	if (!buffer) {
-		buffer = fetch(url)
-			.then(r => {
-				if (!r.ok) throw new Error(`${url}: ${r.status}`)
-				return r.arrayBuffer()
+		buffer = getAudioBlob(url)
+			.then(blob => {
+				if (!blob) throw new Error(`${url}: not found`)
+				return blob.arrayBuffer()
 			})
 			.then(data => audio.decodeAudioData(data))
 		// a clip that failed is asked for again next time, not remembered failed
@@ -52,11 +56,12 @@ function load(audio: AudioContext, url: string): Promise<AudioBuffer> {
 	return buffer
 }
 
-// fetch and decode these now, so the first time said has nothing to wait for
-export function preload(urls: string[]): void {
+// fetch and decode these now, so the first time said has nothing to wait for;
+// settles once all of them have, whether or not each one could be had
+export async function preload(urls: string[]): Promise<void> {
 	const audio = audioContext()
 	if (!audio) return
-	for (const url of urls) void load(audio, url).catch(() => {})
+	await Promise.allSettled(urls.map(url => load(audio, url)))
 }
 
 // what is playing now, and a count that tells a call it has been overtaken

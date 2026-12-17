@@ -54,6 +54,13 @@ Arabic, is for the buttons and ⚙️, whose four tabs are the other apps' own:
 👁️ what you see, 👂 what you hear, and 🕹️ and 👤, which say they are still
 to come. The clock itself never mirrors.
 
+Sounds are kept on the device as the other apps keep them, in the app's own
+IndexedDB cache: what is said is kept, and ✈️ in 👂 keeps every clip of the
+languages shown, for both clocks — 154 with English and Arabic shown — and a
+language as soon as it is shown again. 🔊 beside it counts what is kept, and
+🗑️ empties it, except while ✈️ is on. Raise the cache's version in
+`src/audioCache.ts` when a clip is re-recorded under the same name.
+
 ## Recording
 
 ```bash

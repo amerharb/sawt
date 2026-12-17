@@ -34,10 +34,14 @@ type Props = {
 	uiLanguages: { code: string, display: string }[],
 	// every language the time can be said in, named in the interface language
 	languages: { code: SoundLanguage, display: string }[],
+	// true while ✈️ is downloading, and how many sounds the cache holds
+	caching: boolean,
+	cachedCount: number,
 	onChange: (settings: Settings) => void,
+	onClearCache: () => void,
 }
 
-export default function SettingsPanel({ settings, t, uiLanguages, languages, onChange }: Readonly<Props>) {
+export default function SettingsPanel({ settings, t, uiLanguages, languages, caching, cachedCount, onChange, onClearCache }: Readonly<Props>) {
 	const [open, setOpen] = useState(false)
 	// the panel closes and reopens on the tab it was left on
 	const [tab, setTab] = useState<TabId>('see')
@@ -187,6 +191,32 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, onC
 										</label>
 									))}
 								</div>
+							</div>
+
+							<div className="settings-cache-row">
+								<button
+									type="button"
+									className={'settings-flight-mode' + (settings.flightMode ? ' on' : '') + (caching ? ' busy' : '')}
+									aria-label={t('flight.label')}
+									aria-pressed={settings.flightMode}
+									title={t('flight.title')}
+									onClick={() => onChange({ ...settings, flightMode: !settings.flightMode })}
+								>
+									✈️
+								</button>
+								<span className="settings-cache-count" title={t('cache.count')}>
+									🔊 {cachedCount}
+								</span>
+								<button
+									type="button"
+									className="settings-cache-clear"
+									aria-label={t('cache.clear')}
+									title={settings.flightMode ? t('cache.clearTitleDisabled') : t('cache.clearTitle')}
+									disabled={settings.flightMode || caching}
+									onClick={onClearCache}
+								>
+									🗑️
+								</button>
 							</div>
 						</div>
 					)}

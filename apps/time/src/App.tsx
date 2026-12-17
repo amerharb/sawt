@@ -1,6 +1,6 @@
 import './App.css'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 
 import { usePageLanguage } from '@sawt/game'
@@ -11,7 +11,8 @@ import DigitalClock from './DigitalClock'
 import SettingsPanel from './SettingsPanel'
 import { CLOCK_OPTIONS } from './clockOptions'
 import { ClockTime, DigitalTime, digitalDigits, digits, nowDigital, nowOnFace } from './clock'
-import { ANALOG_CLIPS, DIGITAL_CLIPS, SoundLanguage, analogClips, clipUrl, digitalClipUrl, digitalClips, digitalWords } from './say'
+import { ANALOG_CLIPS, DIGITAL_CLIPS, SoundLanguage, allClipUrls, analogClips, clipUrl, digitalClipUrl, digitalClips, digitalWords } from './say'
+import { ensureCached, idbClear, idbCount } from './audioCache'
 import { timeInWords } from './words'
 import { preload, sayClips, stopSaying, unlockAudio } from './speaker'
 import { Settings, applyTheme, loadSettings, preferredSound, saveSettings } from './settingsStore'
@@ -55,6 +56,50 @@ function App() {
 	// 🔇, for this visit, as the other apps keep it
 	const [muted, setMuted] = useState(false)
 
+	// the sound cache, as the other apps keep it: what is played is kept, and
+	// ✈️ keeps every clip of the languages shown. `caching` is true while ✈️
+	// downloads, and `cachedCount` is the number ⚙️ shows beside 🔊
+	const [caching, setCaching] = useState(false)
+	const [cachedCount, setCachedCount] = useState(0)
+	const refreshCacheCount = useCallback(async () => {
+		try {
+			setCachedCount(await idbCount())
+		} catch {
+			// leave the previous count
+		}
+	}, [])
+	// the count on arrival, read once the cache answers
+	useEffect(() => {
+		let live = true
+		idbCount().then(n => {
+			if (live) setCachedCount(n)
+		}).catch(() => {})
+		return () => {
+			live = false
+		}
+	}, [])
+
+	// ✈️: download these into the cache, showing the busy state meanwhile
+	const cacheUrls = async (urls: string[]) => {
+		setCaching(true)
+		try {
+			await ensureCached(urls)
+		} finally {
+			setCaching(false)
+			void refreshCacheCount()
+		}
+	}
+
+	// 🗑️: only the downloaded sounds go; the settings stay
+	const clearSoundCache = async () => {
+		try {
+			await idbClear()
+		} catch {
+			// ignore
+		}
+		setCachedCount(0)
+	}
+
 	useEffect(() => {
 		applyTheme(settings.theme)
 	}, [settings.theme])
@@ -82,7 +127,8 @@ function App() {
 		if (!heard || fetched.current.has(`${heard}:${clock}`)) return
 		fetched.current.add(`${heard}:${clock}`)
 		const codes = Object.keys((clock === 'analog' ? ANALOG_CLIPS[heard] : DIGITAL_CLIPS[heard]) ?? {})
-		preload(codes.map(code => clock === 'analog' ? clipUrl(heard, code) : digitalClipUrl(heard, code)))
+		void preload(codes.map(code => clock === 'analog' ? clipUrl(heard, code) : digitalClipUrl(heard, code)))
+			.then(refreshCacheCount)
 	}
 
 	const hush = () => {
@@ -95,7 +141,8 @@ function App() {
 		if (muted || urls.length === 0) return
 		pending.current = setTimeout(() => {
 			pending.current = null
-			void sayClips(urls)
+			// what is said is kept in the cache, so its count may have grown
+			void sayClips(urls).then(refreshCacheCount)
 		}, PAUSE_MS)
 	}
 
@@ -124,6 +171,17 @@ function App() {
 	const updateSettings = (next: Settings) => {
 		// a change of clock drops a time still waiting to be said
 		if (next.clock !== settings.clock) hush()
+
+		// ✈️ keeps only the languages shown: all of them when it is switched on,
+		// and while it is on, a language as soon as it is shown again
+		const shown = (s: Settings) => LANGUAGE_DEFS.map(l => l.code).filter(code => !s.hiddenLanguages.includes(code))
+		if (next.flightMode && !settings.flightMode) {
+			void cacheUrls(shown(next).flatMap(allClipUrls))
+		} else if (next.flightMode) {
+			const newly = shown(next).filter(code => settings.hiddenLanguages.includes(code))
+			if (newly.length > 0) void cacheUrls(newly.flatMap(allClipUrls))
+		}
+
 		setSettings(next)
 		saveSettings(next)
 	}
@@ -198,7 +256,10 @@ function App() {
 						t={t}
 						uiLanguages={UI_LANGUAGES}
 						languages={localized(LANGUAGE_DEFS)}
+						caching={caching}
+						cachedCount={cachedCount}
 						onChange={updateSettings}
+						onClearCache={() => void clearSoundCache()}
 					/>
 				</div>
 				<div className="display">

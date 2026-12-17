@@ -329,6 +329,14 @@ In this version so far:
     found in the sound itself, at the quiet before the t of "twenty", near where
     the timings point; `tools/regen-audio.py --clock digital` does it. In Arabic
     the flip clock is silent and shows its digits
+  · **Time keeps its sounds, with ✈️** — in its own IndexedDB cache,
+    `time-audio`, as the other apps keep theirs: every clip said is kept, and ✈️
+    in 👂 keeps every clip of the languages shown, for both clocks — 154 with
+    English and Arabic, 119 with English alone — and a language the moment it is
+    shown again; a hidden one is not fetched. 🔊 beside it counts them and 🗑️
+    empties the cache, but not while ✈️ is on. Until now Time fetched its clips
+    afresh each visit and held them only until the page closed; the ✈️ row was
+    left out of ⚙️ with the cache, not by choice
 -->
 
 

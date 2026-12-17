@@ -264,3 +264,11 @@ export function digitalWords(lang: SoundLanguage, time: DigitalTime): string | n
 
 // where a digital clip's recording is served from
 export const digitalClipUrl = (lang: SoundLanguage, code: string) => `/sound/lang/${lang}/digital/${code}.aac`
+
+// every clip one language has, for both clocks — what ✈️ keeps for it
+export function allClipUrls(lang: SoundLanguage): string[] {
+	return [
+		...Object.keys(ANALOG_CLIPS[lang]).map(code => clipUrl(lang, code)),
+		...Object.keys(DIGITAL_CLIPS[lang] ?? {}).map(code => digitalClipUrl(lang, code)),
+	]
+}

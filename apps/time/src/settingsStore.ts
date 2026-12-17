@@ -19,6 +19,10 @@ export type Settings = {
 	// the sound languages hidden from the bar's menu; empty = all of them, so a
 	// language added later is shown by default, as in the other apps
 	hiddenLanguages: SoundLanguage[],
+	// ✈️: every clip of the languages shown is kept on the device, for both
+	// clocks, and a language shown later is kept as soon as it is — as in the
+	// other apps
+	flightMode: boolean,
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -26,6 +30,7 @@ export const DEFAULT_SETTINGS: Settings = {
 	uiLanguage: 'en',
 	clock: 'analog',
 	hiddenLanguages: [],
+	flightMode: false,
 }
 
 const STORAGE_KEY = 'time:settings'
@@ -70,6 +75,7 @@ export function loadSettings(): Settings {
 				hiddenLanguages: Array.isArray(saved.hiddenLanguages)
 					? SOUND_LANGUAGES.filter(code => (saved.hiddenLanguages as unknown[]).includes(code))
 					: DEFAULT_SETTINGS.hiddenLanguages,
+				flightMode: saved.flightMode === true,
 			}
 		}
 	} catch {
