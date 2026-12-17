@@ -108,7 +108,9 @@ export const ANALOG_CLIPS: Record<SoundLanguage, Record<string, string>> = {
 		// without the final sukun the others have: written وَالرُّبْعْ it was heard
 		// as wrong, and this one was picked by ear from eight takes of four spellings
 		m15: 'وَالرُّبْع',
-		m20: 'وَالثُّلْثْ',
+		// unvowelled: written وَالثُّلْثْ it was heard as wrong, and this one was
+		// picked by ear from eight takes of four spellings, as :15 was
+		m20: 'والثلث',
 		m25: 'وَالنِّصْفُ إِلَّا خَمْسَ دَقَائِقْ',
 		m30: 'وَالنِّصْفْ',
 		m35: 'وَالنِّصْفُ وَخَمْسُ دَقَائِقْ',
