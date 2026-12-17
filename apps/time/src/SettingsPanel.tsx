@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { ClockKind, Settings, Theme } from './settingsStore'
-import { CLOCK_OPTIONS } from './clockOptions'
+import ClockIcon from './ClockIcons'
 import type { SoundLanguage } from './say'
 
 // structural type so this stays app-agnostic (no import from i18n)
 type Translate = (key: string) => string
+
+// the two clocks, ⚙️ being the one place to switch between them, each drawn
+// rather than shown as an emoji (see ClockIcons)
+const CLOCK_OPTIONS: { value: ClockKind, key: string }[] = [
+	{ value: 'analog', key: 'clock.analog' },
+	{ value: 'digital', key: 'clock.digital' },
+]
 
 const THEME_OPTIONS: { value: Theme, icon: string, key: string }[] = [
 	{ value: 'system', icon: '🖥️', key: 'theme.system' },
@@ -150,7 +157,7 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, cac
 											title={t(opt.key)}
 											onClick={() => setClock(opt.value)}
 										>
-											{opt.icon}
+											<ClockIcon kind={opt.value}/>
 										</button>
 									))}
 								</div>

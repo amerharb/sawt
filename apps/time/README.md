@@ -28,7 +28,8 @@ before anything is built on it:
   everyday speech reads it — "sixteen oh five", "sixteen hundred", "nine
   thirty", the hour's leading zero dropped — from 84 clips, the hour and then
   the minutes; in Arabic it is silent for now and the display shows its
-  digits. 🔢 in the bar and ⚙️ switch between the two clocks.
+  digits. ⚙️'s 👁️ tab switches between the two clocks, each drawn as a
+  small icon of itself rather than an emoji.
 - **The time is said aloud in English or Arabic**, chosen in the bar as
   the other apps choose their language, as people read an analog clock:
   "quarter past six", "الرابعة والربع". It is stitched from short clips

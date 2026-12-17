@@ -72,10 +72,9 @@ button:active {
 	transition: transform 0.1s;
 }
 
-/* the game placeholder, 🔊 and the clock switch, in the toolbar */
+/* the game placeholder and 🔊, in the toolbar */
 .game-toggle,
-.mute-toggle,
-.clock-toggle {
+.mute-toggle {
 	font-size: 20px;
 	line-height: 1;
 	padding: 6px 10px;
@@ -97,7 +96,7 @@ button:active {
 
 /*
  * The app bar, as in the other apps: one sticky header laid out right to left,
- * the toolbar (🕹️, the clock switch, ⚙️) then the display (the time the clock
+ * the toolbar (🕹️, 🔊, the language, ⚙️) then the display (the time the clock
  * shows). The game's two segments, score and actions, come with the game.
  * On narrow screens the bar stacks.
  */
@@ -343,6 +342,71 @@ button:active {
 	background-color: var(--active-bg);
 	border-color: var(--fg);
 	font-weight: 700;
+}
+
+/* the two clocks' icons in ⚙️'s switch (see ClockIcons) */
+.clock-icon {
+	display: block;
+	height: 24px;
+	width: auto;
+	margin: 0 auto;
+	overflow: visible;
+}
+
+.clock-icon .clock-icon-face {
+	fill: var(--bg);
+	stroke: var(--fg);
+	stroke-width: 1.5;
+}
+
+.clock-icon .clock-icon-ticks line {
+	stroke: var(--muted);
+	stroke-width: 1.2;
+	stroke-linecap: round;
+}
+
+.clock-icon .clock-icon-hour,
+.clock-icon .clock-icon-minute {
+	stroke-linecap: round;
+}
+
+.clock-icon .clock-icon-hour {
+	stroke: var(--hour);
+	stroke-width: 2.4;
+}
+
+.clock-icon .clock-icon-minute {
+	stroke: var(--minute);
+	stroke-width: 1.7;
+}
+
+.clock-icon .clock-icon-pin {
+	fill: var(--fg);
+}
+
+.clock-icon .clock-icon-card {
+	fill: var(--card-top);
+	stroke: var(--border);
+	stroke-width: 0.6;
+}
+
+.clock-icon .clock-icon-digits {
+	fill: var(--card-digit);
+	font-size: 8.5px;
+	font-weight: 700;
+	text-anchor: middle;
+	dominant-baseline: central;
+	font-variant-numeric: tabular-nums;
+}
+
+.clock-icon .clock-icon-hinge {
+	stroke: #000;
+	stroke-width: 0.8;
+	opacity: 0.6;
+}
+
+.clock-icon .clock-icon-colon {
+	fill: var(--muted);
 }
 
 /* ✈️, the cached-sound count and 🗑️, under 👂 as in the other apps */

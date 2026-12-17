@@ -9,7 +9,6 @@ import { useFitText } from '@sawt/ui'
 import AnalogClock from './AnalogClock'
 import DigitalClock from './DigitalClock'
 import SettingsPanel from './SettingsPanel'
-import { CLOCK_OPTIONS } from './clockOptions'
 import { ClockTime, DigitalTime, digitalDigits, digits, nowDigital, nowOnFace } from './clock'
 import { ANALOG_CLIPS, DIGITAL_CLIPS, SoundLanguage, allClipUrls, analogClips, clipUrl, digitalClipUrl, digitalClips, digitalWords } from './say'
 import { ensureCached, idbClear, idbCount } from './audioCache'
@@ -200,8 +199,6 @@ function App() {
 	const localized = (list: typeof LANGUAGE_DEFS) => list
 		.map(l => ({ code: l.code, display: languageName(t, l.code, l.display) }))
 		.sort((a, b) => a.display.localeCompare(b.display, settings.uiLanguage))
-	// the bar's switch shows the clock it would change to
-	const other = CLOCK_OPTIONS.find(o => o.value !== settings.clock) ?? CLOCK_OPTIONS[0]
 
 	return (
 		<div className="Time">
@@ -242,15 +239,6 @@ function App() {
 							<option key={`lang-${l.code}`} value={l.code}>{l.display}</option>
 						))}
 					</select>
-					<button
-						type="button"
-						className="clock-toggle"
-						aria-label={t(other.key)}
-						title={t(other.key)}
-						onClick={() => updateSettings({ ...settings, clock: other.value })}
-					>
-						{other.icon}
-					</button>
 					<SettingsPanel
 						settings={settings}
 						t={t}

@@ -269,9 +269,11 @@ In this version so far:
     does; a tap anywhere in a number's slice counts. The hour hand moves on with
     the minutes, and each hand shares a colour with its ring, red for hours and
     blue for minutes. The digital clock is a placeholder, to be a flip clock set
-    to the minute; 🔢 in the bar and ⚙️ switch between them. No sounds yet —
-    English and Arabic come next — and no game: 🕹️ holds its place, disabled.
-    Interface in English and Arabic. The landing page has its tile, beta
+    to the minute; ⚙️ switches between them, drawn as two small icons — the face
+    with its coloured hands, and two flip cards — where a switch in the bar and
+    the 🕒 and 🔢 emoji were tried first and dropped. No sounds yet — English and
+    Arabic come next — and no game: 🕹️ holds its place, disabled. Interface in
+    English and Arabic. The landing page has its tile, beta
   · **Time says the time in English** — as an analog clock is read: "six
     o'clock", "quarter past six", "quarter to six". Stitched from short clips by
     Ava — eleven ways of saying the minutes and the twelve hours that follow
