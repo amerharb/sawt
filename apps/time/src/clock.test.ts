@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { digitalDigits, digits, handAngles, HOURS, MINUTES, nowDigital, nowOnFace, polar, shortestTurn, stepDigital } from './clock'
+import { digitalDigits, digits, handAngles, HOURS, MINUTES, minuteTurn, nowDigital, nowOnFace, polar, shortestTurn, stepDigital } from './clock'
 
 describe('handAngles', () => {
 	it('points both hands at 12 at twelve o\'clock', () => {
@@ -28,6 +28,23 @@ describe('shortestTurn', () => {
 		// after two full turns the hand is at 720 + 90; 3 o'clock is where it is
 		expect(shortestTurn(810, 90)).toBe(810)
 		expect(shortestTurn(810, 120)).toBe(840)
+	})
+})
+
+describe('minuteTurn', () => {
+	it('turns back when the minutes go down, the long way if need be', () => {
+		// 55 past to 5 past: fifty minutes back, 300 degrees anticlockwise
+		expect(minuteTurn(330, 55, 5)).toBe(30)
+	})
+
+	it('turns on when they go up', () => {
+		// 5 past to 55 past: 300 degrees clockwise
+		expect(minuteTurn(30, 5, 55)).toBe(330)
+		expect(minuteTurn(0, 0, 15)).toBe(90)
+	})
+
+	it('keeps counting from wherever the hand has got to', () => {
+		expect(minuteTurn(750, 5, 0)).toBe(720)
 	})
 })
 

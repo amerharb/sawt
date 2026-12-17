@@ -6,13 +6,17 @@ Learning to read a clock. Sister project of [Week](../week),
 
 Two clocks, each said aloud, and a game:
 
-- **The analog clock** is set by tapping, not
-  by dragging: the face is two rings, and each moves its own hand. Tap an hour
-  number on the inner ring and the hour hand goes there; tap a minute on the
-  outer ring and the minute hand does. A tap anywhere in a number's slice of
-  the ring counts. The hour hand moves on with the minutes, as a real one
-  does — at half past four it is halfway between the 4 and the 5. The minute
-  moves in fives, the twelve places the minute numbers stand.
+- **The analog clock** is set by tapping, not by dragging: the face is two
+  rings, and each moves its own hand. Tap an hour number on the inner ring and
+  the hour hand goes there; tap a minute on the outer ring and the minute hand
+  does. A tap anywhere in a number's slice of the ring counts. The hour hand
+  moves on with the minutes, as a real one does — at half past four it is
+  halfway between the 4 and the 5. The minute moves in fives, the twelve
+  places the minute numbers stand. The minute hand turns by the minutes, not
+  the short way: 55 past to 5 past is fifty minutes back, anticlockwise most
+  of the way round, and 5 to 55 the same forward, the hour hand drifting back
+  and on with it — the hour it points to stays, as a tap on the minutes leaves
+  the hour alone. The hour hand turns the short way, 12 to 1 a step on.
 - **Each hand shares a colour with its ring** — the hour hand and the hour
   numbers red, the minute hand and the minute numbers blue — which is how a
   child sees which tap moves which hand.

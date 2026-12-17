@@ -404,6 +404,12 @@ In this version so far:
     without shipping the font. Needs saha ≥ 0.8.0, which knows Time. Tried in
     the pane: a bear on the flip clock and a fox on the face, wins, a 👎 and its
     lockout, both boards marked with the winner
+  · **The face's minute hand turns by the minutes** — back when they go down, on
+    when they go up, rather than the short way round: 55 past to 5 past sweeps
+    fifty minutes anticlockwise, since the hour hand holds its hour and a tap on
+    the minutes moves them within it; the hour hand, carrying the minutes,
+    drifts back with it, so the two move as one clock. The hour hand still turns
+    the short way, 12 to 1 a step on (clock.ts's minuteTurn)
 -->
 
 

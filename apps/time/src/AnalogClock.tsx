@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { KeyboardEvent } from 'react'
-import { ClockTime, HOURS, MINUTES, digits, handAngles, polar, shortestTurn, wedge } from './clock'
+import { ClockTime, HOURS, MINUTES, digits, handAngles, minuteTurn, polar, shortestTurn, wedge } from './clock'
 
 type Translate = (key: string) => string
 
@@ -50,18 +50,20 @@ const pressOnKey = (act: () => void) => (e: KeyboardEvent) => {
 
 export default function AnalogClock({ time, onChange, t }: Readonly<Props>) {
 	/*
-	 * Where the hands are drawn, in degrees counted on from wherever they were,
-	 * so that each change turns them the short way round (see shortestTurn).
-	 * Updated while rendering, from the time it last drew — React's pattern for
-	 * state that follows a prop.
+	 * Where the hands are drawn, in degrees counted on from wherever they were:
+	 * the hour hand the short way round, the minute hand by the minutes, back
+	 * when they go down and on when they go up (see minuteTurn). Updated while
+	 * rendering, from the time it last drew — React's pattern for state that
+	 * follows a prop.
 	 */
 	const target = handAngles(time)
-	const [drawn, setDrawn] = useState({ time: digits(time), hour: target.hour, minute: target.minute })
+	const [drawn, setDrawn] = useState({ time: digits(time), minuteOf: time.minute, hour: target.hour, minute: target.minute })
 	if (drawn.time !== digits(time)) {
 		setDrawn({
 			time: digits(time),
+			minuteOf: time.minute,
 			hour: shortestTurn(drawn.hour, target.hour),
-			minute: shortestTurn(drawn.minute, target.minute),
+			minute: minuteTurn(drawn.minute, drawn.minuteOf, time.minute),
 		})
 	}
 

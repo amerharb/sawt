@@ -37,12 +37,23 @@ export function handAngles(time: ClockTime): { hour: number, minute: number } {
 
 /*
  * The angle to turn a hand to, given where it is now: the same direction on
- * the face, reached the short way round. Without it a hand going from 55 to
- * 5 past would sweep backwards round the whole face.
+ * the face, reached the short way round. The hour hand turns so: 12 to 1 is a
+ * step on, not eleven hours back.
  */
 export function shortestTurn(from: number, to: number): number {
 	const delta = ((to - from) % 360 + 540) % 360 - 180
 	return from + delta
+}
+
+/*
+ * The minute hand turns by the minutes, not the short way: a tap on the
+ * minutes changes them within the hour the hour hand holds, so 55 past to 5
+ * past is fifty minutes back — anticlockwise most of the way round — and 5
+ * to 55 the same forward. The hour hand, which carries the minutes too, then
+ * drifts back as the minute hand sweeps back, and the two move as one clock.
+ */
+export function minuteTurn(from: number, fromMinute: number, toMinute: number): number {
+	return from + (toMinute - fromMinute) * 6
 }
 
 // the time now, the minute brought to the nearest step the face can show
