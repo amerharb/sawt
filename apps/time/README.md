@@ -16,7 +16,9 @@ Two clocks, each said aloud, and a game:
   the short way: 55 past to 5 past is fifty minutes back, anticlockwise most
   of the way round, and 5 to 55 the same forward, the hour hand drifting back
   and on with it — the hour it points to stays, as a tap on the minutes leaves
-  the hour alone. The hour hand turns the short way, 12 to 1 a step on.
+  the hour alone. The hour hand turns the short way, 12 to 1 a step on and 11
+  to 9 two back; half the face either way, 1 to 7 or 6 to 12, goes on
+  clockwise, as a clock does.
 - **Each hand shares a colour with its ring** — the hour hand and the hour
   numbers red, the minute hand and the minute numbers blue — which is how a
   child sees which tap moves which hand.

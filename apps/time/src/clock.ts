@@ -38,11 +38,12 @@ export function handAngles(time: ClockTime): { hour: number, minute: number } {
 /*
  * The angle to turn a hand to, given where it is now: the same direction on
  * the face, reached the short way round. The hour hand turns so: 12 to 1 is a
- * step on, not eleven hours back.
+ * step on, not eleven hours back. Half the face either way — 1 to 7, 6 to
+ * 12 — has no short way, and then it goes on, clockwise, as a clock does.
  */
 export function shortestTurn(from: number, to: number): number {
 	const delta = ((to - from) % 360 + 540) % 360 - 180
-	return from + delta
+	return from + (delta === -180 ? 180 : delta)
 }
 
 /*

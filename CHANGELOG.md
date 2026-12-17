@@ -409,7 +409,9 @@ In this version so far:
     fifty minutes anticlockwise, since the hour hand holds its hour and a tap on
     the minutes moves them within it; the hour hand, carrying the minutes,
     drifts back with it, so the two move as one clock. The hour hand still turns
-    the short way, 12 to 1 a step on (clock.ts's minuteTurn)
+    the short way, 12 to 1 a step on and 11 to 9 two back, but half the face
+    either way — 1 to 7, 7 to 1, 12 to 6, 6 to 12 — now goes on clockwise, as a
+    clock does, where it went back (clock.ts's minuteTurn and shortestTurn)
 -->
 
 

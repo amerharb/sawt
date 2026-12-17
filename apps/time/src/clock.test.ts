@@ -29,6 +29,24 @@ describe('shortestTurn', () => {
 		expect(shortestTurn(810, 90)).toBe(810)
 		expect(shortestTurn(810, 120)).toBe(840)
 	})
+
+	it('goes on, clockwise, when half the face is as short either way', () => {
+		// 1 to 7, and 7 to 1
+		expect(shortestTurn(30, 210)).toBe(210)
+		expect(shortestTurn(210, 30)).toBe(390)
+		// 12 to 6, and 6 to 12
+		expect(shortestTurn(0, 180)).toBe(180)
+		expect(shortestTurn(180, 0)).toBe(360)
+		// with the minutes on both: 1:30 to 7:30
+		expect(shortestTurn(45, 225)).toBe(225)
+		// from wherever the hand has got to: 3 o'clock to 9
+		expect(shortestTurn(810, 270)).toBe(990)
+	})
+
+	it('still goes back when back is shorter', () => {
+		// 11 to 9
+		expect(shortestTurn(330, 270)).toBe(270)
+	})
 })
 
 describe('minuteTurn', () => {
