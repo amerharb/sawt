@@ -11,7 +11,7 @@ import DigitalClock from './DigitalClock'
 import SettingsPanel from './SettingsPanel'
 import { CLOCK_OPTIONS } from './clockOptions'
 import { ClockTime, DigitalTime, digitalDigits, digits, nowDigital, nowOnFace } from './clock'
-import { ANALOG_CLIPS, SoundLanguage, analogClips, clipUrl } from './say'
+import { ANALOG_CLIPS, DIGITAL_CLIPS, SoundLanguage, analogClips, clipUrl, digitalClipUrl, digitalClips, digitalWords } from './say'
 import { timeInWords } from './words'
 import { preload, sayClips, stopSaying, unlockAudio } from './speaker'
 import { Settings, applyTheme, loadSettings, preferredSound, saveSettings } from './settingsStore'
@@ -31,8 +31,9 @@ const LANGUAGE_DEFS: { code: SoundLanguage, display: string, rtl?: boolean }[] =
  * Time: the analog clock, set by tapping, and said aloud in English or
  * Arabic, chosen in the bar as the other apps choose theirs; the display
  * writes the time out in the same language. The digital clock is a flip
- * clock in 24-hour time, set with + and −, and silent for now: how it is read
- * aloud comes next. 🕹️ is in the bar, disabled, until there is a game.
+ * clock in 24-hour time, set with + and −, and read aloud in English so far
+ * ("sixteen oh five"); in Arabic it is silent and shows its digits. 🕹️ is in
+ * the bar, disabled, until there is a game.
  *
  * The time is said once the hands have rested a moment after a tap, so that
  * setting the hour and then the minute says the time once, not twice. A tap
@@ -63,9 +64,10 @@ function App() {
 
 	// the time waiting to be said once the hands rest
 	const pending = useRef<ReturnType<typeof setTimeout> | null>(null)
-	// each language's clips are fetched on the first tap that needs them, not
-	// on load: decoding them needs an AudioContext, which only a gesture starts
-	const fetched = useRef(new Set<SoundLanguage>())
+	// each language's clips, for each clock, are fetched on the first tap that
+	// needs them, not on load: decoding them needs an AudioContext, which only a
+	// gesture starts
+	const fetched = useRef(new Set<string>())
 
 	const cancelPending = () => {
 		if (pending.current) clearTimeout(pending.current)
@@ -73,12 +75,14 @@ function App() {
 	}
 	useEffect(() => cancelPending, [])
 
-	// a gesture: wake the audio and fetch the language's clips, once
-	const touch = () => {
+	// a gesture: wake the audio and fetch the language's clips for this clock,
+	// once
+	const touch = (clock: 'analog' | 'digital') => {
 		unlockAudio()
-		if (!heard || fetched.current.has(heard)) return
-		fetched.current.add(heard)
-		preload(Object.keys(ANALOG_CLIPS[heard]).map(code => clipUrl(heard, code)))
+		if (!heard || fetched.current.has(`${heard}:${clock}`)) return
+		fetched.current.add(`${heard}:${clock}`)
+		const codes = Object.keys((clock === 'analog' ? ANALOG_CLIPS[heard] : DIGITAL_CLIPS[heard]) ?? {})
+		preload(codes.map(code => clock === 'analog' ? clipUrl(heard, code) : digitalClipUrl(heard, code)))
 	}
 
 	const hush = () => {
@@ -86,17 +90,29 @@ function App() {
 		stopSaying()
 	}
 
+	// say these clips once the time has rested a moment, unless muted
+	const sayLater = (urls: string[]) => {
+		if (muted || urls.length === 0) return
+		pending.current = setTimeout(() => {
+			pending.current = null
+			void sayClips(urls)
+		}, PAUSE_MS)
+	}
+
 	// a tap on the face: the hands move, and the time is said once they rest
 	const setHands = (next: ClockTime) => {
-		touch()
+		touch('analog')
 		hush()
 		setTime(next)
-		if (!muted && heard) {
-			pending.current = setTimeout(() => {
-				pending.current = null
-				void sayClips(analogClips(heard, next).map(code => clipUrl(heard, code)))
-			}, PAUSE_MS)
-		}
+		if (heard) sayLater(analogClips(heard, next).map(code => clipUrl(heard, code)))
+	}
+
+	// a + or − on the flip clock, held or not: said once it rests too
+	const setDigitalTime = (next: DigitalTime) => {
+		touch('digital')
+		hush()
+		setDigital(next)
+		if (heard) sayLater(digitalClips(heard, next).map(code => digitalClipUrl(heard, code)))
 	}
 
 	// muting also silences what is being said, and what is waiting to be
@@ -115,12 +131,13 @@ function App() {
 	const t = translator(settings.uiLanguage)
 	const analog = settings.clock === 'analog'
 	// the display reads the time in words, in the language it is heard in —
-	// in digits when every language is hidden — shrinking a long one to fit
-	// before it scrolls
-	// the digital clock shows its digits there until it is read aloud
-	const displayText = !analog ? digitalDigits(digital) : heard ? timeInWords(heard, time) : digits(time)
+	// in digits when every language is hidden, or for the digital clock in a
+	// language it is not read in yet — shrinking a long one to fit before it
+	// scrolls
+	const words = !heard ? null : analog ? timeInWords(heard, time) : digitalWords(heard, digital)
+	const displayText = words ?? (analog ? digits(time) : digitalDigits(digital))
 	const displayRef = useFitText(displayText)
-	const displayDir = analog && LANGUAGE_DEFS.find(l => l.code === heard)?.rtl ? 'rtl' : 'ltr'
+	const displayDir = words && LANGUAGE_DEFS.find(l => l.code === heard)?.rtl ? 'rtl' : 'ltr'
 	// the sound languages, named in the interface language and sorted by it
 	const localized = (list: typeof LANGUAGE_DEFS) => list
 		.map(l => ({ code: l.code, display: languageName(t, l.code, l.display) }))
@@ -191,7 +208,7 @@ function App() {
 			<main className="clock-stage">
 				{analog
 					? <AnalogClock time={time} onChange={setHands} t={t}/>
-					: <DigitalClock time={digital} onChange={setDigital} t={t}/>}
+					: <DigitalClock time={digital} onChange={setDigitalTime} t={t}/>}
 			</main>
 			<Analytics/>
 		</div>

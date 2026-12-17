@@ -315,6 +315,20 @@ In this version so far:
     its own. It keeps its own time, apart from the analog face's twelve hours
     and fives, and is silent for now; the bar shows its digits. With motion
     reduced the cards change without flipping
+  · **Time's flip clock is read aloud in English** — in 24-hour time, the hour
+    then the minutes: "sixteen oh five", "sixteen hundred", "nine thirty", "nine
+    oh five", the hour's leading zero dropped as everyday speech drops it, and
+    the midnight hour "zero" ("zero forty-five"); saying it, "zero nine" or "oh
+    nine", was weighed and left to the radio and the timetable. 84 clips by Ava
+    — 24 hours, "hundred", "oh one" to "oh nine" and "ten" to "fifty-nine" —
+    said once the + or − rests, as the analog clock is, and written in the
+    display in the same words. The hours always lead, so each is recorded inside
+    "… twenty" and cut out before it, to keep the tone of a word that goes on.
+    Edge's word timings run 0.13 to 0.18 s ahead of its sound, and cutting at
+    them clipped the end off every hour, "two" most of its vowel; the cut is now
+    found in the sound itself, at the quiet before the t of "twenty", near where
+    the timings point; `tools/regen-audio.py --clock digital` does it. In Arabic
+    the flip clock is silent and shows its digits
 -->
 
 

@@ -22,10 +22,13 @@ before anything is built on it:
   — red for the hours and blue for the minutes, as the hands are — that flip
   to their new value the way the real thing does: forward on a +, and on a −
   the same flip run backwards, as if the card were going back in time.
-  Holding a button keeps it going. Each part wraps on its own, 59 and a minute being 00 with the hour
-  left alone. It keeps its own time, apart from the analog face's, and is
-  silent for now: how it is read aloud comes next. 🔢 in the bar and ⚙️
-  switch between the two clocks.
+  Holding a button keeps it going. Each part wraps on its own, 59 and a
+  minute being 00 with the hour left alone. It keeps its own time, apart from
+  the analog face's. It is read aloud in English in 24-hour time, as
+  everyday speech reads it — "sixteen oh five", "sixteen hundred", "nine
+  thirty", the hour's leading zero dropped — from 84 clips, the hour and then
+  the minutes; in Arabic it is silent for now and the display shows its
+  digits. 🔢 in the bar and ⚙️ switch between the two clocks.
 - **The time is said aloud in English or Arabic**, chosen in the bar as
   the other apps choose their language, as people read an analog clock:
   "quarter past six", "الرابعة والربع". It is stitched from short clips
@@ -56,10 +59,14 @@ to come. The clock itself never mirrors.
 ```bash
 python3 tools/regen-audio.py en
 python3 tools/regen-audio.py ar
+python3 tools/regen-audio.py en --clock digital
 ```
 
 records every clip of a language from the words in `src/say.ts`, trimmed of
-the silence at both ends so two clips join without a pause. Edge does not say
+the silence at both ends so two clips join without a pause. The digital
+clock's hours, which always lead a time, are recorded inside a phrase —
+"sixteen twenty" — and cut out where Edge says the next word starts, so they
+sound like the start of a time rather than the end of one. Edge does not say
 the same words the same way twice, so record only what is new.
 
 ## Run it

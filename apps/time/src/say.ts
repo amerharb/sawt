@@ -25,7 +25,7 @@
  * from this file to record them, so what is played cannot drift from what the
  * code asks for.
  */
-import { ClockTime } from './clock'
+import { ClockTime, DigitalTime } from './clock'
 
 export type SoundLanguage = 'en' | 'ar'
 
@@ -145,3 +145,122 @@ export function analogWords(lang: SoundLanguage, time: ClockTime): string {
 
 // where a clip's recording is served from
 export const clipUrl = (lang: SoundLanguage, code: string) => `/sound/lang/${lang}/analog/${code}.aac`
+
+/*
+ * The digital clock, read in 24-hour time: the hour, then the minutes, two
+ * clips — "sixteen" and "oh five", "sixteen" and "hundred". The hour's leading
+ * zero is dropped, as everyday speech drops it — "nine thirty", "nine oh
+ * five", "nine hundred" — and the midnight hour is "zero": "zero forty-five".
+ * Saying it, "zero nine thirty" or "oh nine thirty", is the radio's and the
+ * timetable's way. Minutes under ten are "oh one" to "oh nine", and on the
+ * hour the minutes are "hundred".
+ *
+ * Here the hour always leads, which a word recorded on its own cannot do —
+ * it falls like the end of a sentence, as the analog clock's hours did before
+ * "o'clock". So tools/regen-audio.py records each hour inside a phrase,
+ * "sixteen twenty", and cuts it out where Edge says the next word starts.
+ * Only English so far.
+ */
+export const DIGITAL_CLIPS: Partial<Record<SoundLanguage, Record<string, string>>> = {
+	en: {
+		d0: 'zero',
+		d1: 'one',
+		d2: 'two',
+		d3: 'three',
+		d4: 'four',
+		d5: 'five',
+		d6: 'six',
+		d7: 'seven',
+		d8: 'eight',
+		d9: 'nine',
+		d10: 'ten',
+		d11: 'eleven',
+		d12: 'twelve',
+		d13: 'thirteen',
+		d14: 'fourteen',
+		d15: 'fifteen',
+		d16: 'sixteen',
+		d17: 'seventeen',
+		d18: 'eighteen',
+		d19: 'nineteen',
+		d20: 'twenty',
+		d21: 'twenty-one',
+		d22: 'twenty-two',
+		d23: 'twenty-three',
+		n0: 'hundred',
+		n1: 'oh one',
+		n2: 'oh two',
+		n3: 'oh three',
+		n4: 'oh four',
+		n5: 'oh five',
+		n6: 'oh six',
+		n7: 'oh seven',
+		n8: 'oh eight',
+		n9: 'oh nine',
+		n10: 'ten',
+		n11: 'eleven',
+		n12: 'twelve',
+		n13: 'thirteen',
+		n14: 'fourteen',
+		n15: 'fifteen',
+		n16: 'sixteen',
+		n17: 'seventeen',
+		n18: 'eighteen',
+		n19: 'nineteen',
+		n20: 'twenty',
+		n21: 'twenty-one',
+		n22: 'twenty-two',
+		n23: 'twenty-three',
+		n24: 'twenty-four',
+		n25: 'twenty-five',
+		n26: 'twenty-six',
+		n27: 'twenty-seven',
+		n28: 'twenty-eight',
+		n29: 'twenty-nine',
+		n30: 'thirty',
+		n31: 'thirty-one',
+		n32: 'thirty-two',
+		n33: 'thirty-three',
+		n34: 'thirty-four',
+		n35: 'thirty-five',
+		n36: 'thirty-six',
+		n37: 'thirty-seven',
+		n38: 'thirty-eight',
+		n39: 'thirty-nine',
+		n40: 'forty',
+		n41: 'forty-one',
+		n42: 'forty-two',
+		n43: 'forty-three',
+		n44: 'forty-four',
+		n45: 'forty-five',
+		n46: 'forty-six',
+		n47: 'forty-seven',
+		n48: 'forty-eight',
+		n49: 'forty-nine',
+		n50: 'fifty',
+		n51: 'fifty-one',
+		n52: 'fifty-two',
+		n53: 'fifty-three',
+		n54: 'fifty-four',
+		n55: 'fifty-five',
+		n56: 'fifty-six',
+		n57: 'fifty-seven',
+		n58: 'fifty-eight',
+		n59: 'fifty-nine',
+	},
+}
+
+// the clips a digital time is said with: the hour, then the minutes — or
+// none, in a language the digital clock is not read in yet
+export function digitalClips(lang: SoundLanguage, time: DigitalTime): string[] {
+	return DIGITAL_CLIPS[lang] ? [`d${time.hours}`, `n${time.minutes}`] : []
+}
+
+// the same, as words, or null where there are none yet
+export function digitalWords(lang: SoundLanguage, time: DigitalTime): string | null {
+	const clips = DIGITAL_CLIPS[lang]
+	return clips ? digitalClips(lang, time).map(code => clips[code]).join(' ') : null
+}
+
+// where a digital clip's recording is served from
+export const digitalClipUrl = (lang: SoundLanguage, code: string) => `/sound/lang/${lang}/digital/${code}.aac`

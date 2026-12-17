@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { HOURS, MINUTES } from './clock'
-import { ANALOG_CLIPS, analogClips, analogWords } from './say'
+import { ANALOG_CLIPS, DIGITAL_CLIPS, analogClips, analogWords, digitalClips, digitalWords } from './say'
 
 describe('English, analog', () => {
 	it('says the hour and o\'clock on the hour', () => {
@@ -55,4 +55,37 @@ describe('every language', () => {
 			expect(used.size).toBe(35)
 		})
 	}
+})
+
+describe('English, digital', () => {
+	it('reads the hour, then the minutes, in 24-hour time', () => {
+		expect(digitalWords('en', { hours: 16, minutes: 45 })).toBe('sixteen forty-five')
+		expect(digitalWords('en', { hours: 16, minutes: 5 })).toBe('sixteen oh five')
+		expect(digitalWords('en', { hours: 16, minutes: 0 })).toBe('sixteen hundred')
+		expect(digitalWords('en', { hours: 9, minutes: 30 })).toBe('nine thirty')
+		expect(digitalWords('en', { hours: 9, minutes: 5 })).toBe('nine oh five')
+		expect(digitalWords('en', { hours: 9, minutes: 0 })).toBe('nine hundred')
+		expect(digitalWords('en', { hours: 0, minutes: 45 })).toBe('zero forty-five')
+		expect(digitalWords('en', { hours: 0, minutes: 0 })).toBe('zero hundred')
+		expect(digitalWords('en', { hours: 23, minutes: 59 })).toBe('twenty-three fifty-nine')
+	})
+
+	it('has a clip for every minute of the day, and no clip unused', () => {
+		const used = new Set<string>()
+		for (let hours = 0; hours < 24; hours++) {
+			for (let minutes = 0; minutes < 60; minutes++) {
+				for (const code of digitalClips('en', { hours, minutes })) {
+					expect(DIGITAL_CLIPS.en?.[code], `${hours}:${minutes} wants ${code}`).toBeDefined()
+					used.add(code)
+				}
+			}
+		}
+		expect([...used].sort()).toEqual(Object.keys(DIGITAL_CLIPS.en ?? {}).sort())
+		expect(used.size).toBe(84)
+	})
+
+	it('says nothing yet in a language without digital clips', () => {
+		expect(digitalClips('ar', { hours: 16, minutes: 45 })).toEqual([])
+		expect(digitalWords('ar', { hours: 16, minutes: 45 })).toBeNull()
+	})
 })
