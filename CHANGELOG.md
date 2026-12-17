@@ -388,6 +388,22 @@ In this version so far:
     cache's version went to 3 for these; the bar shows the words without their
     vowels. The style, منتصف الليل, تمامًا and "ودقيقة واحدة" were chosen before
     recording
+  · **Time has a courtyard, 🏟️** — saha's race, wired as Face and Number have
+    it. saha takes codes of lower-case letters, digits and hyphens, at most 400
+    a player, so a raced card is a time of day as four digits, 1545 (race.ts),
+    and each child draws it on their own clock and hears it in their own
+    language: a face and a flip clock race the same round, the bar reading "ten
+    past one" on one and "one ten" on the other. Each clock offers the times it
+    can show, in fives — the face 00:00 to 11:55, 12:05 being 0005; the flip
+    clock all 24 hours, its 1440 minutes being more than saha takes — so a room
+    of flip clocks races the day and one with a face in it the morning. The
+    board is drawn in time order and 🧹 kept as Number keeps it. The animal to be
+    sits in ⚙️'s 🕹️ under the round length and travels with baab's settings; the
+    taken sound, the avatars font and Window Seat come over from Face — Window
+    Seat also giving the sign-in code its digits, which Time had asked for
+    without shipping the font. Needs saha ≥ 0.8.0, which knows Time. Tried in
+    the pane: a bear on the flip clock and a fox on the face, wins, a 👎 and its
+    lockout, both boards marked with the winner
 -->
 
 

@@ -11,7 +11,8 @@
 import { useCallback, useRef, useState } from 'react'
 import { sayClips, stopSaying, unlockAudio } from './speaker'
 
-export type FxName = 'correct' | 'wrong' | 'giveup' | 'complete' | 'stopped'
+// `taken` is the courtyard's: someone else got there first
+export type FxName = 'correct' | 'wrong' | 'giveup' | 'complete' | 'stopped' | 'taken'
 
 function playFx(name: FxName) {
 	try {

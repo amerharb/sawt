@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ClockKind, ROUND_LENGTHS, Settings, Theme } from './settingsStore'
 import ClockIcon from './ClockIcons'
-import { AccountSetting } from '@sawt/game'
+import { AccountSetting, AvatarSetting } from '@sawt/game'
 import type { Baab } from '@sawt/game'
 import type { SoundLanguage } from './say'
 
@@ -53,12 +53,14 @@ type Props = {
 	onSignIn?: () => void,
 	// opens the feedback sheet; absent when there is no collector to send to
 	onFeedback?: () => void,
+	// hears the animal a child picks to be in a courtyard, so baab can keep it
+	onAvatar?: (i: number) => void,
 	// while a round is on, what would change it — the clock, the languages,
 	// the round length — waits for it to end
 	locked: boolean,
 }
 
-export default function SettingsPanel({ settings, t, uiLanguages, languages, caching, cachedCount, onChange, onClearCache, account, onSignIn, onFeedback, locked }: Readonly<Props>) {
+export default function SettingsPanel({ settings, t, uiLanguages, languages, caching, cachedCount, onChange, onClearCache, account, onSignIn, onFeedback, onAvatar, locked }: Readonly<Props>) {
 	const [open, setOpen] = useState(false)
 	// the panel closes and reopens on the tab it was left on
 	const [tab, setTab] = useState<TabId>('see')
@@ -268,6 +270,8 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, cac
 									})}
 								</div>
 							</div>
+							{/* the animal to be in 🏟️, all twelve at once as in the other apps */}
+							<AvatarSetting t={t} grid onChange={onAvatar}/>
 						</div>
 					)}
 

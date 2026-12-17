@@ -55,7 +55,13 @@ Two clocks, each said aloud, and a game:
   off, or twelve hours (04:15 and 16:15). The bar shows the time asked, so it
   can be played muted, and the round goes to sada as the other apps' do. Cards
   are the one way to play: setting the hands to a time said was weighed and
-  left, cards being the game the other apps and saha's courtyard share.
+  left, cards being the game the other apps and saha's courtyard share. 🏟️
+  opens saha's courtyard, the other apps' race: a card there is a time of day
+  as four digits, 1545, and each child reads it on their own clock and hears
+  it in their own language, so a face and a flip clock can race each other. A
+  clock offers saha the times it can show, in fives — the face 00:00 to 11:55,
+  the flip clock the whole day — so a room with a face in it races the
+  morning; the board is laid out in time order there too.
 
 The display at the top writes the time out in words, in the language it is
 said in — "quarter to eleven", "الحادية عشرة إلا ربعًا" — as the other apps

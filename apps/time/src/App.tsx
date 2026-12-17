@@ -4,10 +4,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 
 import {
-	BAAB, BaabSheet, FeedbackSheet, GameActions, GameScore, SADA,
-	postFeedback, useBaab, useBaabSettings, useGame, usePageLanguage, useSadaSettings,
+	BAAB, BaabSheet, FeedbackSheet, GameActions, GameScore, RacePanel, RaceScore, SADA,
+	postFeedback, preferredAvatar, setPreferredAvatar,
+	useBaab, useBaabSettings, useGame, usePageLanguage, useRace, useSadaSettings,
 } from '@sawt/game'
-import { useFitText } from '@sawt/ui'
+import { COPY_ICON, useCopyLink, useFitText } from '@sawt/ui'
 
 import AnalogClock from './AnalogClock'
 import ClockCard from './ClockCard'
@@ -16,6 +17,7 @@ import DigitalClock from './DigitalClock'
 import SettingsPanel from './SettingsPanel'
 import { ClockTime, DigitalTime, digitalDigits, digits, nowDigital, nowOnFace } from './clock'
 import { Card, deal, parseAnalog, parseDigital } from './deal'
+import { fromRace, inTimeOrder, racePool } from './race'
 import {
 	ANALOG_CLIPS, DIGITAL_CLIPS, SoundLanguage,
 	allClipUrls, analogClips, clipUrl, digitalClipUrl, digitalClips, digitalWords,
@@ -29,6 +31,9 @@ import { languageName, translator, uiDirection, UI_LANGUAGES } from './i18n'
 
 // how long the hands must rest after a tap before the time is said
 const PAUSE_MS = 900
+
+// a ?room= link: a friend's courtyard to join, which opens the app in game mode
+const INVITED_TO = new URLSearchParams(window.location.search).get('room') ?? undefined
 
 // the languages the time is said in, under their own names, as the other
 // apps list theirs
@@ -46,7 +51,8 @@ const LANGUAGE_DEFS: { code: SoundLanguage, display: string, rtl?: boolean }[] =
  * 🕹️ is the game, the other apps' own: a hand of clock cards of the clock
  * chosen in ⚙️, 10, 20 or 50 of them, and a time said for the child to find.
  * The shared useGame runs the round; here a prompt is a row of clips, the
- * time as said, rather than one sound file.
+ * time as said, rather than one sound file. 🏟️ beside it is saha's
+ * courtyard, the same race the other apps run.
  */
 function App() {
 	const [settings, setSettings] = useState<Settings>(loadSettings)
@@ -161,9 +167,12 @@ function App() {
 			.then(refreshCacheCount)
 	}
 
-	// what a time is said with, in the language heard: the clips' urls
-	const analogPrompt = (at: ClockTime) => heard ? analogClips(heard, at).map(code => clipUrl(heard, code)) : []
-	const digitalPrompt = (at: DigitalTime) => heard ? digitalClips(heard, at).map(code => digitalClipUrl(heard, code)) : []
+	// what a time is said with: the clips' urls, in the language heard unless
+	// another is asked for — a courtyard held to the host's
+	const analogPrompt = (at: ClockTime, say: SoundLanguage | null = heard) =>
+		say ? analogClips(say, at).map(code => clipUrl(say, code)) : []
+	const digitalPrompt = (at: DigitalTime, say: SoundLanguage | null = heard) =>
+		say ? digitalClips(say, at).map(code => digitalClipUrl(say, code)) : []
 
 	// a tap on the face: the hands move, and the time is said once they rest
 	const setHands = (next: ClockTime) => {
@@ -204,7 +213,66 @@ function App() {
 		mode: `${heard ?? ''} ${settings.clock}`,
 		app: 'time',
 		roundSize: settings.roundLength,
+		// a ?room= link opens the app in game mode, so 🏟️ sits where it
+		// always does — at the head of the round buttons
+		enterOnMount: Boolean(INVITED_TO),
 	})
+
+	/*
+	 * The courtyard: saha deals the board, the order and every verdict, so
+	 * that children each hearing their own language — and each reading their
+	 * own clock — race the very same round. A raced card is a time of day as
+	 * four digits (see race.ts); here it becomes this child's clock's card.
+	 * It sits beside the solo game rather than inside it; whichever one is on
+	 * decides what the cards do.
+	 */
+	const known = (sound: string | null | undefined): SoundLanguage | null =>
+		LANGUAGE_DEFS.some(l => l.code === sound) ? sound as SoundLanguage : null
+	const racePrompt = (code: string, sound?: string) => {
+		const say = known(sound) ?? heard
+		const card = fromRace(settings.clock, code)
+		return analog ? analogPrompt(parseAnalog(card), say) : digitalPrompt(parseDigital(card), say)
+	}
+	const race = useRace<string[]>({
+		app: 'time',
+		// every time this clock can show, when it can be said at all
+		playable: () => sayable ? racePool(settings.clock) : [],
+		roundSize: settings.roundLength,
+		promptUrl: racePrompt,
+		urlsOf: urls => urls,
+		preload: async urls => {
+			await preload(urls)
+			void refreshCacheCount()
+		},
+		audio,
+		// the solo round's label, posted as `race:<label>`
+		mode: `${heard ?? ''} ${settings.clock}`,
+		// the language this child is set to — what a host may hold a room to
+		sound: heard ?? undefined,
+	})
+	// a round is on and the cards belong to it
+	const racing = race.on && race.phase !== 'lobby' && race.phase !== 'connecting'
+	/*
+	 * The language actually being spoken: this child's, unless the room is
+	 * held to the host's. The display follows it too — a race heard in Arabic
+	 * whose display read "quarter past nine" would hand every answer to the
+	 * child who reads English. A room held to a language this build lacks
+	 * falls back to this child's own, as in the other apps.
+	 */
+	const spoken = racing ? (known(race.sound) ?? heard) : heard
+	/*
+	 * A raced board in time order, as the solo hand is laid out, and 🧹's
+	 * sweep kept as Number keeps it: the hooks sweep the board they dealt,
+	 * which Time does not draw, so the played cards are moved to the end here,
+	 * each half still in time order.
+	 */
+	const raced = inTimeOrder(race.board)
+	const raceBoard = [
+		...raced.filter(code => !race.sweptAway.includes(code)),
+		...raced.filter(code => race.sweptAway.includes(code)),
+	]
+	// what holds the clock and the languages still: a solo round, or a room
+	const roundLocked = game.roundOn || race.on
 
 	// `share` is false for settings that came from baab, which has them
 	const updateSettings = (next: Settings, share = true) => {
@@ -223,54 +291,98 @@ function App() {
 
 		setSettings(next)
 		saveSettings(next)
-		if (share) baabSettings.save(toSaved(next))
+		if (share) baabSettings.save(shared(next))
 	}
 
 	/*
 	 * baab's copy of the settings, laid over this page's — or held while a
-	 * round is on: the clock and the languages cannot change under a child
-	 * mid-round, so settings arriving then wait for the round to end, as in
+	 * round or a room is on: the clock and the languages cannot change under
+	 * a child mid-round, so settings arriving then wait for it to end, as in
 	 * the other apps.
+	 *
+	 * The animal a child is in a courtyard travels with them too. It is the
+	 * game package's own setting rather than one of Time's, so it rides
+	 * beside them as `avatar`, the index into the twelve — read when a room is
+	 * opened or joined, never mid-round, so it needs no waiting.
 	 */
 	const heldFromBaab = useRef<Record<string, unknown> | null>(null)
+	const shared = (next: Settings) => ({ ...toSaved(next), avatar: preferredAvatar() })
 	const takeFromBaab = (saved: Record<string, unknown>) => {
-		if (game.roundOn) {
+		if (typeof saved.avatar === 'number') setPreferredAvatar(saved.avatar)
+		if (roundLocked) {
 			heldFromBaab.current = saved
 			return
 		}
 		updateSettings(fromSaved(saved, settings), false)
 	}
 	const baabSettings = useBaabSettings('time', baab.session, {
-		read: () => toSaved(settings),
+		read: () => shared(settings),
 		apply: saved => takeFromBaab(saved),
 	})
 	useEffect(() => {
-		if (game.roundOn || heldFromBaab.current === null) return
+		if (roundLocked || heldFromBaab.current === null) return
 		const saved = heldFromBaab.current
 		heldFromBaab.current = null
 		takeFromBaab(saved)
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [game.roundOn])
+	}, [roundLocked])
+
+	// a link that brings a friend straight into this room
+	const { status: copyStatus, copy } = useCopyLink()
+	const inviteUrl = (roomCode: string) =>
+		window.location.origin + window.location.pathname + `?room=${roomCode}`
 
 	const t = translator(settings.uiLanguage)
 	// in a round the display shows the time asked, so the game can be played
-	// muted; outside one it reads the clock. In words, in the language heard —
+	// muted; outside one it reads the clock. In words, in the language spoken —
 	// in digits when every language is hidden, or for the digital clock in a
 	// language it is not read in yet — shrinking a long one to fit before it
-	// scrolls
-	const shownAnalog = game.gameOn && game.target ? parseAnalog(game.target) : time
-	const shownDigital = game.gameOn && game.target ? parseDigital(game.target) : digital
-	const asking = !game.gameOn || game.target !== null
-	const words = !heard || !asking ? null : analog ? timeInWords(heard, shownAnalog) : digitalWords(heard, shownDigital)
+	// scrolls. In a room the time asked is the room's, on this child's clock
+	const playing = racing || game.gameOn
+	const asked = racing
+		? (race.target ? fromRace(settings.clock, race.target) : null)
+		: game.target
+	const shownAnalog = playing && asked ? parseAnalog(asked) : time
+	const shownDigital = playing && asked ? parseDigital(asked) : digital
+	const asking = !playing || asked !== null
+	const words = !spoken || !asking ? null : analog ? timeInWords(spoken, shownAnalog) : digitalWords(spoken, shownDigital)
 	const displayText = game.preparing
 		? '⏳'
 		: words ?? (!asking ? '' : analog ? digits(shownAnalog) : digitalDigits(shownDigital))
 	const displayRef = useFitText(displayText)
-	const displayDir = words && LANGUAGE_DEFS.find(l => l.code === heard)?.rtl ? 'rtl' : 'ltr'
+	const displayDir = words && LANGUAGE_DEFS.find(l => l.code === spoken)?.rtl ? 'rtl' : 'ltr'
 	// the sound languages, named in the interface language and sorted by it
 	const localized = (list: typeof LANGUAGE_DEFS) => list
 		.map(l => ({ code: l.code, display: languageName(t, l.code, l.display) }))
 		.sort((a, b) => a.display.localeCompare(b.display, settings.uiLanguage))
+
+	/*
+	 * 🏟️ and its sheet, at the head of the game actions. It is built here and
+	 * handed to whichever cluster is on screen so the button keeps its place
+	 * (and its open sheet) when a solo round becomes a shared one.
+	 */
+	const courtyard = (
+		<RacePanel
+			race={race}
+			t={t}
+			roundOn={game.roundOn}
+			inviteUrl={inviteUrl}
+			initialCode={INVITED_TO}
+			onCopyInvite={url => void copy(url)}
+			copyIcon={COPY_ICON[copyStatus]}
+			// a room's language, named in this child's interface language — and
+			// only from this app's own list
+			soundName={id => {
+				const found = LANGUAGE_DEFS.find(l => l.code === id)
+				return found ? languageName(t, found.code, found.display) : ''
+			}}
+		/>
+	)
+
+	// what a card is, right now: solo game or race
+	const solvedCodes = racing ? race.done : game.solved
+	const wrongCodes = racing ? race.wrong : game.wrongGuesses
+	const feedback = racing ? race.feedback : game.feedback
 
 	return (
 		<div className="Time">
@@ -287,6 +399,8 @@ function App() {
 						disabled={(!game.gameOn && !game.canPlay) || game.preparing}
 						onClick={() => {
 							audio.stopSound()
+							// the courtyard lives inside game mode, so it closes with it
+							if (race.on) race.leave()
 							if (game.gameOn) game.exitGame()
 							else game.enterGame()
 						}}
@@ -308,7 +422,7 @@ function App() {
 						title={t('lang.title')}
 						aria-label={t('lang.title')}
 						value={heard ?? ''}
-						disabled={LANGUAGES.length === 0 || game.roundOn}
+						disabled={LANGUAGES.length === 0 || game.roundOn || race.roundOn}
 						onChange={(e) => {
 							audio.stopSound()
 							setLang(e.target.value as SoundLanguage)
@@ -325,18 +439,20 @@ function App() {
 						languages={localized(LANGUAGE_DEFS)}
 						caching={caching}
 						cachedCount={cachedCount}
-						locked={game.roundOn}
+						locked={roundLocked}
 						onChange={next => updateSettings(next)}
 						onClearCache={() => void clearSoundCache()}
 						account={signIn ? baab : undefined}
 						onSignIn={signIn ? () => setBaabOpen(true) : undefined}
 						onFeedback={SADA.enabled ? () => setFeedbackOpen(true) : undefined}
+						onAvatar={() => baabSettings.save(shared(settings))}
 					/>
 				</div>
 				<div className="display">
 					<h1 className="display-text" ref={displayRef} dir={displayDir}>{displayText}</h1>
 				</div>
-				{game.gameOn && (
+				{race.on && <RaceScore race={race} t={t}/>}
+				{game.gameOn && !race.on && (
 					<GameScore
 						t={t}
 						played={game.solved.length}
@@ -346,27 +462,76 @@ function App() {
 						ms={game.elapsedMs}
 					/>
 				)}
-				{game.gameOn && (
+				{/*
+				  * One cluster, whichever round is on — never two conditional
+				  * siblings, or 🚪 would remount the courtyard inside `lead` (see
+				  * Number). In a room nothing leaves the bar: 🤷‍♂️ becomes a vote,
+				  * ▶️ is the host's alone and ⏹️ nobody's, drawn disabled.
+				  */}
+				{(game.gameOn || race.on) && (
 					<GameActions
 						t={t}
-						roundActive={game.target !== null}
-						muted={audio.muted}
-						preparing={game.preparing}
-						onReplay={game.replay}
-						onGiveUp={game.giveUp}
-						onSweep={game.sweepSolved}
-						sweepReady={game.solved.length > 0}
-						onStart={game.startRound}
-						onStop={game.stopRound}
+						lead={courtyard}
+						{...(race.on ? {
+							roundActive: race.target !== null,
+							muted: audio.muted,
+							preparing: false,
+							onStart: race.canStart ? race.start : undefined,
+							onStop: undefined,
+							// 🧹 sweeps this child's view of the shared board, in
+							// time order (see raceBoard)
+							onSweep: race.sweep,
+							sweepReady: race.canSweep,
+							onReplay: () => race.target && audio.play(racePrompt(race.target, race.sound ?? undefined)),
+							onGiveUp: race.skip,
+						} : {
+							roundActive: game.target !== null,
+							muted: audio.muted,
+							preparing: game.preparing,
+							onReplay: game.replay,
+							onGiveUp: game.giveUp,
+							onSweep: game.sweepSolved,
+							sweepReady: game.solved.length > 0,
+							onStart: game.startRound,
+							onStop: game.stopRound,
+						})}
 					/>
 				)}
 			</header>
-			{game.gameOn ? (
+			{racing ? (
+				<main className="card-board">
+					{raceBoard.map(code => {
+						const solved = solvedCodes.includes(code)
+						const wrong = wrongCodes.includes(code)
+						const winner = solved ? race.wonBy(code) : null
+						return (
+							<button
+								key={`race-${code}`}
+								type="button"
+								className={'clock-card' + (wrong ? ' wrong' : '')}
+								disabled={solved || wrong}
+								onClick={() => race.tap(code)}
+							>
+								<ClockCard kind={settings.clock} code={fromRace(settings.clock, code)}/>
+								{/*
+								  * A settled card wears its winner: 👍 at the top right, the
+								  * animal of whoever got there first at the top left. A card
+								  * the room voted away, or that timed out, settles with
+								  * nobody winning it, and gets 🤷‍♂️ and no animal.
+								  */}
+								{winner && <span className="card-winner avatar-glyph">{winner}</span>}
+								{solved && <span className="card-mark">{winner ? '👍' : '🤷‍♂️'}</span>}
+								{wrong && <span className="card-mark">👎</span>}
+							</button>
+						)
+					})}
+				</main>
+			) : game.gameOn ? (
 				<main className="card-board">
 					{game.board.map(card => {
 						const givenUp = game.gaveUpCodes.includes(card.code)
-						const solved = game.solved.includes(card.code) && !givenUp
-						const wrong = game.wrongGuesses.includes(card.code)
+						const solved = solvedCodes.includes(card.code) && !givenUp
+						const wrong = wrongCodes.includes(card.code)
 						return (
 							<button
 								key={`card-${card.code}`}
@@ -390,9 +555,9 @@ function App() {
 						: <DigitalClock time={digital} onChange={setDigitalTime} t={t}/>}
 				</main>
 			)}
-			{game.feedback && (
-				<div key={game.feedback.id} className="game-feedback" aria-hidden="true">
-					{game.feedback.emoji}
+			{feedback && (
+				<div key={feedback.id} className="game-feedback" aria-hidden="true">
+					{feedback.emoji}
 				</div>
 			)}
 			{feedbackOpen && (

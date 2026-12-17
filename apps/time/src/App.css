@@ -407,6 +407,18 @@
 	pointer-events: none;
 }
 
+/* whose card this is, in a courtyard: the winner's animal at the top left,
+   opposite the 👍, so a finished board is a record of who took which time */
+.card-winner {
+	position: absolute;
+	top: 6px;
+	left: 8px;
+	font-size: 20px;
+	line-height: 1;
+	text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+	pointer-events: none;
+}
+
 /* the analog card: the big face's colours, without its minute numbers */
 .card-analog {
 	width: 100%;
