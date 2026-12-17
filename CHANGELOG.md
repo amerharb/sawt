@@ -12,13 +12,15 @@ separate repository up to 0.17.0. Those files are frozen — everything from
 ## [0.63.0] (unreleased)
 <!--
 Deployment pendings, if still open by release time:
-  · production runs sada 0.12.0, saha 0.7.0 and baab 0.6.0, which is what
-    0.47.0 to 0.62.0 need — the apps' open event, Dino's rounds and 🏟️, the
-    feedback sheet, sign-in's per-app settings, deleting the account with a
-    mailed code (baab's sudo, 0.5.0), and the notice's letters and sealed
-    address (baab 0.6.0) — each reports its version at /health, which is
-    the check. All three answered on 2026-12-16, sada at 0.12.0 since
-    2026-11-09's deploy for Ruya's opens
+  · production runs sada 0.13.0, saha 0.8.0 and baab 0.7.0, which is what 0.47.0
+    to 0.63.0 need — the apps' open event, Dino's rounds and 🏟️, the feedback
+    sheet, sign-in's per-app settings, deleting the account with a mailed code
+    (baab's sudo, 0.5.0), the notice's letters and sealed address (baab 0.6.0),
+    and Time, which all three now know: sada its opens, 💬 and language reports
+    (0.13.0), baab its sign-in and settings (0.7.0), saha a courtyard for when
+    it has a game (0.8.0). Each reports its version at /health, which is the
+    check; all three answered on 2026-12-17, six times each with no old machine
+    among them
   · after the merge, that Vercel started ten production builds: 0.47.0's merge
     started none, and 0.48.0's was the push that took both live; 0.49.0's to
     0.62.0's started all ten. The merge commit's statuses on GitHub show them,
@@ -38,19 +40,14 @@ Deployment pendings, if still open by release time:
     (the days alone, the months and seasons dimmed)
   · Time's Vercel project, `time`, was made on 2026-12-16 with Face's settings —
     Root Directory `apps/time`, Vite, Node 24.x, Skip deployment on — and
-    `time.sawt.info` is attached to it. Made through the API it came with Git
-    deployments off and Node 26.x, both set by hand to match; like the other
-    ten, it sets no Install Command. Left: a CNAME for `time` at Squarespace,
-    where sawt.info's DNS is, to `f7e7940c8e162868.vercel-dns-017.com` (Vercel's
-    first choice; `cname.vercel-dns.com` is its second). There is no wildcard
-    record, so every app's subdomain has its own. Until it answers, Time's tile
-    on the landing page stays beta. A merge now starts eleven production builds,
-    not ten, and Time's first is at this version's merge
-  · Time's sign-in needs baab 0.7.0 deployed, which adds `time` to `model::APPS`
-    (on baab's `version/0.7.0` branch): until then baab refuses Time's sign-in
-    with `unknown app` and answers its settings with `404`, while every other
-    app signs in as before. So the release needs baab ≥ 0.7.0, where 0.62.0
-    needed 0.5.0
+    `time.sawt.info` is attached to it, its CNAME at Squarespace pointing at
+    `f7e7940c8e162868.vercel-dns-017.com` since 2026-12-17, which Vercel reports
+    as configured. Made through the API it came with Git deployments off and
+    Node 26.x, both set by hand to match; like the other ten, it sets no Install
+    Command. It answers HTTPS once its first build is live, which is this
+    version's merge: a merge now starts eleven production builds, not ten. Then
+    check that time.sawt.info answers, as its landing-page tile is no longer
+    beta
 
 Open questions carried in:
   · the feedback sheet's strings were machine-drafted in eight languages —
@@ -350,6 +347,12 @@ In this version so far:
     `time` and follow them, the account's copy winning at sign-in. `.env` turns
     baab on; sada and saha stay off until sada knows Time and there is a game.
     The 40 `baab.*` strings are Face's, in English and Arabic
+  · **Time reports to sada** — sada knows Time since its 0.13.0, so Time sends
+    what the other apps send: one anonymous open when it is opened, the
+    languages when they are changed, and 💬 in ⚙️'s 👤 — the feedback sheet, able
+    to point a report at either clock. `.env` turns sada on; saha stays off
+    until there is a game. Time's tile on the landing page is out of beta, its
+    subdomain answering from this version's merge
 -->
 
 

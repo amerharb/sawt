@@ -26,7 +26,7 @@ export const APPS: AppLink[] = [
 	{ slug: 'map', name: 'Map', teaches: 'where countries are', icon: '/icons/map.svg' },
 	{ slug: 'verb', name: 'Verb', teaches: 'action words, animated', icon: '/icons/verb.svg' },
 	{ slug: 'dino', name: 'Dino', teaches: 'dinosaurs, by name', icon: '/icons/dino.svg' },
-	{ slug: 'time', name: 'Time', teaches: 'reading a clock', icon: '/icons/time.svg', beta: true },
+	{ slug: 'time', name: 'Time', teaches: 'reading a clock', icon: '/icons/time.svg' },
 ]
 
 // week -> https://week.sawt.info

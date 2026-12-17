@@ -4,10 +4,9 @@
 Learning to read a clock. Sister project of [Week](../week),
 [Number](../number) and the other apps in this workspace.
 
-**A first draft**, to try how the clock looks and how its hands are set
-before anything is built on it:
+Two clocks, each said aloud, and no game yet:
 
-- **The analog clock** is the whole of it so far. It is set by tapping, not
+- **The analog clock** is set by tapping, not
   by dragging: the face is two rings, and each moves its own hand. Tap an hour
   number on the inner ring and the hour hand goes there; tap a minute on the
   outer ring and the minute hand does. A tap anywhere in a number's slice of
@@ -92,9 +91,10 @@ npm run dev -w time
 ## Deploying
 
 Like every app here, Time is its own Vercel project, Root Directory
-`apps/time` — see the root README. Its subdomain, `time.sawt.info`, needs the
-project to exist and a CNAME at the domain's DNS before it answers, so the
-landing page's tile is beta until then.
+`apps/time` — see the root README. Its subdomain, `time.sawt.info`, is
+attached to the project and has its CNAME at the domain's DNS; it answers
+once a build of `main` is live. sada knows Time since its 0.13.0 — the app's
+opens, its 💬 and the languages chosen — and baab since its 0.7.0.
 
 ## Credits
 

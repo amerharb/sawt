@@ -3,10 +3,11 @@ import './App.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 
-import { BAAB, BaabSheet, useBaab, useBaabSettings, usePageLanguage } from '@sawt/game'
+import { BAAB, BaabSheet, FeedbackSheet, SADA, postFeedback, useBaab, useBaabSettings, usePageLanguage, useSadaSettings } from '@sawt/game'
 import { useFitText } from '@sawt/ui'
 
 import AnalogClock from './AnalogClock'
+import ClockIcon from './ClockIcons'
 import DigitalClock from './DigitalClock'
 import SettingsPanel from './SettingsPanel'
 import { ClockTime, DigitalTime, digitalDigits, digits, nowDigital, nowOnFace } from './clock'
@@ -125,6 +126,15 @@ function App() {
 		setBaabOpen(false)
 		baab.settle()
 	}
+	// tell sada when the languages change — gated and silent, see @sawt/game
+	useSadaSettings('time', settings.uiLanguage, heard ?? '')
+
+	/*
+	 * The feedback sheet, opened from 💬 in ⚙️'s 👤. Only offered when there is
+	 * a collector to send to — with sada off the button is not drawn at all.
+	 */
+	const [feedbackOpen, setFeedbackOpen] = useState(false)
+
 	const baabSettings = useBaabSettings('time', baab.session, {
 		read: () => toSaved(settings),
 		apply: saved => updateSettings(fromSaved(saved, settings), false),
@@ -276,6 +286,7 @@ function App() {
 						onClearCache={() => void clearSoundCache()}
 						account={signIn ? baab : undefined}
 						onSignIn={signIn ? () => setBaabOpen(true) : undefined}
+						onFeedback={SADA.enabled ? () => setFeedbackOpen(true) : undefined}
 					/>
 				</div>
 				<div className="display">
@@ -287,6 +298,23 @@ function App() {
 					? <AnalogClock time={time} onChange={setHands} t={t}/>
 					: <DigitalClock time={digital} onChange={setDigitalTime} t={t}/>}
 			</main>
+			{feedbackOpen && (
+				<FeedbackSheet
+					t={t}
+					dir={uiDirection(settings.uiLanguage)}
+					uiLanguages={UI_LANGUAGES}
+					sounds={localized(LANGUAGE_DEFS)}
+					// a report can point at either clock
+					items={(['analog', 'digital'] as const).map(kind => ({
+						code: kind,
+						label: t(`clock.${kind}`),
+						node: <ClockIcon kind={kind}/>,
+					}))}
+					context={{ version: __APP_VERSION__, uiLanguage: settings.uiLanguage, sound: heard ?? '' }}
+					onSend={(kind, info) => postFeedback('time', kind, info)}
+					onClose={() => setFeedbackOpen(false)}
+				/>
+			)}
 			{signIn && baabShown && (
 				<BaabSheet t={t} dir={uiDirection(settings.uiLanguage)} language={settings.uiLanguage} baab={baab} onClose={closeBaab}/>
 			)}

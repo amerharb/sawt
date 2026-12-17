@@ -23,8 +23,9 @@ const THEME_OPTIONS: { value: Theme, icon: string, key: string }[] = [
 
 /*
  * Four tabs, as the other apps have: 👁️ what you see, 👂 what you hear, 🕹️
- * the game, and 👤 you — who is signed in. The game is not built yet, so its
- * tab says so; it is here now so the panel is laid out the way it will stay. The version sits under all four, since it belongs to the panel and
+ * the game, and 👤 you — who is signed in, and 💬, a word back to us. The
+ * game is not built yet, so its tab says so; it is here now so the panel is
+ * laid out the way it will stay. The version sits under all four, since it belongs to the panel and
  * not to any one tab.
  */
 const TABS = [
@@ -51,9 +52,11 @@ type Props = {
 	// is off, and then 👤 says it is still to come
 	account?: Baab,
 	onSignIn?: () => void,
+	// opens the feedback sheet; absent when there is no collector to send to
+	onFeedback?: () => void,
 }
 
-export default function SettingsPanel({ settings, t, uiLanguages, languages, caching, cachedCount, onChange, onClearCache, account, onSignIn }: Readonly<Props>) {
+export default function SettingsPanel({ settings, t, uiLanguages, languages, caching, cachedCount, onChange, onClearCache, account, onSignIn, onFeedback }: Readonly<Props>) {
 	const [open, setOpen] = useState(false)
 	// the panel closes and reopens on the tab it was left on
 	const [tab, setTab] = useState<TabId>('see')
@@ -253,6 +256,25 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, cac
 								/>
 							) : (
 								<p className="settings-later">{t('account.later')}</p>
+							)}
+
+							{/* a word back to us; a click on it is a click inside the
+							    panel, which the outside-click handler rightly ignores */}
+							{onFeedback && (
+								<div className="settings-send">
+									<button
+										type="button"
+										className="settings-feedback"
+										aria-label={t('feedback.open')}
+										title={t('feedback.open')}
+										onClick={() => {
+											setOpen(false)
+											onFeedback()
+										}}
+									>
+										💬
+									</button>
+								</div>
 							)}
 						</div>
 					)}

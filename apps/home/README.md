@@ -18,9 +18,8 @@ app's own subdomain.
 | Dino | https://dino.sawt.info |
 | Time | https://time.sawt.info |
 
-The Face and Time buttons are beta-gated (`beta: true` in `src/apps.ts`), so
-production hides them — Face until its tile is wanted, Time until its
-subdomain answers — while dev and `VITE_SHOW_BETA=true` builds show
+The Face button is beta-gated (`beta: true` in `src/apps.ts`), so production
+hides it until its tile is wanted — dev and `VITE_SHOW_BETA=true` builds show
 everything.
 
 The list lives in [`src/apps.ts`](src/apps.ts) — the subdomain is derived from
