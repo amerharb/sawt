@@ -34,6 +34,9 @@ SOUND = ROOT / 'public' / 'sound' / 'lang'
 # one voice per language, the voices the other apps speak in
 VOICES = {
 	'en': 'en-US-AvaNeural',
+	# Fatima, from the Emirates, as Week's Arabic is: Syria's Amany ends a word
+	# stopped on ف with an /s/
+	'ar': 'ar-AE-FatimaNeural',
 }
 
 # the silence left at each end of a clip after trimming, so a word's first

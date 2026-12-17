@@ -215,6 +215,96 @@ button:active {
 	text-align: left;
 }
 
+.settings-checklist {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	max-height: 180px;
+	overflow-y: auto;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 6px 8px;
+}
+
+/* small select-all / deselect-all buttons above each list */
+.settings-select-all {
+	display: flex;
+	gap: 6px;
+}
+
+.settings-select-all button {
+	font-size: 12px;
+	line-height: 1;
+	padding: 4px 8px;
+	margin: 0;
+	border-radius: 5px;
+}
+
+.settings-check {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	padding: 3px 0;
+	cursor: pointer;
+	user-select: none;
+}
+
+.settings-check input {
+	margin: 0;
+	cursor: pointer;
+}
+
+/*
+ * ⚙️'s tabs, as the other apps have them: the strip sits at the top of the
+ * panel and the chosen tab is underlined rather than filled, so it reads as a
+ * place you are rather than a button you pressed.
+ */
+.settings-tabs {
+	display: flex;
+	gap: 4px;
+	margin: -4px 0 12px;
+	border-bottom: 1px solid var(--border);
+}
+
+.settings-tab {
+	flex: 1;
+	font-size: 20px;
+	line-height: 1;
+	padding: 7px 0 9px;
+	margin: 0;
+	border: none;
+	border-bottom: 2px solid transparent;
+	border-radius: 6px 6px 0 0;
+	background: none;
+	cursor: pointer;
+	opacity: 0.5;
+}
+
+.settings-tab:hover {
+	opacity: 0.8;
+	background-color: var(--surface-hover);
+}
+
+.settings-tab.on {
+	opacity: 1;
+	border-bottom-color: var(--fg);
+}
+
+/* each tab's own stack, laid out exactly as the one column used to be */
+.settings-tabpanel {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+/* a tab whose contents are still to come */
+.settings-later {
+	margin: 4px 0;
+	font-size: 14px;
+	color: var(--muted);
+}
+
 .settings-row {
 	display: flex;
 	flex-direction: column;

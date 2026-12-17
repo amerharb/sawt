@@ -16,5 +16,18 @@
   "mute.mute": "كتم",
   "mute.unmute": "إلغاء الكتم",
   "mute.muteTitle": "كتم جميع الأصوات",
-  "mute.unmuteTitle": "إلغاء كتم الأصوات"
+  "mute.unmuteTitle": "إلغاء كتم الأصوات",
+  "tab.see": "ما تراه",
+  "tab.hear": "ما تسمعه",
+  "tab.play": "اللعبة",
+  "tab.profile": "الملف الشخصي",
+  "lang.title": "لغة نطق الوقت",
+  "language.en": "الإنجليزية",
+  "language.ar": "العربية",
+  "selectAll": "تحديد الكل",
+  "deselectAll": "إلغاء تحديد الكل",
+  "selectAllLanguages": "تحديد كل اللغات",
+  "deselectAllLanguages": "إلغاء تحديد كل اللغات",
+  "group.languages": "اللغات",
+  "account.later": "تسجيل الدخول قادم لاحقًا"
 }

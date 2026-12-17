@@ -284,13 +284,26 @@ In this version so far:
     hands rest, a moment after the last tap, and 🔊/🔇 mutes it as in the other
     apps. Saying it only on a press of 🔊 was tried beside it and dropped
   · **Time writes the time in words** — the display at the top, which showed
-    digits, now writes the time out in the interface language: "quarter to
-    eleven" in English, the words the clips say, and "الحادية عشرة إلا ربعًا" in
-    Arabic, read as the clock commonly is — the hour as an ordinal, then والربع,
-    والثلث, والنصف, and from twenty to the next hour إلا the minutes. The Arabic
-    wants its reader: the on-the-hour "الساعة الرابعة", and the
-    Levantine-leaning "والنصف إلا خمس دقائق" for 25 past and "والنصف وخمس دقائق"
-    for 35, are choices
+    digits, now writes the time out in the language it is said in, as the other
+    apps show a name in the language it is heard in: "quarter to eleven", the
+    words the clips say, or "الحادية عشرة إلا ربعًا", read as the clock commonly
+    is — the hour as an ordinal, then والربع, والثلث, والنصف, and from twenty to
+    the next hour إلا the minutes. Its first cut followed the interface language
+    instead. The Arabic wants its reader: the on-the-hour "الساعة الرابعة", and
+    "والنصف إلا خمس دقائق" for 25 past and "والنصف وخمس دقائق" for 35, are
+    choices
+  · **Time says the time in Arabic** — chosen in a language menu in the bar, as
+    the other apps choose theirs, starting from the interface language. 35 clips
+    by Fatima (ar-AE), Week's Arabic voice: the hour first, written with its
+    case vowel — الرَّابِعَةُ — so it leads on as the start of a phrase
+    (ar-rābiʿatu wa-r-rubʿ), then the minutes in their pause forms; on the hour
+    one whole clip, السَّاعَةُ الرَّابِعَةْ. 👂 in ⚙️ hides either language. All
+    35 were heard on a listening page with their vowels and kept but :15:
+    وَالرُّبْعْ sounded wrong, and وَالرُّبْع, its final sukun dropped, was
+    picked by ear from eight takes of four spellings
+  · **Time's ⚙️ has the other apps' four tabs** — 👁️ the theme, the interface
+    language and the clock; 👂 the languages; 🕹️ and 👤 saying the game and
+    signing in are still to come, so the panel is laid out as it will stay
 -->
 
 

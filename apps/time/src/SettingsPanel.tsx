@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ClockKind, Settings, Theme } from './settingsStore'
 import { CLOCK_OPTIONS } from './clockOptions'
+import type { SoundLanguage } from './say'
 
 // structural type so this stays app-agnostic (no import from i18n)
 type Translate = (key: string) => string
@@ -12,19 +13,34 @@ const THEME_OPTIONS: { value: Theme, icon: string, key: string }[] = [
 ]
 
 /*
- * One panel for now: the theme, the interface language and which clock is
- * shown. The other apps' tabs — sounds, the game, the account — come to Time
- * with the things they hold.
+ * Four tabs, as the other apps have: 👁️ what you see, 👂 what you hear, 🕹️
+ * the game, and 👤 you. The game and signing in are not built yet, so their
+ * tabs say so — they are here now so the panel is laid out the way it will
+ * stay. The version sits under all four, since it belongs to the panel and
+ * not to any one tab.
  */
+const TABS = [
+	{ id: 'see', icon: '👁️', key: 'tab.see' },
+	{ id: 'hear', icon: '👂', key: 'tab.hear' },
+	{ id: 'play', icon: '🕹️', key: 'tab.play' },
+	{ id: 'me', icon: '👤', key: 'tab.profile' },
+] as const
+
+type TabId = typeof TABS[number]['id']
+
 type Props = {
 	settings: Settings,
 	t: Translate,
 	uiLanguages: { code: string, display: string }[],
+	// every language the time can be said in, named in the interface language
+	languages: { code: SoundLanguage, display: string }[],
 	onChange: (settings: Settings) => void,
 }
 
-export default function SettingsPanel({ settings, t, uiLanguages, onChange }: Readonly<Props>) {
+export default function SettingsPanel({ settings, t, uiLanguages, languages, onChange }: Readonly<Props>) {
 	const [open, setOpen] = useState(false)
+	// the panel closes and reopens on the tab it was left on
+	const [tab, setTab] = useState<TabId>('see')
 	const containerRef = useRef<HTMLDivElement | null>(null)
 
 	// close the panel when clicking anywhere outside it
@@ -41,6 +57,13 @@ export default function SettingsPanel({ settings, t, uiLanguages, onChange }: Re
 
 	const setClock = (clock: ClockKind) => onChange({ ...settings, clock })
 
+	const toggleLanguage = (code: SoundLanguage) => {
+		const hiddenLanguages = settings.hiddenLanguages.includes(code)
+			? settings.hiddenLanguages.filter(c => c !== code)
+			: [...settings.hiddenLanguages, code]
+		onChange({ ...settings, hiddenLanguages })
+	}
+
 	return (
 		<div className="settings" ref={containerRef}>
 			<button
@@ -56,57 +79,129 @@ export default function SettingsPanel({ settings, t, uiLanguages, onChange }: Re
 
 			{open && (
 				<div className="settings-panel" role="dialog" aria-label={t('settings.title')}>
-					<div className="settings-row">
-						<div className="settings-segmented" role="group" aria-label={t('group.theme')}>
-							{THEME_OPTIONS.map(opt => (
-								<button
-									key={opt.value}
-									type="button"
-									className={settings.theme === opt.value ? 'segment selected' : 'segment'}
-									aria-pressed={settings.theme === opt.value}
-									aria-label={t(opt.key)}
-									title={t(opt.key)}
-									onClick={() => onChange({ ...settings, theme: opt.value })}
-								>
-									{opt.icon}
-								</button>
-							))}
-						</div>
-					</div>
-
-					<div className="settings-row">
-						<label className="settings-uilang">
-							<select
-								className="language-select"
-								aria-label={t('uiLanguage')}
-								title={t('uiLanguage')}
-								value={settings.uiLanguage}
-								onChange={(e) => onChange({ ...settings, uiLanguage: e.target.value as Settings['uiLanguage'] })}
+					<div className="settings-tabs" role="tablist" aria-label={t('settings.title')}>
+						{TABS.map(item => (
+							<button
+								key={item.id}
+								type="button"
+								role="tab"
+								id={`settings-tab-${item.id}`}
+								aria-selected={tab === item.id}
+								aria-controls={`settings-panel-${item.id}`}
+								className={tab === item.id ? 'settings-tab on' : 'settings-tab'}
+								aria-label={t(item.key)}
+								title={t(item.key)}
+								onClick={() => setTab(item.id)}
 							>
-								{uiLanguages.map(l => (
-									<option key={`ui-${l.code}`} value={l.code}>{l.display}</option>
-								))}
-							</select>
-						</label>
+								{item.icon}
+							</button>
+						))}
 					</div>
 
-					<div className="settings-row">
-						<div className="settings-segmented" role="group" aria-label={t('group.clock')}>
-							{CLOCK_OPTIONS.map(opt => (
-								<button
-									key={opt.value}
-									type="button"
-									className={settings.clock === opt.value ? 'segment selected' : 'segment'}
-									aria-pressed={settings.clock === opt.value}
-									aria-label={t(opt.key)}
-									title={t(opt.key)}
-									onClick={() => setClock(opt.value)}
-								>
-									{opt.icon}
-								</button>
-							))}
+					{tab === 'see' && (
+						<div className="settings-tabpanel" role="tabpanel" id="settings-panel-see" aria-labelledby="settings-tab-see">
+							<div className="settings-row">
+								<div className="settings-segmented" role="group" aria-label={t('group.theme')}>
+									{THEME_OPTIONS.map(opt => (
+										<button
+											key={opt.value}
+											type="button"
+											className={settings.theme === opt.value ? 'segment selected' : 'segment'}
+											aria-pressed={settings.theme === opt.value}
+											aria-label={t(opt.key)}
+											title={t(opt.key)}
+											onClick={() => onChange({ ...settings, theme: opt.value })}
+										>
+											{opt.icon}
+										</button>
+									))}
+								</div>
+							</div>
+
+							<div className="settings-row">
+								<label className="settings-uilang">
+									<select
+										className="language-select"
+										aria-label={t('uiLanguage')}
+										title={t('uiLanguage')}
+										value={settings.uiLanguage}
+										onChange={(e) => onChange({ ...settings, uiLanguage: e.target.value as Settings['uiLanguage'] })}
+									>
+										{uiLanguages.map(l => (
+											<option key={`ui-${l.code}`} value={l.code}>{l.display}</option>
+										))}
+									</select>
+								</label>
+							</div>
+
+							<div className="settings-row">
+								<div className="settings-segmented" role="group" aria-label={t('group.clock')}>
+									{CLOCK_OPTIONS.map(opt => (
+										<button
+											key={opt.value}
+											type="button"
+											className={settings.clock === opt.value ? 'segment selected' : 'segment'}
+											aria-pressed={settings.clock === opt.value}
+											aria-label={t(opt.key)}
+											title={t(opt.key)}
+											onClick={() => setClock(opt.value)}
+										>
+											{opt.icon}
+										</button>
+									))}
+								</div>
+							</div>
 						</div>
-					</div>
+					)}
+
+					{tab === 'hear' && (
+						<div className="settings-tabpanel" role="tabpanel" id="settings-panel-hear" aria-labelledby="settings-tab-hear">
+							<div className="settings-row">
+								<div className="settings-select-all">
+									<button
+										type="button"
+										aria-label={t('selectAllLanguages')}
+										title={t('selectAll')}
+										onClick={() => onChange({ ...settings, hiddenLanguages: [] })}
+									>
+										✅
+									</button>
+									<button
+										type="button"
+										aria-label={t('deselectAllLanguages')}
+										title={t('deselectAll')}
+										onClick={() => onChange({ ...settings, hiddenLanguages: languages.map(l => l.code) })}
+									>
+										⬜
+									</button>
+								</div>
+								<div className="settings-checklist" role="group" aria-label={t('group.languages')}>
+									{languages.map(l => (
+										<label key={`setting-lang-${l.code}`} className="settings-check">
+											<input
+												type="checkbox"
+												checked={!settings.hiddenLanguages.includes(l.code)}
+												onChange={() => toggleLanguage(l.code)}
+											/>
+											{l.display}
+										</label>
+									))}
+								</div>
+							</div>
+						</div>
+					)}
+
+					{tab === 'play' && (
+						<div className="settings-tabpanel" role="tabpanel" id="settings-panel-play" aria-labelledby="settings-tab-play">
+							<p className="settings-later">{t('game.later')}</p>
+						</div>
+					)}
+
+					{tab === 'me' && (
+						<div className="settings-tabpanel" role="tabpanel" id="settings-panel-me" aria-labelledby="settings-tab-me">
+							<p className="settings-later">{t('account.later')}</p>
+						</div>
+					)}
 
 					<div className="settings-about">
 						<span>v{__APP_VERSION__}</span>

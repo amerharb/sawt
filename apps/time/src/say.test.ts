@@ -24,18 +24,35 @@ describe('English, analog', () => {
 		expect(analogWords('en', { hour: 12, minute: 40 })).toBe('twenty to one')
 		expect(analogWords('en', { hour: 11, minute: 50 })).toBe('ten to twelve')
 	})
+})
 
-	it('has a clip for every time the face can show, and no clip unused', () => {
-		const used = new Set<string>()
-		for (const hour of HOURS) {
-			for (const minute of MINUTES) {
-				for (const code of analogClips('en', { hour, minute })) {
-					expect(ANALOG_CLIPS.en[code], `${hour}:${minute} wants ${code}`).toBeDefined()
-					used.add(code)
+describe('Arabic, analog', () => {
+	it('puts the hour first, and says the hour whole on the hour', () => {
+		expect(analogClips('ar', { hour: 4, minute: 0 })).toEqual(['oclock4'])
+		expect(analogClips('ar', { hour: 4, minute: 15 })).toEqual(['h4', 'm15'])
+		expect(analogClips('ar', { hour: 4, minute: 35 })).toEqual(['h4', 'm35'])
+	})
+
+	it('counts down to the next hour from twenty to', () => {
+		expect(analogClips('ar', { hour: 4, minute: 40 })).toEqual(['h5', 'm40'])
+		expect(analogClips('ar', { hour: 12, minute: 45 })).toEqual(['h1', 'm45'])
+	})
+})
+
+describe('every language', () => {
+	for (const lang of Object.keys(ANALOG_CLIPS) as (keyof typeof ANALOG_CLIPS)[]) {
+		it(`${lang} has a clip for every time the face can show, and no clip unused`, () => {
+			const used = new Set<string>()
+			for (const hour of HOURS) {
+				for (const minute of MINUTES) {
+					for (const code of analogClips(lang, { hour, minute })) {
+						expect(ANALOG_CLIPS[lang][code], `${hour}:${minute} wants ${code}`).toBeDefined()
+						used.add(code)
+					}
 				}
 			}
-		}
-		expect([...used].sort()).toEqual(Object.keys(ANALOG_CLIPS.en).sort())
-		expect(used.size).toBe(35)
-	})
+			expect([...used].sort()).toEqual(Object.keys(ANALOG_CLIPS[lang]).sort())
+			expect(used.size).toBe(35)
+		})
+	}
 })

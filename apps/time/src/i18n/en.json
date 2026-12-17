@@ -16,5 +16,18 @@
   "mute.mute": "Mute",
   "mute.unmute": "Unmute",
   "mute.muteTitle": "Mute all sounds",
-  "mute.unmuteTitle": "Unmute sounds"
+  "mute.unmuteTitle": "Unmute sounds",
+  "tab.see": "What you see",
+  "tab.hear": "What you hear",
+  "tab.play": "The game",
+  "tab.profile": "Profile",
+  "lang.title": "Language the time is said in",
+  "language.en": "English",
+  "language.ar": "Arabic",
+  "selectAll": "Select all",
+  "deselectAll": "Deselect all",
+  "selectAllLanguages": "Select all languages",
+  "deselectAllLanguages": "Deselect all languages",
+  "group.languages": "Languages",
+  "account.later": "Signing in comes later"
 }

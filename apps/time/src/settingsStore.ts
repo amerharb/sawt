@@ -4,6 +4,7 @@
  * without new storage keys.
  */
 import { UiLanguage, UI_LANGUAGES } from './i18n'
+import { ANALOG_CLIPS, SoundLanguage } from './say'
 
 export type Theme = 'system' | 'light' | 'dark'
 
@@ -15,17 +16,23 @@ export type Settings = {
 	// the interface language (button titles, settings labels)
 	uiLanguage: UiLanguage,
 	clock: ClockKind,
+	// the sound languages hidden from the bar's menu; empty = all of them, so a
+	// language added later is shown by default, as in the other apps
+	hiddenLanguages: SoundLanguage[],
 }
 
 export const DEFAULT_SETTINGS: Settings = {
 	theme: 'system',
 	uiLanguage: 'en',
 	clock: 'analog',
+	hiddenLanguages: [],
 }
 
 const STORAGE_KEY = 'time:settings'
 
 const UI_LANGUAGE_CODES: string[] = UI_LANGUAGES.map(l => l.code)
+// every language the time can be said in
+export const SOUND_LANGUAGES = Object.keys(ANALOG_CLIPS) as SoundLanguage[]
 
 // map a BCP-47 tag to one of the interface languages, or null
 function uiTagToCode(tag: string): UiLanguage | null {
@@ -60,6 +67,9 @@ export function loadSettings(): Settings {
 					? saved.uiLanguage as UiLanguage
 					: DEFAULT_SETTINGS.uiLanguage,
 				clock: saved.clock === 'digital' ? 'digital' : DEFAULT_SETTINGS.clock,
+				hiddenLanguages: Array.isArray(saved.hiddenLanguages)
+					? SOUND_LANGUAGES.filter(code => (saved.hiddenLanguages as unknown[]).includes(code))
+					: DEFAULT_SETTINGS.hiddenLanguages,
 			}
 		}
 	} catch {
@@ -84,4 +94,13 @@ export function applyTheme(theme: Theme): void {
 	} else {
 		root.setAttribute('data-theme', theme)
 	}
+}
+
+/*
+ * The language to say the time in on arrival: the interface language when the
+ * time can be said in it — read the app in Arabic and you hear Arabic — else
+ * English, as the other apps choose.
+ */
+export function preferredSound(settings: Settings): SoundLanguage {
+	return (SOUND_LANGUAGES as string[]).includes(settings.uiLanguage) ? settings.uiLanguage as SoundLanguage : 'en'
 }

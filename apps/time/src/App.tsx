@@ -9,21 +9,29 @@ import { useFitText } from '@sawt/ui'
 import AnalogClock from './AnalogClock'
 import SettingsPanel from './SettingsPanel'
 import { CLOCK_OPTIONS } from './clockOptions'
-import { ClockTime, nowOnFace } from './clock'
+import { ClockTime, digits, nowOnFace } from './clock'
 import { ANALOG_CLIPS, SoundLanguage, analogClips, clipUrl } from './say'
 import { timeInWords } from './words'
 import { preload, sayClips, stopSaying, unlockAudio } from './speaker'
-import { Settings, applyTheme, loadSettings, saveSettings } from './settingsStore'
-import { translator, uiDirection, UI_LANGUAGES } from './i18n'
+import { Settings, applyTheme, loadSettings, preferredSound, saveSettings } from './settingsStore'
+import { languageName, translator, uiDirection, UI_LANGUAGES } from './i18n'
 
 // how long the hands must rest after a tap before the time is said
 const PAUSE_MS = 900
 
+// the languages the time is said in, under their own names, as the other
+// apps list theirs
+const LANGUAGE_DEFS: { code: SoundLanguage, display: string, rtl?: boolean }[] = [
+	{ code: 'en', display: 'English' },
+	{ code: 'ar', display: 'عربي', rtl: true },
+]
+
 /*
- * Time: the analog clock, set by tapping, and said aloud in English. The
- * digital clock is a placeholder until it is designed as a flip clock, and
- * 🕹️ is in the bar, disabled, until there is a game; Arabic is the next
- * language to say the time in.
+ * Time: the analog clock, set by tapping, and said aloud in English or
+ * Arabic, chosen in the bar as the other apps choose theirs; the display
+ * writes the time out in the same language. The digital clock is a
+ * placeholder until it is designed as a flip clock, and 🕹️ is in the bar,
+ * disabled, until there is a game.
  *
  * The time is said once the hands have rested a moment after a tap, so that
  * setting the hour and then the minute says the time once, not twice. A tap
@@ -33,8 +41,12 @@ function App() {
 	const [settings, setSettings] = useState<Settings>(loadSettings)
 	// the face starts at the time it is now, to the nearest five minutes
 	const [time, setTime] = useState<ClockTime>(() => nowOnFace())
-	// the one language the time is said in so far
-	const lang: SoundLanguage = 'en'
+	// the language chosen in the bar, starting from the interface's
+	const [lang, setLang] = useState<SoundLanguage>(() => preferredSound(settings))
+	const LANGUAGES = LANGUAGE_DEFS.filter(l => !settings.hiddenLanguages.includes(l.code))
+	// the language actually heard: the chosen one, or the first still shown
+	// when it has just been hidden in ⚙️ — none, when all of them are
+	const heard: SoundLanguage | null = LANGUAGES.some(l => l.code === lang) ? lang : (LANGUAGES[0]?.code ?? null)
 	// 🔇, for this visit, as the other apps keep it
 	const [muted, setMuted] = useState(false)
 
@@ -47,9 +59,9 @@ function App() {
 
 	// the time waiting to be said once the hands rest
 	const pending = useRef<ReturnType<typeof setTimeout> | null>(null)
-	// the clips are fetched on the first tap, not on load: decoding them needs
-	// an AudioContext, which browsers only let a gesture start
-	const fetched = useRef(false)
+	// each language's clips are fetched on the first tap that needs them, not
+	// on load: decoding them needs an AudioContext, which only a gesture starts
+	const fetched = useRef(new Set<SoundLanguage>())
 
 	const cancelPending = () => {
 		if (pending.current) clearTimeout(pending.current)
@@ -57,12 +69,12 @@ function App() {
 	}
 	useEffect(() => cancelPending, [])
 
-	// a gesture: wake the audio and fetch the clips, once
+	// a gesture: wake the audio and fetch the language's clips, once
 	const touch = () => {
 		unlockAudio()
-		if (fetched.current) return
-		fetched.current = true
-		preload(Object.keys(ANALOG_CLIPS[lang]).map(code => clipUrl(lang, code)))
+		if (!heard || fetched.current.has(heard)) return
+		fetched.current.add(heard)
+		preload(Object.keys(ANALOG_CLIPS[heard]).map(code => clipUrl(heard, code)))
 	}
 
 	const hush = () => {
@@ -75,10 +87,10 @@ function App() {
 		touch()
 		hush()
 		setTime(next)
-		if (!muted) {
+		if (!muted && heard) {
 			pending.current = setTimeout(() => {
 				pending.current = null
-				void sayClips(analogClips(lang, next).map(code => clipUrl(lang, code)))
+				void sayClips(analogClips(heard, next).map(code => clipUrl(heard, code)))
 			}, PAUSE_MS)
 		}
 	}
@@ -98,10 +110,16 @@ function App() {
 
 	const t = translator(settings.uiLanguage)
 	const analog = settings.clock === 'analog'
-	// the display reads the time in words, in the interface language, shrinking
-	// a long one to fit before it scrolls
-	const displayText = timeInWords(settings.uiLanguage, time)
+	// the display reads the time in words, in the language it is heard in —
+	// in digits when every language is hidden — shrinking a long one to fit
+	// before it scrolls
+	const displayText = heard ? timeInWords(heard, time) : digits(time)
 	const displayRef = useFitText(displayText)
+	const displayDir = LANGUAGE_DEFS.find(l => l.code === heard)?.rtl ? 'rtl' : 'ltr'
+	// the sound languages, named in the interface language and sorted by it
+	const localized = (list: typeof LANGUAGE_DEFS) => list
+		.map(l => ({ code: l.code, display: languageName(t, l.code, l.display) }))
+		.sort((a, b) => a.display.localeCompare(b.display, settings.uiLanguage))
 	// the bar's switch shows the clock it would change to
 	const other = CLOCK_OPTIONS.find(o => o.value !== settings.clock) ?? CLOCK_OPTIONS[0]
 
@@ -129,6 +147,21 @@ function App() {
 					>
 						{muted ? '🔇' : '🔊'}
 					</button>
+					<select
+						className="language-select"
+						title={t('lang.title')}
+						aria-label={t('lang.title')}
+						value={heard ?? ''}
+						disabled={LANGUAGES.length === 0}
+						onChange={(e) => {
+							hush()
+							setLang(e.target.value as SoundLanguage)
+						}}
+					>
+						{localized(LANGUAGES).map(l => (
+							<option key={`lang-${l.code}`} value={l.code}>{l.display}</option>
+						))}
+					</select>
 					<button
 						type="button"
 						className="clock-toggle"
@@ -142,11 +175,12 @@ function App() {
 						settings={settings}
 						t={t}
 						uiLanguages={UI_LANGUAGES}
+						languages={localized(LANGUAGE_DEFS)}
 						onChange={updateSettings}
 					/>
 				</div>
 				<div className="display">
-					<h1 className="display-text" ref={displayRef} dir={uiDirection(settings.uiLanguage)}>{displayText}</h1>
+					<h1 className="display-text" ref={displayRef} dir={displayDir}>{displayText}</h1>
 				</div>
 			</header>
 			<main className="clock-stage">

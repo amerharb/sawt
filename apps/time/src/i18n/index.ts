@@ -28,6 +28,14 @@ export function translator(lang: string): Translate {
 	return (key) => dict[key] ?? base[key] ?? key
 }
 
+// a sound language's name in the interface language — "ar" is "Arabic" in
+// English and "العربية" in Arabic — falling back to its own name
+export function languageName(t: Translate, code: string, fallback: string): string {
+	const key = `language.${code}`
+	const s = t(key)
+	return s === key ? fallback : s
+}
+
 // the direction the interface language reads in
 export function uiDirection(lang: string): 'rtl' | 'ltr' {
 	return UI_LANGUAGES.find(l => l.code === lang)?.rtl ? 'rtl' : 'ltr'

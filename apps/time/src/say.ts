@@ -2,7 +2,7 @@
  * Saying the time aloud, by stitching short recorded clips together rather
  * than recording every time whole.
  *
- * The analog clock in English needs thirty-five clips: the twelve hours, eleven
+ * The analog clock in English needs thirty-five clips, and so does Arabic's: the twelve hours, eleven
  * ways of saying the minutes — "five past" round to "half past", then
  * "twenty-five to" back down to "five to" — and the twelve o'clock times,
  * each recorded whole. A time is one or two of them:
@@ -27,7 +27,7 @@
  */
 import { ClockTime } from './clock'
 
-export type SoundLanguage = 'en'
+export type SoundLanguage = 'en' | 'ar'
 
 // one language's analog clips, by code: the code is the file name, the words
 // are what the recording says
@@ -69,6 +69,54 @@ export const ANALOG_CLIPS: Record<SoundLanguage, Record<string, string>> = {
 		to10: 'ten to',
 		to5: 'five to',
 	},
+	/*
+	 * Arabic puts the hour first — الرابعة والربع — so here the hour leads and
+	 * the minutes follow. Each hour is written with its case vowel, الرَّابِعَةُ,
+	 * so it is said as the start of a phrase that goes on (ar-rābiʿatu
+	 * wa-r-rubʿ), not as a word on its own; the minute parts end as a sentence
+	 * does, in their pause forms. From twenty to, it is the next hour less the
+	 * minutes: الخامسةُ إلا ربعًا. On the hour, السَّاعَةُ الرَّابِعَةْ is one clip,
+	 * as English's o'clock times are.
+	 */
+	ar: {
+		h1: 'الْوَاحِدَةُ',
+		h2: 'الثَّانِيَةُ',
+		h3: 'الثَّالِثَةُ',
+		h4: 'الرَّابِعَةُ',
+		h5: 'الْخَامِسَةُ',
+		h6: 'السَّادِسَةُ',
+		h7: 'السَّابِعَةُ',
+		h8: 'الثَّامِنَةُ',
+		h9: 'التَّاسِعَةُ',
+		h10: 'الْعَاشِرَةُ',
+		h11: 'الْحَادِيَةَ عَشْرَةَ',
+		h12: 'الثَّانِيَةَ عَشْرَةَ',
+		oclock1: 'السَّاعَةُ الْوَاحِدَةْ',
+		oclock2: 'السَّاعَةُ الثَّانِيَةْ',
+		oclock3: 'السَّاعَةُ الثَّالِثَةْ',
+		oclock4: 'السَّاعَةُ الرَّابِعَةْ',
+		oclock5: 'السَّاعَةُ الْخَامِسَةْ',
+		oclock6: 'السَّاعَةُ السَّادِسَةْ',
+		oclock7: 'السَّاعَةُ السَّابِعَةْ',
+		oclock8: 'السَّاعَةُ الثَّامِنَةْ',
+		oclock9: 'السَّاعَةُ التَّاسِعَةْ',
+		oclock10: 'السَّاعَةُ الْعَاشِرَةْ',
+		oclock11: 'السَّاعَةُ الْحَادِيَةَ عَشْرَةْ',
+		oclock12: 'السَّاعَةُ الثَّانِيَةَ عَشْرَةْ',
+		m5: 'وَخَمْسُ دَقَائِقْ',
+		m10: 'وَعَشْرُ دَقَائِقْ',
+		// without the final sukun the others have: written وَالرُّبْعْ it was heard
+		// as wrong, and this one was picked by ear from eight takes of four spellings
+		m15: 'وَالرُّبْع',
+		m20: 'وَالثُّلْثْ',
+		m25: 'وَالنِّصْفُ إِلَّا خَمْسَ دَقَائِقْ',
+		m30: 'وَالنِّصْفْ',
+		m35: 'وَالنِّصْفُ وَخَمْسُ دَقَائِقْ',
+		m40: 'إِلَّا ثُلْثًا',
+		m45: 'إِلَّا رُبْعًا',
+		m50: 'إِلَّا عَشْرَ دَقَائِقْ',
+		m55: 'إِلَّا خَمْسَ دَقَائِقْ',
+	},
 }
 
 // the hour after this one, on a twelve-hour face
@@ -81,6 +129,10 @@ export function analogClips(lang: SoundLanguage, time: ClockTime): string[] {
 			if (time.minute === 0) return [`oclock${time.hour}`]
 			if (time.minute <= 30) return [`past${time.minute}`, `h${time.hour}`]
 			return [`to${60 - time.minute}`, `h${nextHour(time.hour)}`]
+		case 'ar':
+			if (time.minute === 0) return [`oclock${time.hour}`]
+			if (time.minute <= 35) return [`h${time.hour}`, `m${time.minute}`]
+			return [`h${nextHour(time.hour)}`, `m${time.minute}`]
 	}
 }
 

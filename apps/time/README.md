@@ -20,17 +20,17 @@ before anything is built on it:
 - **The digital clock** is a placeholder. It is to be a flip clock, set to the
   minute rather than to five, and designed later. 🔢 in the bar and ⚙️ switch
   between the two.
-- **The time is said aloud in English**, as people read an analog clock:
-  "six o'clock", "quarter past six", "quarter to six". It is stitched from
-  short clips rather than recorded whole — eleven ways of saying the minutes
-  and the twelve hours that follow them — so that the digital clock, read to
-  the minute, can be said the same way later. The twelve o'clock times are
-  the exception, each recorded whole: an hour said on its own falls, as the
-  last word of a sentence does, which is wrong at the start of "six o'clock".
-  35 clips in all. `src/say.ts`
-  holds the clips and the rule for putting them together; each language has
-  its own, since Arabic puts the hour first ("الرابعة والنصف"), and Arabic is
-  next.
+- **The time is said aloud in English or Arabic**, chosen in the bar as
+  the other apps choose their language, as people read an analog clock:
+  "quarter past six", "الرابعة والربع". It is stitched from short clips
+  rather than recorded whole — the hours and eleven ways of saying the
+  minutes — so that the digital clock, read to the minute, can be said the
+  same way later. The twelve on-the-hour times are each recorded whole, "six
+  o'clock", "السَّاعَةُ السَّادِسَةْ": an hour said on its own falls, as the
+  last word of a sentence does, which is wrong where it leads on. 35 clips a
+  language. `src/say.ts` holds the clips and each language's rule for putting
+  them together: English says the minutes first, Arabic the hour, written
+  with its case vowel — الرَّابِعَةُ — so it is said as the start of a phrase.
 - **It is said once the hands rest**, a moment after the last tap, so
   setting the hour and then the minute says the time once. A tap stops what
   is being said, and 🔊/🔇 in the bar mutes it, as in the other apps.
@@ -38,15 +38,18 @@ before anything is built on it:
   deals clock faces as cards, as the other apps do, or says a time for the
   child to set the hands to, is still open.
 
-The interface is in English and Arabic. The display at the top writes the
-time out in words in the interface's language — "quarter to eleven",
-"الحادية عشرة إلا ربعًا" — whichever language it is said in. The clock itself
-never mirrors.
+The display at the top writes the time out in words, in the language it is
+said in — "quarter to eleven", "الحادية عشرة إلا ربعًا" — as the other apps
+show a name in the language it is heard in. The interface, in English and
+Arabic, is for the buttons and ⚙️, whose four tabs are the other apps' own:
+👁️ what you see, 👂 what you hear, and 🕹️ and 👤, which say they are still
+to come. The clock itself never mirrors.
 
 ## Recording
 
 ```bash
 python3 tools/regen-audio.py en
+python3 tools/regen-audio.py ar
 ```
 
 records every clip of a language from the words in `src/say.ts`, trimmed of
@@ -69,4 +72,5 @@ landing page's tile is beta until then.
 ## Credits
 
 The clips are synthesized with Microsoft Edge neural text-to-speech: English
-by Ava, the voice the other apps speak English in.
+by Ava and Arabic by Fatima, from the Emirates — the voices the other apps
+speak them in.
