@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import FlipCard from './FlipCard'
 import { DigitalTime, digitalDigits, stepDigital, twoDigits } from './clock'
@@ -89,20 +89,30 @@ function StepButton({ label, sign, part, onStep }: Readonly<{
 }
 
 export default function DigitalClock({ time, onChange, t }: Readonly<Props>) {
+	// which way each card last went, so a − flips it backwards: decided by the
+	// button, not the numbers, so 00 back to 23 still flips back
+	const [direction, setDirection] = useState<Record<'hours' | 'minutes', 'forward' | 'back'>>(
+		{ hours: 'forward', minutes: 'forward' },
+	)
+	const step = (part: 'hours' | 'minutes', by: 1 | -1) => {
+		setDirection(d => ({ ...d, [part]: by > 0 ? 'forward' : 'back' }))
+		onChange(stepDigital(time, part, by))
+	}
+
 	const unit = (part: 'hours' | 'minutes') => (
 		<div className={`flip-unit ${part}`}>
 			<StepButton
 				part={part}
 				sign="+"
 				label={t(part === 'hours' ? 'digital.hourUp' : 'digital.minuteUp')}
-				onStep={() => onChange(stepDigital(time, part, 1))}
+				onStep={() => step(part, 1)}
 			/>
-			<FlipCard value={twoDigits(time[part])} part={part}/>
+			<FlipCard value={twoDigits(time[part])} direction={direction[part]} part={part}/>
 			<StepButton
 				part={part}
 				sign="−"
 				label={t(part === 'hours' ? 'digital.hourDown' : 'digital.minuteDown')}
-				onStep={() => onChange(stepDigital(time, part, -1))}
+				onStep={() => step(part, -1)}
 			/>
 		</div>
 	)

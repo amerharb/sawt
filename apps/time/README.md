@@ -20,8 +20,9 @@ before anything is built on it:
 - **The digital clock** is a flip clock, in 24-hour time and to the minute:
   two cards, the hours and the minutes, each set with a + above and a − below
   — red for the hours and blue for the minutes, as the hands are — that flip
-  to their new value the way the real thing does. Holding a button keeps it
-  going. Each part wraps on its own, 59 and a minute being 00 with the hour
+  to their new value the way the real thing does: forward on a +, and on a −
+  the same flip run backwards, as if the card were going back in time.
+  Holding a button keeps it going. Each part wraps on its own, 59 and a minute being 00 with the hour
   left alone. It keeps its own time, apart from the analog face's, and is
   silent for now: how it is read aloud comes next. 🔢 in the bar and ⚙️
   switch between the two clocks.

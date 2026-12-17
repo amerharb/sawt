@@ -308,11 +308,13 @@ In this version so far:
   · **Time's digital clock is a flip clock** — 24-hour and to the minute: two
     cards, hours and minutes, each with a + above and a − below in its part's
     colour, red for hours and blue for minutes, flipping to the new value in two
-    movements as the real thing does, the top half falling and the bottom
-    landing. Holding a button repeats it. Each part wraps on its own. It keeps
-    its own time, apart from the analog face's twelve hours and fives, and is
-    silent for now; the bar shows its digits. With motion reduced the cards
-    change without flipping
+    movements as the real thing does: on a + the top half falls and the bottom
+    lands, and on a − the same flip runs backwards, the bottom lifting and the
+    top rising, as if the card went back in time — the button decides, so 00
+    back to 23 still flips back. Holding a button repeats it. Each part wraps on
+    its own. It keeps its own time, apart from the analog face's twelve hours
+    and fives, and is silent for now; the bar shows its digits. With motion
+    reduced the cards change without flipping
 -->
 
 

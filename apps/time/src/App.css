@@ -244,13 +244,25 @@
 	perspective: 900px;
 }
 
-.flip-half.top.flap {
+/* forward, a +: the old top falls toward you, then the new bottom lands */
+.flip-half.flap.fall {
 	animation: flip-fall var(--flip-time) ease-in forwards;
 }
 
-.flip-half.bottom.flap {
+.flip-half.flap.land {
 	transform: rotateX(90deg);
 	animation: flip-land var(--flip-time) ease-out var(--flip-time) forwards;
+}
+
+/* back, a −: the same film backwards — the old bottom lifts up to the hinge,
+   then the new top rises back into place */
+.flip-half.flap.lift {
+	animation: flip-lift var(--flip-time) ease-in forwards;
+}
+
+.flip-half.flap.rise {
+	transform: rotateX(-90deg);
+	animation: flip-rise var(--flip-time) ease-out var(--flip-time) forwards;
 }
 
 @keyframes flip-fall {
@@ -260,6 +272,16 @@
 
 @keyframes flip-land {
 	from { transform: rotateX(90deg); filter: brightness(0.7); }
+	to { transform: rotateX(0deg); filter: brightness(1); }
+}
+
+@keyframes flip-lift {
+	from { transform: rotateX(0deg); filter: brightness(1); }
+	to { transform: rotateX(90deg); filter: brightness(0.7); }
+}
+
+@keyframes flip-rise {
+	from { transform: rotateX(-90deg); filter: brightness(0.7); }
 	to { transform: rotateX(0deg); filter: brightness(1); }
 }
 
