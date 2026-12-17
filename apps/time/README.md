@@ -25,9 +25,10 @@ Two clocks, each said aloud, and a game:
   minute being 00 with the hour left alone. It keeps its own time, apart from
   the analog face's. It is read aloud in English in 24-hour time, as
   everyday speech reads it — "sixteen oh five", "sixteen hundred", "nine
-  thirty", the hour's leading zero dropped — from 84 clips, the hour and then
-  the minutes; in Arabic it is silent for now and the display shows its
-  digits. ⚙️'s 👁️ tab switches between the two clocks, each drawn as a
+  thirty", the hour's leading zero dropped — and in Arabic in formal Arabic:
+  "السادسة عشرة وخمس دقائق", "السادسة عشرة تمامًا", "منتصف الليل وخمس عشرة
+  دقيقة", the hour an ordinal and the minutes counted in دقيقة. 84 clips a
+  language, the hour and then the minutes. ⚙️'s 👁️ tab switches between the two clocks, each drawn as a
   small icon of itself rather than an emoji.
 - **The time is said aloud in English or Arabic**, chosen in the bar as
   the other apps choose their language, as people read an analog clock:
@@ -52,8 +53,9 @@ Two clocks, each said aloud, and a game:
   mistake for each other: on the face, the hands swapped (4:15 and 3:20), a
   step off (4:20) or an hour off (5:15); on the flip clock a minute or an hour
   off, or twelve hours (04:15 and 16:15). The bar shows the time asked, so it
-  can be played muted, and the round goes to sada as the other apps' do.
-  Setting the hands to a time said, with ✅ to check, is the next way to play.
+  can be played muted, and the round goes to sada as the other apps' do. Cards
+  are the one way to play: setting the hands to a time said was weighed and
+  left, cards being the game the other apps and saha's courtyard share.
 
 The display at the top writes the time out in words, in the language it is
 said in — "quarter to eleven", "الحادية عشرة إلا ربعًا" — as the other apps

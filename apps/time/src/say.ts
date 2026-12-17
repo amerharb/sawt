@@ -159,7 +159,19 @@ export const clipUrl = (lang: SoundLanguage, code: string) => `/sound/lang/${lan
  * it falls like the end of a sentence, as the analog clock's hours did before
  * "o'clock". So tools/regen-audio.py records each hour inside a phrase,
  * "sixteen twenty", and cuts it out where Edge says the next word starts.
- * Only English so far.
+ *
+ * Arabic reads the flip clock in formal Arabic, the hour first as the analog
+ * clock does: the hour a feminine ordinal written with its case vowel, so it
+ * leads on — السادسةَ عشرةَ — and the minutes counted in دقيقة, the number
+ * agreeing with it: ودقيقة واحدة, ودقيقتان, وخمس دقائق, وإحدى عشرة دقيقة,
+ * وخمس وأربعون دقيقة. On the hour it is تمامًا, and the 00 hour منتصف الليل.
+ * The minutes are said exactly — وثلاثون دقيقة, never والنصف — since the flip
+ * clock shows them to the minute.
+ *
+ * The twenties carry a sukun on their و — الْعِشْرُوْنَ — which no grammar
+ * asks for: written plainly, Fatima says "al-ʿishrīn", and the mark is the one
+ * of five spellings that kept the long u, picked by ear. The bar's words lose
+ * it with the other marks.
  */
 export const DIGITAL_CLIPS: Partial<Record<SoundLanguage, Record<string, string>>> = {
 	en: {
@@ -248,6 +260,92 @@ export const DIGITAL_CLIPS: Partial<Record<SoundLanguage, Record<string, string>
 		n58: 'fifty-eight',
 		n59: 'fifty-nine',
 	},
+	ar: {
+		d0: 'مُنْتَصَفُ اللَّيْلِ',
+		d1: 'الْوَاحِدَةُ',
+		d2: 'الثَّانِيَةُ',
+		d3: 'الثَّالِثَةُ',
+		d4: 'الرَّابِعَةُ',
+		d5: 'الْخَامِسَةُ',
+		d6: 'السَّادِسَةُ',
+		d7: 'السَّابِعَةُ',
+		d8: 'الثَّامِنَةُ',
+		d9: 'التَّاسِعَةُ',
+		d10: 'الْعَاشِرَةُ',
+		d11: 'الْحَادِيَةَ عَشْرَةَ',
+		d12: 'الثَّانِيَةَ عَشْرَةَ',
+		d13: 'الثَّالِثَةَ عَشْرَةَ',
+		d14: 'الرَّابِعَةَ عَشْرَةَ',
+		d15: 'الْخَامِسَةَ عَشْرَةَ',
+		d16: 'السَّادِسَةَ عَشْرَةَ',
+		d17: 'السَّابِعَةَ عَشْرَةَ',
+		d18: 'الثَّامِنَةَ عَشْرَةَ',
+		d19: 'التَّاسِعَةَ عَشْرَةَ',
+		d20: 'الْعِشْرُوْنَ',
+		d21: 'الْحَادِيَةُ وَالْعِشْرُوْنَ',
+		d22: 'الثَّانِيَةُ وَالْعِشْرُوْنَ',
+		d23: 'الثَّالِثَةُ وَالْعِشْرُوْنَ',
+		n0: 'تَمَامًا',
+		n1: 'وَدَقِيقَةٌ وَاحِدَةْ',
+		n2: 'وَدَقِيقَتَانْ',
+		n3: 'وَثَلَاثُ دَقَائِقْ',
+		n4: 'وَأَرْبَعُ دَقَائِقْ',
+		n5: 'وَخَمْسُ دَقَائِقْ',
+		n6: 'وَسِتُّ دَقَائِقْ',
+		n7: 'وَسَبْعُ دَقَائِقْ',
+		n8: 'وَثَمَانِي دَقَائِقْ',
+		n9: 'وَتِسْعُ دَقَائِقْ',
+		n10: 'وَعَشْرُ دَقَائِقْ',
+		n11: 'وَإِحْدَى عَشْرَةَ دَقِيقَةْ',
+		n12: 'وَاثْنَتَا عَشْرَةَ دَقِيقَةْ',
+		n13: 'وَثَلَاثَ عَشْرَةَ دَقِيقَةْ',
+		n14: 'وَأَرْبَعَ عَشْرَةَ دَقِيقَةْ',
+		n15: 'وَخَمْسَ عَشْرَةَ دَقِيقَةْ',
+		n16: 'وَسِتَّ عَشْرَةَ دَقِيقَةْ',
+		n17: 'وَسَبْعَ عَشْرَةَ دَقِيقَةْ',
+		n18: 'وَثَمَانِيَ عَشْرَةَ دَقِيقَةْ',
+		n19: 'وَتِسْعَ عَشْرَةَ دَقِيقَةْ',
+		n20: 'وَعِشْرُونَ دَقِيقَةْ',
+		n21: 'وَإِحْدَى وَعِشْرُونَ دَقِيقَةْ',
+		n22: 'وَاثْنَتَانِ وَعِشْرُونَ دَقِيقَةْ',
+		n23: 'وَثَلَاثٌ وَعِشْرُونَ دَقِيقَةْ',
+		n24: 'وَأَرْبَعٌ وَعِشْرُونَ دَقِيقَةْ',
+		n25: 'وَخَمْسٌ وَعِشْرُونَ دَقِيقَةْ',
+		n26: 'وَسِتٌّ وَعِشْرُونَ دَقِيقَةْ',
+		n27: 'وَسَبْعٌ وَعِشْرُونَ دَقِيقَةْ',
+		n28: 'وَثَمَانٍ وَعِشْرُونَ دَقِيقَةْ',
+		n29: 'وَتِسْعٌ وَعِشْرُونَ دَقِيقَةْ',
+		n30: 'وَثَلَاثُونَ دَقِيقَةْ',
+		n31: 'وَإِحْدَى وَثَلَاثُونَ دَقِيقَةْ',
+		n32: 'وَاثْنَتَانِ وَثَلَاثُونَ دَقِيقَةْ',
+		n33: 'وَثَلَاثٌ وَثَلَاثُونَ دَقِيقَةْ',
+		n34: 'وَأَرْبَعٌ وَثَلَاثُونَ دَقِيقَةْ',
+		n35: 'وَخَمْسٌ وَثَلَاثُونَ دَقِيقَةْ',
+		n36: 'وَسِتٌّ وَثَلَاثُونَ دَقِيقَةْ',
+		n37: 'وَسَبْعٌ وَثَلَاثُونَ دَقِيقَةْ',
+		n38: 'وَثَمَانٍ وَثَلَاثُونَ دَقِيقَةْ',
+		n39: 'وَتِسْعٌ وَثَلَاثُونَ دَقِيقَةْ',
+		n40: 'وَأَرْبَعُونَ دَقِيقَةْ',
+		n41: 'وَإِحْدَى وَأَرْبَعُونَ دَقِيقَةْ',
+		n42: 'وَاثْنَتَانِ وَأَرْبَعُونَ دَقِيقَةْ',
+		n43: 'وَثَلَاثٌ وَأَرْبَعُونَ دَقِيقَةْ',
+		n44: 'وَأَرْبَعٌ وَأَرْبَعُونَ دَقِيقَةْ',
+		n45: 'وَخَمْسٌ وَأَرْبَعُونَ دَقِيقَةْ',
+		n46: 'وَسِتٌّ وَأَرْبَعُونَ دَقِيقَةْ',
+		n47: 'وَسَبْعٌ وَأَرْبَعُونَ دَقِيقَةْ',
+		n48: 'وَثَمَانٍ وَأَرْبَعُونَ دَقِيقَةْ',
+		n49: 'وَتِسْعٌ وَأَرْبَعُونَ دَقِيقَةْ',
+		n50: 'وَخَمْسُونَ دَقِيقَةْ',
+		n51: 'وَإِحْدَى وَخَمْسُونَ دَقِيقَةْ',
+		n52: 'وَاثْنَتَانِ وَخَمْسُونَ دَقِيقَةْ',
+		n53: 'وَثَلَاثٌ وَخَمْسُونَ دَقِيقَةْ',
+		n54: 'وَأَرْبَعٌ وَخَمْسُونَ دَقِيقَةْ',
+		n55: 'وَخَمْسٌ وَخَمْسُونَ دَقِيقَةْ',
+		n56: 'وَسِتٌّ وَخَمْسُونَ دَقِيقَةْ',
+		n57: 'وَسَبْعٌ وَخَمْسُونَ دَقِيقَةْ',
+		n58: 'وَثَمَانٍ وَخَمْسُونَ دَقِيقَةْ',
+		n59: 'وَتِسْعٌ وَخَمْسُونَ دَقِيقَةْ',
+	},
 }
 
 // the clips a digital time is said with: the hour, then the minutes — or
@@ -256,10 +354,16 @@ export function digitalClips(lang: SoundLanguage, time: DigitalTime): string[] {
 	return DIGITAL_CLIPS[lang] ? [`d${time.hours}`, `n${time.minutes}`] : []
 }
 
+// the vowel marks the Arabic clips carry to be read right, which the display
+// leaves out as the analog clock's words do — all but the ًا of تمامًا
+const HARAKAT = /[\u064C-\u0652\u0670]/g
+
 // the same, as words, or null where there are none yet
 export function digitalWords(lang: SoundLanguage, time: DigitalTime): string | null {
 	const clips = DIGITAL_CLIPS[lang]
-	return clips ? digitalClips(lang, time).map(code => clips[code]).join(' ') : null
+	if (!clips) return null
+	const words = digitalClips(lang, time).map(code => clips[code]).join(' ')
+	return lang === 'ar' ? words.replace(HARAKAT, '') : words
 }
 
 // where a digital clip's recording is served from

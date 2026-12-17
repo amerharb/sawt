@@ -41,8 +41,7 @@ const LANGUAGE_DEFS: { code: SoundLanguage, display: string, rtl?: boolean }[] =
  * Time: two clocks, the analog face set by tapping and the flip clock set
  * with + and −, said aloud in English or Arabic — chosen in the bar as the
  * other apps choose theirs — once the hands rest, the display writing the
- * time out in the same language. The flip clock is read aloud in English so
- * far; in Arabic it is silent and shows its digits.
+ * time out in the same language — the flip clock in 24-hour time, in both.
  *
  * 🕹️ is the game, the other apps' own: a hand of clock cards of the clock
  * chosen in ⚙️, 10, 20 or 50 of them, and a time said for the child to find.
@@ -186,7 +185,7 @@ function App() {
 	 * The game: a hand of cards of the clock chosen in ⚙️, dealt so that half
 	 * of it comes in pairs easy to mistake for each other (see deal.ts), and a
 	 * time said for the child to find. It needs a language the clock is said
-	 * in — the flip clock has no Arabic yet.
+	 * in, so a language without the clock's clips cannot start one.
 	 */
 	const sayable = heard !== null && (analog || DIGITAL_CLIPS[heard] !== undefined)
 	const promptOf = (code: string) => analog ? analogPrompt(parseAnalog(code)) : digitalPrompt(parseDigital(code))

@@ -12,9 +12,11 @@ import { createAudioCache } from '@sawt/audio-cache'
 // 2: the flip clock's English "four" and "five" were recorded again under
 // their own names, the first cut having clipped one and caught a sound after
 // the other
+// 3: the Arabic flip clock's twenties and its minutes ending in ة, recorded
+// again under their own names after a first listen
 export const {
 	idbCount,
 	idbClear,
 	getAudioBlob,
 	ensureCached,
-} = createAudioCache('time-audio', 2)
+} = createAudioCache('time-audio', 3)

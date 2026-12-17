@@ -84,8 +84,35 @@ describe('English, digital', () => {
 		expect(used.size).toBe(84)
 	})
 
-	it('says nothing yet in a language without digital clips', () => {
-		expect(digitalClips('ar', { hours: 16, minutes: 45 })).toEqual([])
-		expect(digitalWords('ar', { hours: 16, minutes: 45 })).toBeNull()
+})
+
+describe('Arabic, digital', () => {
+	it('reads the hour as an ordinal, then the minutes counted in دقيقة', () => {
+		expect(digitalWords('ar', { hours: 16, minutes: 5 })).toBe('السادسة عشرة وخمس دقائق')
+		expect(digitalWords('ar', { hours: 16, minutes: 1 })).toBe('السادسة عشرة ودقيقة واحدة')
+		expect(digitalWords('ar', { hours: 16, minutes: 2 })).toBe('السادسة عشرة ودقيقتان')
+		expect(digitalWords('ar', { hours: 16, minutes: 11 })).toBe('السادسة عشرة وإحدى عشرة دقيقة')
+		expect(digitalWords('ar', { hours: 16, minutes: 45 })).toBe('السادسة عشرة وخمس وأربعون دقيقة')
+		expect(digitalWords('ar', { hours: 9, minutes: 30 })).toBe('التاسعة وثلاثون دقيقة')
+		expect(digitalWords('ar', { hours: 21, minutes: 15 })).toBe('الحادية والعشرون وخمس عشرة دقيقة')
+	})
+
+	it('says تمامًا on the hour, and منتصف الليل for the 00 hour', () => {
+		expect(digitalWords('ar', { hours: 16, minutes: 0 })).toBe('السادسة عشرة تمامًا')
+		expect(digitalWords('ar', { hours: 0, minutes: 15 })).toBe('منتصف الليل وخمس عشرة دقيقة')
+	})
+
+	it('has a clip for every minute of the day, and no clip unused', () => {
+		const used = new Set<string>()
+		for (let hours = 0; hours < 24; hours++) {
+			for (let minutes = 0; minutes < 60; minutes++) {
+				for (const code of digitalClips('ar', { hours, minutes })) {
+					expect(DIGITAL_CLIPS.ar?.[code], `${hours}:${minutes} wants ${code}`).toBeDefined()
+					used.add(code)
+				}
+			}
+		}
+		expect([...used].sort()).toEqual(Object.keys(DIGITAL_CLIPS.ar ?? {}).sort())
+		expect(used.size).toBe(84)
 	})
 })

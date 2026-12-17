@@ -336,8 +336,7 @@ In this version so far:
     vowel and caught the t after "five" — so those two are recorded as "four,"
     and "five,", the comma keeping the voice up, and "four" was picked by ear
     from two such takes; the sound cache's version went to 2 for them;
-    `tools/regen-audio.py --clock digital` does it. In Arabic the flip clock is
-    silent and shows its digits
+    `tools/regen-audio.py --clock digital` does it. Arabic followed (below)
   · **Time keeps its sounds, with ✈️** — in its own IndexedDB cache,
     `time-audio`, as the other apps keep theirs: every clip said is kept, and ✈️
     in 👂 keeps every clip of the languages shown, for both clocks — 154 with
@@ -372,7 +371,23 @@ In this version so far:
     sounds. The clock, the languages and the round length lock while a round is
     on, and baab's settings wait for it to end. Rounds go to sada as `time`,
     labelled by language and clock ("en analog"). Setting the hands to a time
-    said, with ✅, is the next way to play
+    said, with ✅, was weighed as a second way to play and left: cards are the
+    game the other apps and saha's courtyard share
+  · **Time's flip clock is read aloud in Arabic** — in formal Arabic, the hour
+    first as the analog clock has it: a feminine ordinal written with its case
+    vowel so it leads on, then the minutes counted in دقيقة with the number
+    agreeing — "السادسة عشرة ودقيقة واحدة", "…ودقيقتان", "…وخمس دقائق", "…وإحدى
+    عشرة دقيقة", "…وخمس وأربعون دقيقة". On the hour تمامًا, and the 00 hour
+    منتصف الليل. The minutes are said exactly — وثلاثون دقيقة, never والنصف —
+    the flip clock showing them to the minute. 84 clips by Fatima. Written
+    plainly, she said the twenties as "al-ʿishrīn"; a sukun on their و —
+    الْعِشْرُوْنَ — was the one of five spellings that kept the long u, picked
+    by ear. The 50 minutes ending in a pausal ة — دَقِيقَةْ, وَاحِدَةْ — she
+    ended on "t"; the recording tool gives her هْ in its place, the one of five
+    spellings that ended on "h", while say.ts and the bar keep the ة. The
+    cache's version went to 3 for these; the bar shows the words without their
+    vowels. The style, منتصف الليل, تمامًا and "ودقيقة واحدة" were chosen before
+    recording
 -->
 
 

@@ -58,7 +58,9 @@ VOICES = {
 # each clock's table in src/say.ts, and the folder its clips are served from
 TABLES = {'analog': 'ANALOG_CLIPS', 'digital': 'DIGITAL_CLIPS'}
 
-# the word a leading clip is recorded in front of, then cut away
+# the word a leading clip is recorded in front of, then cut away. Arabic has
+# none: its hours are written with their case vowel, which is how they are
+# said to lead on, so they are recorded on their own as the analog's are
 CARRIER = {'en': 'twenty'}
 
 # Leading clips that come out wrong inside the carrier, recorded instead as
@@ -90,6 +92,21 @@ def clips(lang: str, clock: str) -> dict[str, str]:
 	# single quotes, or double where the words hold an apostrophe: "o'clock"
 	pairs = re.findall(r'''^\t\t(\w+): (?:'([^']*)'|"([^"]*)"),$''', block.group(1), re.M)
 	return {code: single or double for code, single, double in pairs}
+
+
+def said_as(lang: str, clock: str, text: str) -> str:
+	"""The words as the voice is given them, where that differs from how they
+	are written.
+
+	The flip clock's Arabic minutes end on a pausal ة — دَقِيقَةْ, وَاحِدَةْ —
+	which Fatima says as "t". Spelt with ه, the sound the pause gives it, she
+	ends on "h": the one of five spellings that did, picked by ear in December
+	2026. say.ts keeps the right spelling, which the bar shows; only the
+	recording sees the ه. The analog clock's o'clocks end the same way and were
+	heard as right, so they are left as they are."""
+	if lang == 'ar' and clock == 'digital' and text.endswith('ةْ'):
+		return text[:-2] + 'هْ'
+	return text
 
 
 def leads(clock: str, code: str) -> bool:
@@ -185,13 +202,15 @@ def main() -> None:
 	unknown = [c for c in which if c not in have]
 	if unknown:
 		sys.exit(f'no such clip: {", ".join(unknown)}')
-	if any(leads(args.clock, c) for c in which) and args.lang not in CARRIER:
-		sys.exit(f'no carrier word for {args.lang}: add one to CARRIER')
 
 	print(f'{args.lang} {args.clock} — {voice}')
 	for code in which:
 		how = ('   (as "…,")' if (args.lang, code) in BY_COMMA
-		       else f'   (inside "… {CARRIER[args.lang]}")' if leads(args.clock, code) else '')
+		       else f'   (inside "… {CARRIER[args.lang]}")' if leads(args.clock, code) and args.lang in CARRIER
+		       else '')
+		as_said = said_as(args.lang, args.clock, have[code])
+		if as_said != have[code]:
+			how += f'   (said as "{as_said}")'
 		print(f'  {code:>7}  {have[code]}{how}')
 	if args.dry:
 		return
@@ -200,12 +219,12 @@ def main() -> None:
 	out.mkdir(parents=True, exist_ok=True)
 	tmp = out / '_tmp.mp3'
 	for code in which:
-		spoken = have[code]
+		spoken = said_as(args.lang, args.clock, have[code])
 		if leads(args.clock, code) and (args.lang, code) in BY_COMMA:
 			said = record(voice, spoken + ',', tmp)
 			print(f'  {code}  said as "{said}", by comma')
 			shape = TRIM
-		elif leads(args.clock, code):
+		elif leads(args.clock, code) and args.lang in CARRIER:
 			cut = record_leading(voice, spoken, CARRIER[args.lang], tmp)
 			# up to the cut, the silence before the word trimmed, a short fade at the end
 			shape = (f'atrim=end={cut:.3f},silenceremove=start_periods=1:start_silence={KEEP}:start_threshold=-50dB,'
