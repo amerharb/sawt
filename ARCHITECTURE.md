@@ -663,8 +663,8 @@ union.
 
 ## 17. Version, changelog, CI
 
-**One version covers the repository.** All eighteen `package.json` files,
-the lockfile and the ten README badges carry the same number, and
+**One version covers the repository.** All nineteen `package.json` files,
+the lockfile and the eleven README badges carry the same number, and
 [CHANGELOG.md](CHANGELOG.md) has one section per version.
 
 The section for the version being worked on is `## [X.Y.Z] (unreleased)` with
@@ -682,7 +682,7 @@ npm ci                              # lockfile-strict
 npm run typecheck                   # tsc --noEmit across every workspace
 npx eslint . --max-warnings 26      # the ratchet: one more finding fails
 npm test                            # vitest in packages/game and packages/world
-npm run build                       # all ten apps
+npm run build                       # all eleven apps
 ```
 
 The **26** is today's accepted `react-hooks/set-state-in-effect` debt, kept

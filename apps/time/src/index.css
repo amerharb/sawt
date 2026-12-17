@@ -1,0 +1,1644 @@
+/*
+ * Color theming. Colors resolve via CSS `light-dark()`, driven by `color-scheme`.
+ * Default `color-scheme: light dark` follows the OS; the theme toggle overrides it
+ * by setting `data-theme` on <html> (see SettingsPanel + the init script in index.html).
+ */
+:root {
+	color-scheme: light dark;
+
+	--bg: light-dark(#ffffff, #121212);
+	--fg: light-dark(#1a1a1a, #e6e6e6);
+	--border: light-dark(#cccccc, #3a3a3a);
+	--surface-hover: light-dark(#ececec, #2c2c2c);
+	--button-bg: light-dark(#f0f0f0, #2a2a2a);
+	--button-fg: light-dark(#1a1a1a, #e6e6e6);
+	--muted: light-dark(#888888, #a0a0a0);
+	--link: light-dark(#4a6fa5, #8fb0dc);
+	/* background for pressed/selected controls (toggles, segments, open gear) */
+	--active-bg: light-dark(lightsteelblue, #3a4d6b);
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+* {
+	user-select: none;
+}
+
+body {
+	margin: 0;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+	'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+	sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	background-color: var(--bg);
+	color: var(--fg);
+}
+
+h1 {
+	align-content: center;
+	font-size: 2rem;
+	font-weight: bold;
+	text-align: center;
+}
+
+button {
+	font-family: inherit;
+	font-size: 60px;
+	border-radius: 0.45rem;
+	border: 1px solid var(--border);
+	cursor: pointer;
+	padding: 15px 15px;
+	text-align: center;
+	text-decoration: none;
+	margin: 10px;
+	align-content: center;
+	background-color: var(--button-bg);
+	color: var(--button-fg);
+}
+
+button:hover {
+	background-color: var(--surface-hover);
+}
+
+button:active {
+	transform: scale(0.95);
+	transition: transform 0.1s;
+}
+
+/* 🕹️, 🔊 and the courtyard's 🏟️, in the toolbar and the game actions */
+.game-toggle,
+.race-toggle,
+.mute-toggle {
+	font-size: 20px;
+	line-height: 1;
+	padding: 6px 10px;
+	margin: 0;
+	border-radius: 6px;
+}
+
+/* the game toggle while a game is on, and 🏟️ while its sheet is open */
+.game-toggle.on,
+.race-toggle.on {
+	transform: scale(0.95);
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+	background-color: var(--active-bg);
+}
+
+.mute-toggle.on {
+	transform: scale(0.95);
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+	background-color: var(--active-bg);
+}
+
+.game-toggle:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+/* pulse while pre-loading the game's sounds */
+@media (prefers-reduced-motion: no-preference) {
+	.game-toggle.busy {
+		animation: flight-mode-pulse 1s ease-in-out infinite;
+	}
+}
+
+/* thumbs up/down that flashes once over the board after a guess */
+.game-feedback {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 30vmin;
+	pointer-events: none;
+	z-index: 1200;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.game-feedback {
+		animation: game-feedback-flash 0.7s ease-out forwards;
+	}
+}
+
+@keyframes game-feedback-flash {
+	0% { opacity: 0; transform: scale(0.6); }
+	25% { opacity: 1; transform: scale(1); }
+	70% { opacity: 1; transform: scale(1); }
+	100% { opacity: 0; transform: scale(1.1); }
+}
+
+/*
+ * The app bar, as in the other apps: one sticky header laid out right to left,
+ * the toolbar (🕹️, 🔊, the language, ⚙️) then the display (the time the clock
+ * shows). The game's two segments, score and actions, come with the game.
+ * On narrow screens the bar stacks.
+ */
+.app-bar {
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 12px;
+	min-height: 56px;
+	padding: 8px 12px;
+	background-color: var(--bg);
+	border-bottom: 1px solid var(--border);
+}
+
+/*
+ * Wide bar: the round actions sit beside the toolbar, so the two things
+ * pressed during a round — 🕹️ and 🤷‍♂️/⏹️/▶️ — are next to each other. Right to
+ * left that reads toolbar, actions, display, score; the stacked layout below
+ * resets it, keeping DOM order top to bottom.
+ */
+.toolbar { order: 1; }
+.game-actions { order: 2; }
+.display { order: 3; }
+.game-score { order: 4; }
+
+/* the controls */
+.toolbar {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* the display fills the rest of the bar; a text too long for it scrolls
+   (pure CSS marquee via container units — no movement when the text fits) */
+.display {
+	flex: 1 1 0;
+	min-width: 140px;
+	overflow: hidden;
+	container-type: inline-size;
+	display: flex;
+	justify-content: safe center;
+	align-items: center;
+}
+
+/* Narrow screens: the app bar stacks, so the display becomes its own row.
+   This block MUST stay after the `.display` rule above — it overrides
+   `flex: 1 1 0`, and with equal specificity the later rule wins. When it sat
+   earlier in the file the base rule won instead, and in a column flex
+   container a `flex-basis: 0` display collapsed to a few pixels and clipped
+   its own text top and bottom. */
+@media (max-width: 760px) {
+	.app-bar {
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+	}
+
+	/* stacked: DOM order top to bottom, so the actions stay nearest the board */
+	.toolbar,
+	.display,
+	.game-score,
+	.game-actions {
+		order: 0;
+	}
+
+	/* stacked: the display takes the full row */
+	.display {
+		flex: none;
+		width: 100%;
+		min-width: 0;
+	}
+}
+
+.display-text {
+	margin: 0;
+	white-space: nowrap;
+	animation: display-overflow-scroll 6s ease-in-out infinite alternate;
+}
+
+@keyframes display-overflow-scroll {
+	from { transform: translateX(0); }
+	to { transform: translateX(min(0px, calc(100cqw - 100%))); }
+}
+
+/* the round's score and its actions, in game mode */
+.game-score {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: clamp(6px, 1.5vw, 16px);
+	font-size: clamp(0.95rem, 3vw, 1.25rem);
+	font-weight: bold;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* segment 4: round actions (🤷‍♂️ give up, ✋ stop, 🔄 restart) */
+.game-actions {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.game-actions button {
+	font-size: 20px;
+	line-height: 1;
+	padding: 8px 12px;
+	margin: 0;
+	border-radius: 10px;
+}
+
+.game-actions button:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+/* smooth unfold when the game segments appear (modern CSS entry transition;
+   browsers without @starting-style / interpolate-size just show them instantly) */
+:root {
+	interpolate-size: allow-keywords;
+}
+
+.game-score,
+.game-actions {
+	height: auto;
+	overflow: hidden;
+	transition: opacity 0.3s ease, transform 0.3s ease, height 0.3s ease;
+}
+
+@starting-style {
+	.game-score,
+	.game-actions {
+		opacity: 0;
+		transform: translateY(-8px);
+		height: 0;
+	}
+}
+
+.language-select {
+	padding: 6px 10px;
+	border-radius: 6px;
+	border: 1px solid var(--border);
+	font-family: inherit;
+	font-size: 16px;
+	cursor: pointer;
+	background-color: var(--button-bg);
+	color: var(--button-fg);
+}
+
+/* Settings: a gear button that opens a small panel below it */
+.settings {
+	position: relative;
+}
+
+.settings-button {
+	font-size: 20px;
+	line-height: 1;
+	padding: 6px 10px;
+	margin: 0;
+	border-radius: 6px;
+}
+
+/* keep the gear looking pressed while the panel is open */
+.settings-button.open {
+	transform: scale(0.95);
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+	background-color: var(--active-bg);
+}
+
+.settings-panel {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	margin-top: 8px;
+	width: 260px;
+	max-height: calc(100vh - 80px);
+	overflow-y: auto;
+	padding: 16px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background-color: var(--bg);
+	box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+	text-align: left;
+}
+
+.settings-checklist {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	max-height: 180px;
+	overflow-y: auto;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 6px 8px;
+}
+
+/* small select-all / deselect-all buttons above each list */
+.settings-select-all {
+	display: flex;
+	gap: 6px;
+}
+
+.settings-select-all button {
+	font-size: 12px;
+	line-height: 1;
+	padding: 4px 8px;
+	margin: 0;
+	border-radius: 5px;
+}
+
+.settings-check {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	padding: 3px 0;
+	cursor: pointer;
+	user-select: none;
+}
+
+.settings-check input {
+	margin: 0;
+	cursor: pointer;
+}
+
+/*
+ * ⚙️'s tabs, as the other apps have them: the strip sits at the top of the
+ * panel and the chosen tab is underlined rather than filled, so it reads as a
+ * place you are rather than a button you pressed.
+ */
+.settings-tabs {
+	display: flex;
+	gap: 4px;
+	margin: -4px 0 12px;
+	border-bottom: 1px solid var(--border);
+}
+
+.settings-tab {
+	flex: 1;
+	font-size: 20px;
+	line-height: 1;
+	padding: 7px 0 9px;
+	margin: 0;
+	border: none;
+	border-bottom: 2px solid transparent;
+	border-radius: 6px 6px 0 0;
+	background: none;
+	cursor: pointer;
+	opacity: 0.5;
+}
+
+.settings-tab:hover {
+	opacity: 0.8;
+	background-color: var(--surface-hover);
+}
+
+.settings-tab.on {
+	opacity: 1;
+	border-bottom-color: var(--fg);
+}
+
+/* each tab's own stack, laid out exactly as the one column used to be */
+/* the animals, all twelve at once — the flag grid's shape */
+.settings-avatar-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+	gap: 6px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 8px;
+}
+
+.settings-avatar-grid button {
+	font-size: 26px;
+	line-height: 1;
+	aspect-ratio: 1;
+	padding: 0;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: none;
+	color: var(--fg);
+	cursor: pointer;
+}
+
+.settings-avatar-grid button:hover {
+	background-color: var(--surface-hover);
+}
+
+.settings-avatar-grid button[aria-selected="true"] {
+	background-color: var(--active-bg);
+	border-color: var(--fg);
+}
+
+.settings-tabpanel {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+/* a tab whose contents are still to come */
+.settings-later {
+	margin: 4px 0;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.settings-row {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.settings-segmented {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+/* small leading indicator (the round length's 🏁) inside a segmented row */
+.settings-segmented-icon {
+	font-size: 20px;
+	line-height: 1;
+	flex: none;
+}
+
+/* the interface-language row: the dropdown fills it */
+.settings-uilang {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.settings-uilang .language-select {
+	flex: 1;
+}
+
+.settings-segmented .segment {
+	flex: 1;
+	font-size: 20px;
+	font-weight: 500;
+	padding: 8px 4px;
+	margin: 0;
+	border-radius: 6px;
+	white-space: nowrap;
+}
+
+.settings-segmented .segment.selected {
+	background-color: var(--active-bg);
+	border-color: var(--fg);
+	font-weight: 700;
+}
+
+/* the two clocks' icons in ⚙️'s switch (see ClockIcons) */
+.clock-icon {
+	display: block;
+	height: 24px;
+	width: auto;
+	margin: 0 auto;
+	overflow: visible;
+}
+
+.clock-icon .clock-icon-face {
+	fill: var(--bg);
+	stroke: var(--fg);
+	stroke-width: 1.5;
+}
+
+.clock-icon .clock-icon-ticks line {
+	stroke: var(--muted);
+	stroke-width: 1.2;
+	stroke-linecap: round;
+}
+
+.clock-icon .clock-icon-hour,
+.clock-icon .clock-icon-minute {
+	stroke-linecap: round;
+}
+
+.clock-icon .clock-icon-hour {
+	stroke: var(--hour);
+	stroke-width: 2.4;
+}
+
+.clock-icon .clock-icon-minute {
+	stroke: var(--minute);
+	stroke-width: 1.7;
+}
+
+.clock-icon .clock-icon-pin {
+	fill: var(--fg);
+}
+
+.clock-icon .clock-icon-card {
+	fill: var(--card-top);
+	stroke: var(--border);
+	stroke-width: 0.6;
+}
+
+.clock-icon .clock-icon-digits {
+	fill: var(--card-digit);
+	font-size: 8.5px;
+	font-weight: 700;
+	text-anchor: middle;
+	dominant-baseline: central;
+	font-variant-numeric: tabular-nums;
+}
+
+.clock-icon .clock-icon-hinge {
+	stroke: #000;
+	stroke-width: 0.8;
+	opacity: 0.6;
+}
+
+.clock-icon .clock-icon-colon {
+	fill: var(--muted);
+}
+
+/* ✈️, the cached-sound count and 🗑️, under 👂 as in the other apps */
+.settings-cache-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 12px;
+}
+
+.settings-cache-count {
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	flex: 1;
+}
+
+.settings-cache-clear {
+	font-size: 16px;
+	line-height: 1;
+	padding: 6px 10px;
+	margin: 0;
+	border-radius: 6px;
+}
+
+.settings-cache-clear:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.settings-flight-mode {
+	display: block;
+	font-size: 20px;
+	line-height: 1;
+	padding: 8px 12px;
+	margin: 0;
+	border-radius: 6px;
+}
+
+.settings-flight-mode.on {
+	transform: scale(0.95);
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+	background-color: var(--active-bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.settings-flight-mode.busy {
+		animation: flight-mode-pulse 1s ease-in-out infinite;
+	}
+}
+
+@keyframes flight-mode-pulse {
+	50% {
+		opacity: 0.4;
+	}
+}
+
+/* small about line at the very bottom of the panel */
+.settings-about {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid var(--border);
+	font-size: 12px;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.settings-about a {
+	color: var(--link);
+	text-decoration: none;
+}
+
+.settings-about a:hover {
+	text-decoration: underline;
+}
+
+/* 👤's way out of the app — the feedback sheet; the share link comes with the
+   link parameters — as a row of icon buttons; what each does is in its tooltip */
+.settings-send {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.settings-copy-link,
+.settings-feedback {
+	font-size: 20px;
+	line-height: 1;
+	padding: 8px 12px;
+	margin: 0;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background-color: var(--button-bg);
+	color: var(--button-fg);
+	cursor: pointer;
+}
+
+.settings-copy-link:hover {
+	background-color: var(--surface-hover);
+}
+
+/*
+ * The feedback sheet: its own view, laid out like the courtyard's sheet —
+ * fixed, centred, one column of labelled fields, ✕ in the head. A form is a
+ * different kind of thing from a setting, so it does not live under ⚙️, which
+ * closes on any click outside; this closes the same way, and on Escape.
+ */
+.feedback-sheet {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	max-height: 85vh;
+	overflow-y: auto;
+	z-index: 1100;
+	width: min(22rem, calc(100vw - 24px));
+	padding: 12px 14px 14px;
+	border: 1px solid var(--border, #8884);
+	border-radius: 12px;
+	background: var(--panel-bg, Canvas);
+	color: CanvasText;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+	/* start, not left: the sheet carries dir="rtl" for Arabic, and every
+	   rule in it has to follow the writing direction rather than the screen */
+	text-align: start;
+}
+
+.feedback-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-block: -2px 6px;
+	margin-inline-end: -4px;
+}
+
+.feedback-title {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 600;
+}
+
+.feedback-close {
+	font-size: 1rem;
+	line-height: 1;
+	padding: 4px 8px;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.feedback-close:hover {
+	border-color: var(--border, #8886);
+}
+
+.feedback-form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.feedback-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.85rem;
+}
+
+.feedback-label {
+	font-weight: 500;
+}
+
+.feedback-optional {
+	opacity: 0.6;
+	font-weight: 400;
+}
+
+.feedback-input,
+.feedback-field .language-select {
+	width: 100%;
+	box-sizing: border-box;
+	font: inherit;
+	font-size: 0.95rem;
+	padding: 6px 8px;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background-color: var(--button-bg);
+	color: var(--button-fg);
+}
+
+.feedback-input:focus {
+	outline: 2px solid var(--link);
+	outline-offset: 1px;
+}
+
+/* an email or a link that does not look like one, shown but not blocked
+   until Send — the button simply stays off */
+.feedback-input.invalid {
+	border-color: #c0392b;
+}
+
+textarea.feedback-input {
+	resize: vertical;
+	min-height: 2.6em;
+}
+
+/* which items it concerns: a grid of small toggles, each holding whatever
+   the app draws an item as — here a swatch — unselected ones faded the way
+   a hidden item is in the settings panel */
+.feedback-items {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+	gap: 5px;
+	/* a fixed height that scrolls, not a grid that grows: two hundred
+	   flags would otherwise push the email and Send off the bottom of
+	   the sheet, the way the settings panel's own checklists already cap */
+	max-height: 160px;
+	overflow-y: auto;
+	padding: 2px;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+}
+
+.feedback-item {
+	aspect-ratio: 1;
+	padding: 2px;
+	margin: 0;
+	border-radius: 5px;
+	border: 1px solid var(--border);
+	background-color: var(--button-bg);
+	font-size: 16px;
+	line-height: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.feedback-item.off {
+	opacity: 0.3;
+}
+
+.feedback-actions {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 4px;
+}
+
+.feedback-actions button {
+	font-size: 0.95rem;
+	padding: 8px 16px;
+	margin: 0;
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.feedback-actions button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.feedback-lead {
+	margin: 4px 0 0;
+	font-size: 0.95rem;
+}
+
+.feedback-note {
+	margin: 4px 0 0;
+	font-size: 0.85rem;
+	opacity: 0.75;
+}
+
+/* the way in is 💬 in ⚙️'s 👤, beside the share link (styled with it above) */
+.settings-feedback:hover {
+	background-color: var(--surface-hover);
+}
+
+/* ---------------------------------------------------------------- 🏟️ saha
+ *
+ * The courtyard: the button that opens it, the sheet that hangs under it
+ * (choose, type six digits, pick an animal to be, then the lobby), and the score
+ * segment that shows everyone while a race runs.
+ *
+ * Everything a child touches here is a picture. There is no text input in
+ * this panel and there is not meant to be one.
+ */
+/* The avatars webfont: the twelve animals a child can be, drawn once in
+   visual-design and shipped here so a fox is the same fox on every phone,
+   tablet and laptop — the same argument as flags.woff2 above, and the same
+   scoping, to the avatar spots alone. A single codepoint per animal, so there
+   is no ligature to trip over. */
+@font-face {
+	font-family: 'avatars';
+	src: url('/avatars.woff2') format('woff2');
+	font-display: swap;
+}
+
+/* The digits webfont: Window Seat, the ten digits drawn on one grid in
+   visual-design, every stroke the same width and the ends cut at one angle,
+   and shipped here so the six digits of a room are the same six digits on
+   every phone, tablet and laptop. Tabular by construction — each digit has
+   the same advance — so a code never shifts as it fills. It holds 0–9, the
+   capitals A–Z, a space and - . / : \ — no small letters, which fall
+   through to the body font. It blocks
+   rather than swaps: the file is a kilobyte, and a digit that changes shape
+   under a finger is worse than one that arrives a frame late. Scoped to the
+   room code, the field it is typed into and the keypad that types it. */
+@font-face {
+	font-family: 'window-seat';
+	src: url('/window-seat.woff2') format('woff2');
+	font-display: block;
+}
+
+.avatar-glyph {
+	font-family: 'avatars', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+
+/*
+ * ⚙️'s animal dropdown, drawn by the page: a native <select> shows the chosen
+ * animal in our font but hands the open list to the platform, so the twelve
+ * animals came out in the OS's emoji set exactly where a child picks between
+ * them. The closed control keeps the dropdown's look; the list is a grid
+ * hung under it, the way the region menu hangs under its button.
+ */
+.settings-avatar {
+	position: relative;
+	flex: 1;
+}
+
+.settings-avatar-current {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	line-height: 1.2;
+}
+
+.settings-avatar-caret {
+	font-size: 12px;
+	opacity: 0.7;
+}
+
+.settings-avatar-list {
+	position: absolute;
+	top: calc(100% + 4px);
+	left: 0;
+	right: 0;
+	z-index: 20;
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 2px;
+	padding: 4px;
+	background-color: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.settings-avatar-list button {
+	font-size: 1.4rem;
+	line-height: 1.2;
+	padding: 4px 0;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: none;
+	color: var(--fg);
+	cursor: pointer;
+}
+
+.settings-avatar-list button:hover {
+	background-color: var(--surface-hover);
+}
+
+.settings-avatar-list button[aria-selected="true"] {
+	background-color: var(--active-bg);
+	border-color: var(--fg);
+}
+
+.race-panel {
+	position: relative;
+	flex: none;
+	display: flex;
+	align-items: center;
+	/* two doors side by side outside a room (🏟️ open, 🔢 join), 🚪 and 🏟️ inside one */
+	gap: 6px;
+}
+
+.race-score { order: 4; }
+
+/*
+ * The sheet is a small centred panel, not a dropdown — and that is a fix, not
+ * a preference. It hangs off 🏟️, which now lives among the round actions, and
+ * `.game-actions` sets `overflow: hidden` to make its height-animated entrance
+ * look right. Anything absolutely positioned inside that box is therefore
+ * clipped to the height of a button row: the sheet was there, painted, and
+ * invisible. `fixed` escapes the clip (no transformed ancestor stands between
+ * it and the viewport), and centring means it needs no measurement and cannot
+ * run off an edge, wherever the button happens to sit.
+ */
+.race-sheet {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	max-height: 80vh;
+	overflow-y: auto;
+	z-index: 1100;
+	width: min(20rem, calc(100vw - 24px));
+	padding: 12px;
+	border: 1px solid var(--border, #8884);
+	border-radius: 12px;
+	background: var(--panel-bg, Canvas);
+	color: CanvasText;
+	box-shadow: 0 8px 24px #0003;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.race-lead {
+	margin: 0;
+	font-size: 0.95rem;
+}
+
+/*
+ * The way out of the sheet: a row above everything else in it, holding ✕ at
+ * the closing edge. It closes this stage of the room; the room's own button
+ * on the bar brings the sheet back.
+ */
+.race-sheet-head {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	margin: -4px -4px -6px;
+}
+
+.race-close {
+	font-size: 1rem;
+	line-height: 1;
+	padding: 4px 8px;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.race-close:hover {
+	border-color: var(--border, #8886);
+}
+
+
+.race-note {
+	margin: 0;
+	font-size: 0.85rem;
+	opacity: 0.75;
+}
+
+/*
+ * What the room is being listened to in. A line rather than a chip because it
+ * is a sentence a child reads once — and it earns a border because the whole
+ * point is that it may not be what this child chose.
+ */
+.race-sound {
+	margin: 0;
+	padding: 6px 8px;
+	font-size: 0.85rem;
+	border: 1px solid var(--border, #8884);
+	border-radius: 8px;
+}
+
+.race-choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.race-choices button {
+	flex: 1 1 auto;
+	padding: 8px 10px;
+	font-size: 0.95rem;
+	cursor: pointer;
+}
+
+/* the host's switch, lit while the room is held to their sound */
+.race-hold.on {
+	border-color: currentColor;
+	font-weight: 600;
+}
+
+/* the four slots being filled, and the animal keypad that fills them */
+/*
+ * The line under the keypad, in the join screen. It is always present and
+ * always one line tall — the prompt while the digits go in, the reason when
+ * six of them are not a room, and empty once the room is found. Reserving the
+ * height is the point: a message that appears and disappears moves the keypad
+ * above it, and it did that at the exact moment a child was being told they
+ * had got the number wrong.
+ */
+.race-status {
+	margin: 0;
+	min-height: 1.4em;
+	font-size: 0.9rem;
+}
+
+.race-status.wrong {
+	font-weight: 600;
+}
+
+.race-code {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 1.8rem;
+}
+
+/*
+ * The six digits being entered. One field rather than six boxes, letter-spaced
+ * so it still reads as six slots — and `inputMode="numeric"` on the element is
+ * what raises a phone's number pad instead of its alphabet.
+ */
+.race-digits {
+	flex: 1 1 auto;
+	min-width: 0;
+	font: inherit;
+	font-size: 1.8rem;
+	font-family: 'window-seat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.25em;
+	text-align: center;
+	color: inherit;
+	background: none;
+	border: none;
+	border-bottom: 2px solid var(--border, #8886);
+	padding: 2px 0;
+}
+
+.race-digits::placeholder {
+	letter-spacing: 0.25em;
+	opacity: 0.4;
+}
+
+.race-digits:focus {
+	outline: none;
+	border-bottom-color: currentColor;
+}
+
+.race-back {
+	margin-inline-start: auto;
+	font-size: 1rem;
+	cursor: pointer;
+}
+
+.race-keypad,
+.race-avatars {
+	display: grid;
+	gap: 4px;
+}
+
+/*
+ * 1–9 in three rows of three with 0 under them: a telephone, which is the one
+ * keypad layout every child has already watched an adult use.
+ */
+.race-keypad {
+	grid-template-columns: repeat(3, 1fr);
+}
+
+/* the 0 under the 8, where a telephone puts it, rather than adrift on the left */
+.race-keypad button:last-child {
+	grid-column: 2;
+}
+
+.race-avatars {
+	grid-template-columns: repeat(6, 1fr);
+}
+
+.race-keypad button {
+	font-family: 'window-seat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.race-keypad button,
+.race-avatars button {
+	font-size: 1.5rem;
+	padding: 4px 0;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: none;
+	cursor: pointer;
+}
+
+.race-keypad button:hover,
+.race-avatars button:hover:not(:disabled) {
+	border-color: var(--border, #8886);
+}
+
+.race-keypad button:disabled,
+.race-avatars button:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+/* the room's own six digits, big enough to read out across a table */
+.race-room {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.race-room-code {
+	font-size: 2rem;
+	font-family: 'window-seat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.15em;
+}
+
+/*
+ * The QR glyph on its button, and the code itself. The code is dark-on-white
+ * whatever the theme is — an inverted QR is not a QR to most scanners — so it
+ * brings its own white, quiet zone included, and is the one thing on these
+ * screens that ignores dark mode on purpose.
+ */
+.race-qr-glyph {
+	width: 1.1rem;
+	height: 1.1rem;
+	fill: currentColor;
+	display: block;
+}
+
+.race-qr-code {
+	display: block;
+	width: min(15rem, 100%);
+	margin: 0 auto;
+	border-radius: 8px;
+}
+
+.race-invite.on {
+	background: var(--active-bg);
+}
+
+.race-invite {
+	margin-inline-start: auto;
+	font-size: 1.1rem;
+	cursor: pointer;
+}
+
+/* two auto margins in a flex row would split the gap between them and leave
+   the pair straddling the sheet; only the first one pushes */
+.race-invite + .race-invite {
+	margin-inline-start: 4px;
+}
+
+.race-here {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	font-size: 1.6rem;
+}
+
+/* who is here and how they are doing, in the app bar */
+.race-score {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: clamp(6px, 1.5vw, 14px);
+	font-size: clamp(0.95rem, 3vw, 1.25rem);
+	font-weight: bold;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* the wrong taps beside a score: small, raised and quiet, because it is the
+   footnote that explains the trophy rather than a number to read first */
+.race-misses {
+	font-size: 0.55em;
+	vertical-align: super;
+	font-weight: normal;
+	opacity: 0.7;
+	margin-inline-start: 1px;
+}
+
+.race-player {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+}
+
+/* this child, so a glance finds their own score first */
+.race-player.me {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+/* a sleeping tablet keeps its place and its score, greyed until it returns */
+.race-player.away,
+.race-avatar.away {
+	opacity: 0.4;
+}
+
+.race-avatar {
+	font-size: 1.2em;
+}
+
+@media (max-width: 760px) {
+	.race-score { order: 0; }
+}
+
+/* ---------------------------------------------------------------- 🚪 baab
+ *
+ * 👤's account block: who is signed in, and the buttons that open the sheet
+ * or sign out. The session is the family's — one cookie for sawt.info — so
+ * this reads the same as the landing page's control.
+ */
+.account {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--border);
+}
+
+.account-lead {
+	margin: 0;
+	font-size: 14px;
+}
+
+.account-who {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 8px;
+	margin: 0;
+	font-size: 14px;
+}
+
+.account-label {
+	color: var(--muted);
+}
+
+.account-name {
+	font-weight: 600;
+}
+
+/* the handle on a small plate, as the sheet draws it larger */
+.account-handle {
+	padding: 1px 6px;
+	border: 1px solid var(--border);
+	border-radius: 5px;
+	background-color: var(--button-bg);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	font-variant-numeric: tabular-nums;
+}
+
+.account-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.account-button {
+	font: inherit;
+	font-size: 14px;
+	padding: 7px 12px;
+	margin: 0;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background-color: var(--button-bg);
+	color: var(--button-fg);
+	cursor: pointer;
+}
+
+.account-button:hover {
+	background-color: var(--surface-hover);
+}
+
+/* the way in and the way out, line icons sized like 🔗 and 💬 below them */
+.account-icon {
+	font-size: 20px;
+	line-height: 1;
+	padding: 8px 12px;
+}
+
+.account-glyph {
+	display: block;
+}
+
+.account-button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+/*
+ * The sign-in sheet: laid out like the apps' feedback and courtyard sheets —
+ * fixed, centred, one column of labelled fields, ✕ in the head. It closes on
+ * ✕, Escape, or a click anywhere else.
+ */
+.baab-sheet {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	max-height: 85vh;
+	overflow-y: auto;
+	z-index: 1100;
+	width: min(22rem, calc(100vw - 24px));
+	padding: 12px 14px 14px;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: var(--bg);
+	color: var(--fg);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+	text-align: start;
+}
+
+.baab-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-block: -2px 6px;
+	margin-inline-end: -4px;
+}
+
+.baab-title {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 600;
+}
+
+.baab-close {
+	font-size: 1rem;
+	line-height: 1;
+	padding: 4px 8px;
+	margin: 0;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.baab-close:hover {
+	border-color: var(--border);
+}
+
+.baab-form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.baab-lead {
+	margin: 0;
+	font-size: .95rem;
+}
+
+.baab-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: .85rem;
+}
+
+.baab-label {
+	font-weight: 500;
+}
+
+.baab-note {
+	margin: 0;
+	font-size: .8rem;
+	color: var(--muted);
+}
+
+/* what baab said back: a wait, a refusal, a wrong code, a silence */
+.baab-alert {
+	margin: 0;
+	padding: 6px 10px;
+	border-radius: 6px;
+	background: var(--active-bg);
+	font-size: .85rem;
+}
+
+.baab-input {
+	width: 100%;
+	font: inherit;
+	font-size: .95rem;
+	padding: 6px 8px;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	background: var(--button-bg);
+	color: var(--fg);
+}
+
+.baab-input:focus {
+	outline: 2px solid var(--active-bg);
+	outline-offset: 1px;
+}
+
+/* an email that does not look like one, shown but not blocked — the
+   button simply stays off */
+.baab-input.invalid {
+	border-color: #c0392b;
+}
+
+/* six digits, read back the way they were read out */
+.baab-code {
+	font-size: 1.4rem;
+	letter-spacing: .3em;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.baab-address {
+	font-weight: 600;
+}
+
+/* the handle on its plate */
+.baab-handle {
+	align-self: flex-start;
+	padding: 6px 12px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--button-bg);
+	font-size: 1.4rem;
+	font-weight: 600;
+	letter-spacing: .08em;
+	font-variant-numeric: tabular-nums;
+}
+
+.baab-row {
+	display: flex;
+	gap: 6px;
+}
+
+.baab-row .baab-input {
+	flex: 1;
+	min-width: 0;
+}
+
+.baab-actions {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	margin-top: 4px;
+}
+
+/* a lone button sits at the end, where Send and Enter are */
+.baab-actions > :only-child {
+	margin-inline-start: auto;
+}
+
+.baab-links {
+	display: flex;
+	gap: 12px;
+}
+
+.baab-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--muted);
+	font: inherit;
+	font-size: .85rem;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.baab-link:hover {
+	color: var(--fg);
+}
+
+.baab-actions button:not(.baab-link),
+.baab-row button {
+	margin: 0;
+	padding: 8px 16px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--button-bg);
+	color: var(--fg);
+	font: inherit;
+	font-size: .95rem;
+	cursor: pointer;
+}
+
+.baab-row button {
+	padding: 6px 12px;
+}
+
+.baab-actions button:not(.baab-link):hover,
+.baab-row button:hover {
+	background: var(--surface-hover);
+}
+
+.baab-sheet button:disabled {
+	opacity: .45;
+	cursor: not-allowed;
+}
+
+/* the way to the privacy notice, under every view of the sheet */
+.baab-privacy {
+	margin: 12px 0 0;
+	padding-top: 8px;
+	border-top: 1px solid var(--border);
+	font-size: .8rem;
+}
+
+.baab-privacy a {
+	color: var(--muted);
+}
+
+.baab-privacy a:hover {
+	color: var(--fg);
+}
+
+/* deleting the account asks first, in a box of its own; the way back is a
+   plain sheet button, the yes is red once its three seconds have run, and
+   plain while they count down */
+.baab-confirm {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 10px;
+	border: 1px solid #c0392b;
+	border-radius: 8px;
+}
+
+.baab-confirm .baab-note {
+	color: var(--fg);
+}
+
+/* the way back keeps its one line; the longer yes is the one that wraps */
+.baab-confirm .baab-actions button:not(.baab-danger) {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+.baab-actions button.baab-danger {
+	border-color: #c0392b;
+	background: #c0392b;
+	color: #fff;
+}
+
+.baab-actions button.baab-danger:hover:not(:disabled) {
+	background: #a93226;
+}
+
+.baab-actions button.baab-danger:disabled {
+	border-color: var(--border);
+	background: var(--button-bg);
+	color: var(--fg);
+}
+
+/* the page turns selection off everywhere; the sheet's fields need it back */
+.baab-input {
+	user-select: text;
+	cursor: text;
+}
+
+/* the landing page sizes every box by its border; this page does not, and a
+   full-width field would otherwise push the sheet into scrolling sideways */
+.baab-sheet,
+.baab-sheet * {
+	box-sizing: border-box;
+}
+
+/* the six digits of a sign-in code, and the handle on its plates in 👤 and
+   in the sheet, in Window Seat — the same digits as a room code. The font
+   has the capitals and the hyphen too, so a handle is Window Seat whole */
+.baab-code,
+.baab-handle,
+.account-handle {
+	font-family: 'window-seat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}

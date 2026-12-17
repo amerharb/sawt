@@ -4,8 +4,8 @@
 
 صوت — *sound, voice*.
 
-An npm workspace holding nine audio-first learning apps and a landing page.
-The nine share one idea:
+An npm workspace holding ten audio-first learning apps and a landing page.
+The ten share one idea:
 point at a thing, hear its name in the language you're learning, then play a
 guessing game to recognise it by ear.
 
@@ -21,6 +21,7 @@ guessing game to recognise it by ear.
 | [`apps/map`](apps/map) | where countries are | map.sawt.info |
 | [`apps/verb`](apps/verb) | action words, animated | verb.sawt.info |
 | [`apps/dino`](apps/dino) | dinosaurs, by name | dino.sawt.info |
+| [`apps/time`](apps/time) | reading a clock, analog and digital | time.sawt.info |
 
 Each learning app began as its own repository —
 [week](https://github.com/amerharb/week),
@@ -85,7 +86,7 @@ plural host to the new one, path and query intact. The redirect can only fire
 on requests that reach the project, so it does nothing until the old domain is
 attached alongside the new one.
 
-Repeat for each app, `apps/home` included — ten projects in total. Note the
+Repeat for each app, `apps/home` included — eleven projects in total. Note the
 number of Projects allowed against one repository
 [depends on your plan](https://vercel.com/docs/limits#general-limits).
 

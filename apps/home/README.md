@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-0.62.0-blue.svg)](https://github.com/amerharb/sawt)
+[![Version](https://img.shields.io/badge/version-0.63.0-blue.svg)](https://github.com/amerharb/sawt)
 # Home
 
 The landing page for [sawt](../../README.md), deployed at
@@ -16,6 +16,7 @@ app's own subdomain.
 | Map | https://map.sawt.info |
 | Verb | https://verb.sawt.info |
 | Dino | https://dino.sawt.info |
+| Time | https://time.sawt.info |
 
 The Face button is beta-gated (`beta: true` in `src/apps.ts`), so production
 hides it until its tile is wanted — dev and `VITE_SHOW_BETA=true` builds show

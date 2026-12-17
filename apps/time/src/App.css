@@ -1,0 +1,517 @@
+/*
+ * The clock. Each hand shares a colour with the ring that moves it — the hour
+ * hand and the hour numbers red, the minute hand and the minute numbers blue —
+ * so which tap moves which hand is plain without a word.
+ */
+:root {
+	--hour: light-dark(#c0392b, #ff7b6b);
+	--minute: light-dark(#1f6f9a, #6cc0ec);
+	--hour-wash: light-dark(rgb(192 57 43 / 0.12), rgb(255 123 107 / 0.2));
+	--minute-wash: light-dark(rgb(31 111 154 / 0.12), rgb(108 192 236 / 0.2));
+	--clock-face: light-dark(#fbf8f2, #1c1c1c);
+}
+
+.display-text {
+	font-variant-numeric: tabular-nums;
+}
+
+.clock-stage {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: calc(100vh - 90px);
+	padding: 16px;
+}
+
+/* as large as the screen allows, and square */
+.analog-clock {
+	width: min(92vw, calc(100vh - 140px), 640px);
+	min-width: 260px;
+	height: auto;
+	aspect-ratio: 1;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.clock-face {
+	fill: var(--clock-face);
+	stroke: var(--fg);
+	stroke-width: 2.5;
+}
+
+/* the slices that answer a tap: invisible until the pointer is over one */
+.clock-wedge {
+	fill: transparent;
+	cursor: pointer;
+	outline: none;
+	transition: fill 0.15s;
+}
+
+.clock-wedge.hour:hover {
+	fill: var(--hour-wash);
+}
+
+.clock-wedge.minute:hover {
+	fill: var(--minute-wash);
+}
+
+.clock-wedge:focus-visible {
+	stroke: var(--fg);
+	stroke-width: 1.2;
+	stroke-dasharray: 3 2;
+}
+
+/* everything drawn over the slices lets a tap through to them */
+.clock-ring-line,
+.clock-tick,
+.clock-number,
+.clock-hand,
+.clock-pin {
+	pointer-events: none;
+}
+
+.clock-ring-line {
+	fill: none;
+	stroke: var(--border);
+	stroke-width: 1;
+}
+
+.clock-tick {
+	stroke: var(--muted);
+	stroke-width: 0.8;
+}
+
+.clock-tick.five {
+	stroke: var(--minute);
+	stroke-width: 1.6;
+}
+
+.clock-number circle {
+	fill: transparent;
+	transition: fill 0.2s, stroke 0.2s;
+}
+
+.clock-number text {
+	text-anchor: middle;
+	dominant-baseline: central;
+	font-variant-numeric: tabular-nums;
+}
+
+.clock-number.hour text {
+	fill: var(--hour);
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.clock-number.minute text {
+	fill: var(--minute);
+	font-size: 8px;
+	font-weight: 600;
+}
+
+.clock-number.hour.selected circle {
+	fill: var(--hour-wash);
+	stroke: var(--hour);
+	stroke-width: 1.2;
+}
+
+.clock-number.minute.selected circle {
+	fill: var(--minute-wash);
+	stroke: var(--minute);
+	stroke-width: 1;
+}
+
+.clock-hand line {
+	stroke-linecap: round;
+}
+
+.clock-hand.hour line {
+	stroke: var(--hour);
+	stroke-width: 7;
+}
+
+.clock-hand.minute line {
+	stroke: var(--minute);
+	stroke-width: 4;
+}
+
+/* the hands swing to a new place with a small overshoot, as a real one settles */
+@media (prefers-reduced-motion: no-preference) {
+	.clock-hand {
+		transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+	}
+}
+
+.clock-pin {
+	fill: var(--fg);
+}
+
+/*
+ * The flip clock. Its cards look the same in both themes — dark, with light
+ * digits, as the real thing does — and only what is around them follows the
+ * theme. Each card is drawn in halves (see FlipCard): the two still halves,
+ * and while it changes, two flaps turning about the hinge across the middle.
+ */
+:root {
+	--card-top: #2c2c2e;
+	--card-bottom: #232325;
+	--card-digit: #f4f4f2;
+	--card-hinge: rgb(0 0 0 / 0.55);
+	--card-shadow: light-dark(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.6));
+	--flip-time: 0.16s;
+}
+
+.digital-clock {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(10px, 3vw, 28px);
+}
+
+.flip-unit {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: clamp(10px, 2vh, 18px);
+}
+
+/* as large as the screen allows: two cards and the colon side by side */
+.flip-card {
+	position: relative;
+	width: clamp(120px, 36vw, 260px);
+	max-width: 100%;
+	aspect-ratio: 1 / 1.12;
+	border-radius: 14px;
+	box-shadow: 0 10px 26px var(--card-shadow), 0 2px 0 rgb(0 0 0 / 0.35);
+	container-type: inline-size;
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	color: var(--card-digit);
+}
+
+/* a half card: a window onto one half of the full-height digits behind it */
+.flip-half {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 50%;
+	overflow: hidden;
+	backface-visibility: hidden;
+}
+
+.flip-half.top {
+	top: 0;
+	border-radius: 14px 14px 0 0;
+	background: var(--card-top);
+	transform-origin: bottom;
+}
+
+.flip-half.bottom {
+	bottom: 0;
+	border-radius: 0 0 14px 14px;
+	background: var(--card-bottom);
+	transform-origin: top;
+}
+
+.flip-half span {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 200%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 64cqw;
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+
+.flip-half.top span {
+	top: 0;
+}
+
+.flip-half.bottom span {
+	bottom: 0;
+}
+
+/* the flaps sit over the still halves while they turn, in their own
+   perspective: the card's does not reach through to its grandchildren */
+.flip-flaps {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	perspective: 900px;
+}
+
+/* forward, a +: the old top falls toward you, then the new bottom lands */
+.flip-half.flap.fall {
+	animation: flip-fall var(--flip-time) ease-in forwards;
+}
+
+.flip-half.flap.land {
+	transform: rotateX(90deg);
+	animation: flip-land var(--flip-time) ease-out var(--flip-time) forwards;
+}
+
+/* back, a −: the same film backwards — the old bottom lifts up to the hinge,
+   then the new top rises back into place */
+.flip-half.flap.lift {
+	animation: flip-lift var(--flip-time) ease-in forwards;
+}
+
+.flip-half.flap.rise {
+	transform: rotateX(-90deg);
+	animation: flip-rise var(--flip-time) ease-out var(--flip-time) forwards;
+}
+
+@keyframes flip-fall {
+	from { transform: rotateX(0deg); filter: brightness(1); }
+	to { transform: rotateX(-90deg); filter: brightness(0.7); }
+}
+
+@keyframes flip-land {
+	from { transform: rotateX(90deg); filter: brightness(0.7); }
+	to { transform: rotateX(0deg); filter: brightness(1); }
+}
+
+@keyframes flip-lift {
+	from { transform: rotateX(0deg); filter: brightness(1); }
+	to { transform: rotateX(90deg); filter: brightness(0.7); }
+}
+
+@keyframes flip-rise {
+	from { transform: rotateX(-90deg); filter: brightness(0.7); }
+	to { transform: rotateX(0deg); filter: brightness(1); }
+}
+
+/* the split across the middle, and the pins it turns on */
+.flip-hinge {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(50% - 1px);
+	height: 2px;
+	z-index: 2;
+	background: var(--card-hinge);
+	pointer-events: none;
+}
+
+.flip-hinge::before,
+.flip-hinge::after {
+	content: '';
+	position: absolute;
+	top: -5px;
+	width: 6px;
+	height: 12px;
+	border-radius: 2px;
+	background: #111;
+}
+
+.flip-hinge::before {
+	left: -3px;
+}
+
+.flip-hinge::after {
+	right: -3px;
+}
+
+.flip-colon {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(14px, 4vw, 30px);
+}
+
+.flip-colon span {
+	width: clamp(8px, 1.8vw, 14px);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--muted);
+}
+
+/* + and −, in the colour of the part they set */
+.step-button {
+	width: clamp(48px, 9vw, 64px);
+	height: clamp(48px, 9vw, 64px);
+	margin: 0;
+	padding: 0;
+	border-radius: 50%;
+	font-size: clamp(26px, 5vw, 34px);
+	font-weight: 700;
+	line-height: 1;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.step-button.hours {
+	color: var(--hour);
+	border-color: var(--hour);
+	background-color: var(--hour-wash);
+}
+
+.step-button.minutes {
+	color: var(--minute);
+	border-color: var(--minute);
+	background-color: var(--minute-wash);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.flip-flaps {
+		display: none;
+	}
+}
+
+/*
+ * The game's board: a hand of clock cards in a wrapping grid, each a button
+ * with a clock too small to set. A card solved, given up or wrongly tapped
+ * wears its mark at the top corner, as the other apps' cards do.
+ */
+.card-board {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(clamp(104px, 22vw, 150px), 1fr));
+	gap: clamp(8px, 1.5vw, 14px);
+	padding: 16px;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+.clock-card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1;
+	margin: 0;
+	padding: 8px;
+	border-radius: 14px;
+	font-size: 16px;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.clock-card:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.clock-card.wrong:disabled {
+	opacity: 0.6;
+}
+
+.card-mark {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	font-size: 22px;
+	line-height: 1;
+	pointer-events: none;
+}
+
+/* whose card this is, in a courtyard: the winner's animal at the top left,
+   opposite the 👍, so a finished board is a record of who took which time */
+.card-winner {
+	position: absolute;
+	top: 6px;
+	left: 8px;
+	font-size: 20px;
+	line-height: 1;
+	text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+	pointer-events: none;
+}
+
+/* the analog card: the big face's colours, without its minute numbers */
+.card-analog {
+	width: 100%;
+	height: auto;
+	max-width: 100%;
+}
+
+.card-analog .card-face {
+	fill: var(--clock-face);
+	stroke: var(--fg);
+	stroke-width: 2.2;
+}
+
+.card-analog .card-tick {
+	stroke: var(--muted);
+	stroke-width: 0.8;
+}
+
+.card-analog .card-tick.five {
+	stroke: var(--fg);
+	stroke-width: 1.6;
+}
+
+.card-analog .card-number {
+	fill: var(--fg);
+	font-size: 10.5px;
+	font-weight: 700;
+	text-anchor: middle;
+	dominant-baseline: central;
+	font-variant-numeric: tabular-nums;
+}
+
+.card-analog .card-hand {
+	stroke-linecap: round;
+}
+
+.card-analog .card-hand.hour {
+	stroke: var(--hour);
+	stroke-width: 5;
+}
+
+.card-analog .card-hand.minute {
+	stroke: var(--minute);
+	stroke-width: 3;
+}
+
+.card-analog .card-pin {
+	fill: var(--fg);
+}
+
+/* the digital card: the flip clock's two cards at rest */
+.card-digital {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6%;
+	width: 100%;
+	container-type: inline-size;
+}
+
+.card-flip {
+	position: relative;
+	flex: 1;
+	aspect-ratio: 1 / 1.15;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+	background: linear-gradient(var(--card-top) 50%, var(--card-bottom) 50%);
+	color: var(--card-digit);
+	font-size: 30cqw;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+	box-shadow: 0 3px 8px var(--card-shadow);
+}
+
+/* the hinge across the middle */
+.card-flip::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(50% - 1px);
+	height: 2px;
+	background: var(--card-hinge);
+}
+
+.card-colon {
+	flex: none;
+	width: 4px;
+	height: 18px;
+	background:
+		radial-gradient(circle, var(--muted) 2px, transparent 2.5px) center top / 4px 4px no-repeat,
+		radial-gradient(circle, var(--muted) 2px, transparent 2.5px) center bottom / 4px 4px no-repeat;
+}

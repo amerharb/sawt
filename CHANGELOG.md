@@ -9,6 +9,151 @@ Each app also keeps its own `CHANGELOG.md`, covering the years it spent as a
 separate repository up to 0.17.0. Those files are frozen — everything from
 0.18.0 onwards is recorded here.
 
+## [0.63.0] 2026-12-17
+
+A new app, Time, for reading a clock: an analog face set by tapping and a
+24-hour flip clock, said aloud in English, Arabic and German, with the game and
+the courtyard the other apps share.
+
+Needs saha ≥ 0.8.0, sada ≥ 0.13.0 and baab ≥ 0.7.0, each the first to know Time;
+production runs exactly these — each said so at `/health` on 2026-12-17.
+
+### Added
+- **Time, a new app for reading a clock** — time.sawt.info, the eleventh. The
+  analog face is set by tapping, not dragging: an hour number on the inner ring
+  moves the hour hand there, a minute on the outer ring, in fives, the minute
+  hand, each hand in its ring's colour, red for hours and blue for minutes. The
+  hour hand moves on with the minutes as a real one does, and turns the short
+  way — 12 to 1 a step on — but clockwise when half the face is as short either
+  way; the minute hand turns by the minutes, back when they go down, so 55 past
+  to 5 past sweeps anticlockwise and the two hands move as one clock. The
+  digital clock is a flip clock, 24-hour and to the minute, its hours and
+  minutes each set with a + and a − in their colour, flipping forward on a + and
+  the same flip run backwards on a −; holding repeats, and each part wraps on
+  its own. ⚙️'s 👁️ switches between the two, drawn as small icons of themselves
+  at 11:14. The interface is in English, Arabic and German
+- **Time says the time aloud** — in English by Ava, Arabic by Fatima and German
+  by Katja, the voices the other apps speak in, chosen in the bar and said once
+  the hands or the + and − rest; 🔊/🔇 mutes it. It is stitched from short clips
+  through Web Audio rather than recorded whole: on the face 35 a language, read
+  as people read one — "quarter to six"; "السادسة إلا ربعًا", the hour first as
+  an ordinal; "Viertel vor sechs", and "halb sechs" for 5:30 — each on-the-hour
+  time a whole clip, since a word that ends a sentence falls. The flip clock is
+  read in 24-hour time: "sixteen oh five", "nine thirty", "zero forty-five", the
+  hour's leading zero dropped; "السادسة عشرة وخمس دقائق" in formal Arabic, the
+  minutes counted in دقيقة, تمامًا on the hour and منتصف الليل for 00; "sechzehn
+  Uhr fünf", and "sechzehn Uhr" on the hour — 84, 84 and 107 clips. Its hours
+  always lead on, so English's and German's are cut out of "… twenty" and "… Uhr
+  zwanzig" at the quiet the sound itself shows, Edge's word timings running 0.13
+  to 0.18 s ahead of it, and Arabic's carry their case vowel. Picked by ear
+  where the voice went wrong: English's four and five, recorded with a comma;
+  Arabic's :15 and :20 on the face; the twenties, given a sukun on their و to
+  keep the long u; and the 50 minutes ending in ة, given ه to say so they end on
+  "h" while the text keeps its ة. The display writes the time in words in the
+  language heard. `src/say.ts` holds the clips and `tools/regen-audio.py`
+  records them from it. Kept on the device as the other apps keep theirs, in
+  `time-audio`, ✈️ keeping every clip of the languages shown
+- **Time's game: clock cards** — 🕹️, the shared game: a hand of cards of the
+  clock chosen in ⚙️ and a time said for the child to tap, the bar showing it so
+  it can be played muted. 10, 20 or 50 cards a round, 10 to start, set in ⚙️'s
+  🕹️; laid out in time order, as Number keeps its numbers and Week its days, and
+  half of each hand in pairs easy to mistake for each other — the hands swapped,
+  a step or an hour off, and on the flip clock twelve hours off. Rounds go to
+  sada labelled by language and clock ("en analog"). Setting the hands to a time
+  said was weighed as a second way to play and left: cards are the game the
+  other apps and the courtyard share
+- **Time's courtyard, 🏟️** — saha's race, wired as Number's is. saha takes codes
+  of lower-case letters, digits and hyphens, so a raced card is a time of day as
+  four digits, 1545, and each child draws it on their own clock and hears it in
+  their own language: a face and a flip clock race the same round. Each clock
+  offers what it can show, in fives — the face 00:00 to 11:55, the flip clock
+  the whole day, its 1440 minutes being more than saha takes a player — so a
+  room with a face in it races the morning. The animal to be sits in ⚙️'s 🕹️ and
+  travels with baab's settings
+- **Time signs in and reports** — baab's sign-in in ⚙️'s 👤, a signed-in player's
+  settings kept under `time`; one anonymous open and the languages chosen to
+  sada, and 💬 in 👤, the feedback sheet, able to point at either clock
+- **Home's Time tile** — on the landing page, out of beta, with its clock icon
+
+Deployment notes: nothing to configure — Time's Vercel project, `time`, is set
+up like the others (Root Directory `apps/time`, Vite, Node 24.x, Web Analytics
+on), and time.sawt.info points at it. After the merge, check that Vercel started
+eleven production builds, not ten — 0.62.0's merge started all ten — then that
+time.sawt.info serves this version: it has answered since 2026-12-16 from the
+project's first deployment, the first draft, which Vercel made production when
+the project was created, every push since being a preview. Then that Home's tile
+opens it, that a time is said on both clocks in each of the three languages, and
+that 🏟️ opens a courtyard. New this version: Time's Arabic display words —
+الساعة الرابعة on the hour, and والنصف إلا خمس دقائق and والنصف وخمس دقائق for
+25 and 35 past — are choices that want a reader, as do its own Arabic interface
+strings; its German, the 18 interface strings of its own and the clips, has not
+been read by a German speaker, the face heard and kept, the flip clock checked
+in the pane. A courtyard in Time races in fives and without the solo hand's easy
+pairs, saha dealing at random. Local dev keeps sada off in Time's `.env.local`,
+sada admitting localhost, so 💬 is not drawn there. Still open from 0.62.0:
+Morocco's words carry a hand correction to the dahir's text, so a re-fetch with
+`--force` would undo it, as it would Egypt's and Puerto Rico's; Morocco's MIDI
+stays out of the repository, its PD-self tag on Commons not trusted. Still open
+from 0.61.0: Colour's fifteen and Week's 23 Portuguese names, and `language.pt`
+in eight and ten dictionaries, were machine-drafted and not heard by anyone who
+speaks Portuguese, and want a reader like the rest. Still open from 0.60.0:
+Kazakhstan rests on Kazakh law, which fails where the term is life plus seventy:
+Qaldayaqov's music is protected there until the end of 2062, Najimedenov's words
+until 2053, and Nazarbayev, who revised them, is living; its anthem law forbids
+building other works on the anthem, which 🎼, being the tune itself, is not read
+as doing. The new rule opens what was left on terms alone — Bosnia and
+Herzegovina, and China's and Pakistan's words, Morocco having come in on it in
+0.62.0 — but not the countries left out on anthem laws, nor Greenland, which has
+no free recording. Qatar has no 🎼 until a legible sheet turns up; BitMidi's two
+files are the anthem of 1954 to 1996. Still open from 0.57.0: a courtyard round
+on Week's timeline, which local dev cannot reach — a room of two new Weeks (23
+names), and one with a Week from 0.56.0 in it (the days alone, the months and
+seasons dimmed). Still open from 0.58.0: San Marino plays the anthem as it
+stands, and its recording and 🎼 follow the official version when the bill before
+its Council is passed, which nothing flags, so it is checked by hand; Tonga's
+and San Marino's 🎺 are renderings, not performances; Myanmar's words rest on its
+2019 copyright act leaving the constitution unprotected, U Sein Mya Maung's
+death year being unknown; and Guatemala's ban on singing a shortened version is
+not read as a block, the app singing nothing. The Install Command pending
+stands: none of the eleven Vercel projects sets one, so each runs Vercel's
+default install, where the root README says to override it with `npm ci
+--include-workspace-root --workspace=<app>`. Carried by choice: Face's home tile
+stays beta-gated, a one-word change in `apps/home/src/apps.ts`. Outside this
+repository: Fly.io's data processing agreement is pre-signed by Fly and active
+only once the customer signs it (fly.io/documents). Still open: the strings want
+a native reader, Arabic first — the feedback sheet's 21 `feedback.*` and the
+sign-in sheet's 40 `baab.*` and `tab.profile`, machine-drafted in eight
+languages, 68 dictionaries with Week's Hebrew, and Week's Spanish dictionary
+besides — Verb's Spanish words, the notice's Arabic, German and Swedish, which
+bind as much as its English, and Colour's Spanish and Turkish names with their
+`language.es` and `language.tr`. English 0–12 in Number are still the recordings
+of an archive.org upload that states no licence, where thirteen and up are
+Ava's; German's 84 words past twenty were heard but not read by a German
+speaker. Six apps have no round length — color, week, face, number, verb and
+dino — so a round is the whole board: ten cards in Dino, 105 in Number's
+English, German and Swedish, and 23 in Week. ARCHITECTURE.md §12 wants one
+drawing for both machines, and §12's solo states are still unnamed in `useGame`;
+the item lists still lock for the whole of a room. Sign-in mail goes through
+Resend, a US company sending through Amazon Web Services; moving it to a
+European provider is in baab's TODO. Vercel takes its Node version from
+`engines`, whose range moves to a newer major the day Vercel adds one, where
+CI's `node-version: 24` moves only by hand. baab's `/v1/verify` still answers
+`{status:"ok"}` where the profile would save a round trip, and a session lasts
+180 days from sign-in whatever its use. Anthem: 👥 and 🎤 stay beta, seven
+countries with a choir and three with a solo voice, out of eighty-two;
+Australia's 🎤 is open, Peter Dawson's 1927 being too long and opening on an
+orchestral introduction; China and Pakistan carry no words, which the new rule
+now allows; Pakistan, Finland, Brazil and Estonia have no 🎤 or 👥 for want of a
+sung recording newer than a 78; Romania's words differ from the law's in a
+little punctuation; Bangladesh's 🎼 rests on a share-alike engraving; Puerto
+Rico's 🎺 is the 1860s danza by choice and its 🎼 rests on one 548 px sheet;
+Azerbaijan's words are carried as Ahmad Javad's, as its laws have them;
+Andorra's Greek and the United States' Swedish names differ from Map's; the
+Dominican Republic waits on a call about Law 210-19; and the Philippines,
+Iceland, Lithuania and Costa Rica are left out on their anthem laws. The Ghibli
+prompts were not recorded. Window Seat's spacing and placements are to be shown
+side by side with the system font before any is chosen.
+
 ## [0.62.0] 2026-12-15
 
 Anthem adds Morocco, and Jordan's words are now the whole anthem.
