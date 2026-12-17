@@ -17,9 +17,14 @@ before anything is built on it:
 - **Each hand shares a colour with its ring** — the hour hand and the hour
   numbers red, the minute hand and the minute numbers blue — which is how a
   child sees which tap moves which hand.
-- **The digital clock** is a placeholder. It is to be a flip clock, set to the
-  minute rather than to five, and designed later. 🔢 in the bar and ⚙️ switch
-  between the two.
+- **The digital clock** is a flip clock, in 24-hour time and to the minute:
+  two cards, the hours and the minutes, each set with a + above and a − below
+  — red for the hours and blue for the minutes, as the hands are — that flip
+  to their new value the way the real thing does. Holding a button keeps it
+  going. Each part wraps on its own, 59 and a minute being 00 with the hour
+  left alone. It keeps its own time, apart from the analog face's, and is
+  silent for now: how it is read aloud comes next. 🔢 in the bar and ⚙️
+  switch between the two clocks.
 - **The time is said aloud in English or Arabic**, chosen in the bar as
   the other apps choose their language, as people read an analog clock:
   "quarter past six", "الرابعة والربع". It is stitched from short clips

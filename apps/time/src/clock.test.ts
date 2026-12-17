@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { digits, handAngles, HOURS, MINUTES, nowOnFace, polar, shortestTurn } from './clock'
+import { digitalDigits, digits, handAngles, HOURS, MINUTES, nowDigital, nowOnFace, polar, shortestTurn, stepDigital } from './clock'
 
 describe('handAngles', () => {
 	it('points both hands at 12 at twelve o\'clock', () => {
@@ -68,5 +68,24 @@ describe('digits', () => {
 	it('pads the minute', () => {
 		expect(digits({ hour: 4, minute: 5 })).toBe('4:05')
 		expect(digits({ hour: 12, minute: 30 })).toBe('12:30')
+	})
+})
+
+describe('the digital clock', () => {
+	it('reads the time now in 24 hours', () => {
+		expect(nowDigital(new Date(2026, 0, 1, 16, 7))).toEqual({ hours: 16, minutes: 7 })
+		expect(nowDigital(new Date(2026, 0, 1, 0, 0))).toEqual({ hours: 0, minutes: 0 })
+	})
+
+	it('steps each part on its own, wrapping round', () => {
+		expect(stepDigital({ hours: 16, minutes: 59 }, 'minutes', 1)).toEqual({ hours: 16, minutes: 0 })
+		expect(stepDigital({ hours: 16, minutes: 0 }, 'minutes', -1)).toEqual({ hours: 16, minutes: 59 })
+		expect(stepDigital({ hours: 23, minutes: 30 }, 'hours', 1)).toEqual({ hours: 0, minutes: 30 })
+		expect(stepDigital({ hours: 0, minutes: 30 }, 'hours', -1)).toEqual({ hours: 23, minutes: 30 })
+	})
+
+	it('pads to two digits', () => {
+		expect(digitalDigits({ hours: 7, minutes: 5 })).toBe('07:05')
+		expect(digitalDigits({ hours: 16, minutes: 45 })).toBe('16:45')
 	})
 })

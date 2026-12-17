@@ -88,3 +88,34 @@ export function wedge(inner: number, outer: number, deg: number): string {
 		'Z',
 	].join(' ')
 }
+
+/*
+ * The digital clock's time: 24-hour, to the minute. It is kept apart from the
+ * analog face's, which runs on twelve hours and fives — turning one into the
+ * other would lose the half of the day or the minute.
+ */
+export type DigitalTime = {
+	// 0 to 23
+	hours: number,
+	// 0 to 59
+	minutes: number,
+}
+
+// the time now, as the digital clock shows it
+export function nowDigital(date: Date = new Date()): DigitalTime {
+	return { hours: date.getHours(), minutes: date.getMinutes() }
+}
+
+/*
+ * One step of a + or − button. Each part wraps on its own — 59 and one more
+ * minute is 00, with the hour left where it is — the way a clock's setting
+ * buttons work, so that setting the minutes never moves the hours.
+ */
+export function stepDigital(time: DigitalTime, part: 'hours' | 'minutes', by: number): DigitalTime {
+	const size = part === 'hours' ? 24 : 60
+	return { ...time, [part]: (time[part] + by + size) % size }
+}
+
+// 16:05, as the display shows the digital clock
+export const twoDigits = (n: number) => String(n).padStart(2, '0')
+export const digitalDigits = (time: DigitalTime) => `${twoDigits(time.hours)}:${twoDigits(time.minutes)}`

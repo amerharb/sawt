@@ -8,7 +8,6 @@
   "group.clock": "الساعة",
   "clock.analog": "ساعة بعقارب",
   "clock.digital": "ساعة رقمية",
-  "clock.digitalLater": "الساعة الرقمية قادمة لاحقًا",
   "clock.label": "الساعة: اضغط رقمًا لتحريك عقرب الساعات، أو الحلقة الخارجية لتحريك عقرب الدقائق",
   "clock.hour": "الساعة {n}",
   "clock.minute": "الدقيقة {n}",
@@ -29,5 +28,10 @@
   "selectAllLanguages": "تحديد كل اللغات",
   "deselectAllLanguages": "إلغاء تحديد كل اللغات",
   "group.languages": "اللغات",
-  "account.later": "تسجيل الدخول قادم لاحقًا"
+  "account.later": "تسجيل الدخول قادم لاحقًا",
+  "digital.label": "ساعة رقمية تُضبط بالزائد والناقص:",
+  "digital.hourUp": "ساعة إلى الأمام",
+  "digital.hourDown": "ساعة إلى الوراء",
+  "digital.minuteUp": "دقيقة إلى الأمام",
+  "digital.minuteDown": "دقيقة إلى الوراء"
 }

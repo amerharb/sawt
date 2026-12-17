@@ -305,6 +305,14 @@ In this version so far:
   · **Time's ⚙️ has the other apps' four tabs** — 👁️ the theme, the interface
     language and the clock; 👂 the languages; 🕹️ and 👤 saying the game and
     signing in are still to come, so the panel is laid out as it will stay
+  · **Time's digital clock is a flip clock** — 24-hour and to the minute: two
+    cards, hours and minutes, each with a + above and a − below in its part's
+    colour, red for hours and blue for minutes, flipping to the new value in two
+    movements as the real thing does, the top half falling and the bottom
+    landing. Holding a button repeats it. Each part wraps on its own. It keeps
+    its own time, apart from the analog face's twelve hours and fives, and is
+    silent for now; the bar shows its digits. With motion reduced the cards
+    change without flipping
 -->
 
 

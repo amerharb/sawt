@@ -147,14 +147,194 @@
 	fill: var(--fg);
 }
 
-.digital-placeholder {
-	text-align: center;
-	color: var(--muted);
-	font-size: 1.25rem;
+/*
+ * The flip clock. Its cards look the same in both themes — dark, with light
+ * digits, as the real thing does — and only what is around them follows the
+ * theme. Each card is drawn in halves (see FlipCard): the two still halves,
+ * and while it changes, two flaps turning about the hinge across the middle.
+ */
+:root {
+	--card-top: #2c2c2e;
+	--card-bottom: #232325;
+	--card-digit: #f4f4f2;
+	--card-hinge: rgb(0 0 0 / 0.55);
+	--card-shadow: light-dark(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.6));
+	--flip-time: 0.16s;
 }
 
-.digital-placeholder-icon {
-	display: block;
-	font-size: 96px;
-	opacity: 0.5;
+.digital-clock {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(10px, 3vw, 28px);
+}
+
+.flip-unit {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: clamp(10px, 2vh, 18px);
+}
+
+/* as large as the screen allows: two cards and the colon side by side */
+.flip-card {
+	position: relative;
+	width: clamp(120px, 36vw, 260px);
+	max-width: 100%;
+	aspect-ratio: 1 / 1.12;
+	border-radius: 14px;
+	box-shadow: 0 10px 26px var(--card-shadow), 0 2px 0 rgb(0 0 0 / 0.35);
+	container-type: inline-size;
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	color: var(--card-digit);
+}
+
+/* a half card: a window onto one half of the full-height digits behind it */
+.flip-half {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 50%;
+	overflow: hidden;
+	backface-visibility: hidden;
+}
+
+.flip-half.top {
+	top: 0;
+	border-radius: 14px 14px 0 0;
+	background: var(--card-top);
+	transform-origin: bottom;
+}
+
+.flip-half.bottom {
+	bottom: 0;
+	border-radius: 0 0 14px 14px;
+	background: var(--card-bottom);
+	transform-origin: top;
+}
+
+.flip-half span {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 200%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 64cqw;
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+
+.flip-half.top span {
+	top: 0;
+}
+
+.flip-half.bottom span {
+	bottom: 0;
+}
+
+/* the flaps sit over the still halves while they turn, in their own
+   perspective: the card's does not reach through to its grandchildren */
+.flip-flaps {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	perspective: 900px;
+}
+
+.flip-half.top.flap {
+	animation: flip-fall var(--flip-time) ease-in forwards;
+}
+
+.flip-half.bottom.flap {
+	transform: rotateX(90deg);
+	animation: flip-land var(--flip-time) ease-out var(--flip-time) forwards;
+}
+
+@keyframes flip-fall {
+	from { transform: rotateX(0deg); filter: brightness(1); }
+	to { transform: rotateX(-90deg); filter: brightness(0.7); }
+}
+
+@keyframes flip-land {
+	from { transform: rotateX(90deg); filter: brightness(0.7); }
+	to { transform: rotateX(0deg); filter: brightness(1); }
+}
+
+/* the split across the middle, and the pins it turns on */
+.flip-hinge {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(50% - 1px);
+	height: 2px;
+	z-index: 2;
+	background: var(--card-hinge);
+	pointer-events: none;
+}
+
+.flip-hinge::before,
+.flip-hinge::after {
+	content: '';
+	position: absolute;
+	top: -5px;
+	width: 6px;
+	height: 12px;
+	border-radius: 2px;
+	background: #111;
+}
+
+.flip-hinge::before {
+	left: -3px;
+}
+
+.flip-hinge::after {
+	right: -3px;
+}
+
+.flip-colon {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(14px, 4vw, 30px);
+}
+
+.flip-colon span {
+	width: clamp(8px, 1.8vw, 14px);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--muted);
+}
+
+/* + and −, in the colour of the part they set */
+.step-button {
+	width: clamp(48px, 9vw, 64px);
+	height: clamp(48px, 9vw, 64px);
+	margin: 0;
+	padding: 0;
+	border-radius: 50%;
+	font-size: clamp(26px, 5vw, 34px);
+	font-weight: 700;
+	line-height: 1;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.step-button.hours {
+	color: var(--hour);
+	border-color: var(--hour);
+	background-color: var(--hour-wash);
+}
+
+.step-button.minutes {
+	color: var(--minute);
+	border-color: var(--minute);
+	background-color: var(--minute-wash);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.flip-flaps {
+		display: none;
+	}
 }

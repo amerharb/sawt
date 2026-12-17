@@ -7,14 +7,15 @@ import { usePageLanguage } from '@sawt/game'
 import { useFitText } from '@sawt/ui'
 
 import AnalogClock from './AnalogClock'
+import DigitalClock from './DigitalClock'
 import SettingsPanel from './SettingsPanel'
 import { CLOCK_OPTIONS } from './clockOptions'
-import { ClockTime, digits, nowOnFace } from './clock'
+import { ClockTime, DigitalTime, digitalDigits, digits, nowDigital, nowOnFace } from './clock'
 import { ANALOG_CLIPS, SoundLanguage, analogClips, clipUrl } from './say'
 import { timeInWords } from './words'
 import { preload, sayClips, stopSaying, unlockAudio } from './speaker'
 import { Settings, applyTheme, loadSettings, preferredSound, saveSettings } from './settingsStore'
-import { languageName, translator, uiDirection, UI_LANGUAGES } from './i18n'
+import { languageName, translator, UI_LANGUAGES } from './i18n'
 
 // how long the hands must rest after a tap before the time is said
 const PAUSE_MS = 900
@@ -29,9 +30,9 @@ const LANGUAGE_DEFS: { code: SoundLanguage, display: string, rtl?: boolean }[] =
 /*
  * Time: the analog clock, set by tapping, and said aloud in English or
  * Arabic, chosen in the bar as the other apps choose theirs; the display
- * writes the time out in the same language. The digital clock is a
- * placeholder until it is designed as a flip clock, and 🕹️ is in the bar,
- * disabled, until there is a game.
+ * writes the time out in the same language. The digital clock is a flip
+ * clock in 24-hour time, set with + and −, and silent for now: how it is read
+ * aloud comes next. 🕹️ is in the bar, disabled, until there is a game.
  *
  * The time is said once the hands have rested a moment after a tap, so that
  * setting the hour and then the minute says the time once, not twice. A tap
@@ -41,6 +42,9 @@ function App() {
 	const [settings, setSettings] = useState<Settings>(loadSettings)
 	// the face starts at the time it is now, to the nearest five minutes
 	const [time, setTime] = useState<ClockTime>(() => nowOnFace())
+	// the digital clock keeps its own time, 24-hour and to the minute, which
+	// the analog face's twelve hours and fives could not hold
+	const [digital, setDigital] = useState<DigitalTime>(() => nowDigital())
 	// the language chosen in the bar, starting from the interface's
 	const [lang, setLang] = useState<SoundLanguage>(() => preferredSound(settings))
 	const LANGUAGES = LANGUAGE_DEFS.filter(l => !settings.hiddenLanguages.includes(l.code))
@@ -113,9 +117,10 @@ function App() {
 	// the display reads the time in words, in the language it is heard in —
 	// in digits when every language is hidden — shrinking a long one to fit
 	// before it scrolls
-	const displayText = heard ? timeInWords(heard, time) : digits(time)
+	// the digital clock shows its digits there until it is read aloud
+	const displayText = !analog ? digitalDigits(digital) : heard ? timeInWords(heard, time) : digits(time)
 	const displayRef = useFitText(displayText)
-	const displayDir = LANGUAGE_DEFS.find(l => l.code === heard)?.rtl ? 'rtl' : 'ltr'
+	const displayDir = analog && LANGUAGE_DEFS.find(l => l.code === heard)?.rtl ? 'rtl' : 'ltr'
 	// the sound languages, named in the interface language and sorted by it
 	const localized = (list: typeof LANGUAGE_DEFS) => list
 		.map(l => ({ code: l.code, display: languageName(t, l.code, l.display) }))
@@ -186,12 +191,7 @@ function App() {
 			<main className="clock-stage">
 				{analog
 					? <AnalogClock time={time} onChange={setHands} t={t}/>
-					: (
-						<div className="digital-placeholder" dir={uiDirection(settings.uiLanguage)}>
-							<span className="digital-placeholder-icon" aria-hidden="true">🔢</span>
-							<p>{t('clock.digitalLater')}</p>
-						</div>
-					)}
+					: <DigitalClock time={digital} onChange={setDigital} t={t}/>}
 			</main>
 			<Analytics/>
 		</div>
