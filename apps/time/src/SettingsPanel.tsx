@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ClockKind, Settings, Theme } from './settingsStore'
+import { ClockKind, ROUND_LENGTHS, Settings, Theme } from './settingsStore'
 import ClockIcon from './ClockIcons'
 import { AccountSetting } from '@sawt/game'
 import type { Baab } from '@sawt/game'
@@ -23,9 +23,8 @@ const THEME_OPTIONS: { value: Theme, icon: string, key: string }[] = [
 
 /*
  * Four tabs, as the other apps have: 👁️ what you see, 👂 what you hear, 🕹️
- * the game, and 👤 you — who is signed in, and 💬, a word back to us. The
- * game is not built yet, so its tab says so; it is here now so the panel is
- * laid out the way it will stay. The version sits under all four, since it belongs to the panel and
+ * the game — how long a round is — and 👤 you: who is signed in, and 💬, a
+ * word back to us. The version sits under all four, since it belongs to the panel and
  * not to any one tab.
  */
 const TABS = [
@@ -54,9 +53,12 @@ type Props = {
 	onSignIn?: () => void,
 	// opens the feedback sheet; absent when there is no collector to send to
 	onFeedback?: () => void,
+	// while a round is on, what would change it — the clock, the languages,
+	// the round length — waits for it to end
+	locked: boolean,
 }
 
-export default function SettingsPanel({ settings, t, uiLanguages, languages, caching, cachedCount, onChange, onClearCache, account, onSignIn, onFeedback }: Readonly<Props>) {
+export default function SettingsPanel({ settings, t, uiLanguages, languages, caching, cachedCount, onChange, onClearCache, account, onSignIn, onFeedback, locked }: Readonly<Props>) {
 	const [open, setOpen] = useState(false)
 	// the panel closes and reopens on the tab it was left on
 	const [tab, setTab] = useState<TabId>('see')
@@ -163,6 +165,7 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, cac
 											aria-pressed={settings.clock === opt.value}
 											aria-label={t(opt.key)}
 											title={t(opt.key)}
+											disabled={locked}
 											onClick={() => setClock(opt.value)}
 										>
 											<ClockIcon kind={opt.value}/>
@@ -181,6 +184,7 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, cac
 										type="button"
 										aria-label={t('selectAllLanguages')}
 										title={t('selectAll')}
+										disabled={locked}
 										onClick={() => onChange({ ...settings, hiddenLanguages: [] })}
 									>
 										✅
@@ -189,6 +193,7 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, cac
 										type="button"
 										aria-label={t('deselectAllLanguages')}
 										title={t('deselectAll')}
+										disabled={locked}
 										onClick={() => onChange({ ...settings, hiddenLanguages: languages.map(l => l.code) })}
 									>
 										⬜
@@ -200,6 +205,7 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, cac
 											<input
 												type="checkbox"
 												checked={!settings.hiddenLanguages.includes(l.code)}
+												disabled={locked}
 												onChange={() => toggleLanguage(l.code)}
 											/>
 											{l.display}
@@ -238,7 +244,30 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, cac
 
 					{tab === 'play' && (
 						<div className="settings-tabpanel" role="tabpanel" id="settings-panel-play" aria-labelledby="settings-tab-play">
-							<p className="settings-later">{t('game.later')}</p>
+							<div className="settings-row">
+								<div className="settings-segmented" role="group" aria-label={t('group.roundLength')}>
+									<span className="settings-segmented-icon" aria-hidden="true">🏁</span>
+									{ROUND_LENGTHS.map(n => {
+										// "A round of 20" — spelled out, since a bare number on a
+										// button explains nothing
+										const label = t('roundLength.play').replace('{n}', String(n))
+										return (
+											<button
+												key={`round-${n}`}
+												type="button"
+												className={settings.roundLength === n ? 'segment selected' : 'segment'}
+												aria-pressed={settings.roundLength === n}
+												aria-label={label}
+												title={label}
+												disabled={locked}
+												onClick={() => onChange({ ...settings, roundLength: n })}
+											>
+												{n}
+											</button>
+										)
+									})}
+								</div>
+							</div>
 						</div>
 					)}
 

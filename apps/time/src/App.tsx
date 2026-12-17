@@ -3,18 +3,27 @@ import './App.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 
-import { BAAB, BaabSheet, FeedbackSheet, SADA, postFeedback, useBaab, useBaabSettings, usePageLanguage, useSadaSettings } from '@sawt/game'
+import {
+	BAAB, BaabSheet, FeedbackSheet, GameActions, GameScore, SADA,
+	postFeedback, useBaab, useBaabSettings, useGame, usePageLanguage, useSadaSettings,
+} from '@sawt/game'
 import { useFitText } from '@sawt/ui'
 
 import AnalogClock from './AnalogClock'
+import ClockCard from './ClockCard'
 import ClockIcon from './ClockIcons'
 import DigitalClock from './DigitalClock'
 import SettingsPanel from './SettingsPanel'
 import { ClockTime, DigitalTime, digitalDigits, digits, nowDigital, nowOnFace } from './clock'
-import { ANALOG_CLIPS, DIGITAL_CLIPS, SoundLanguage, allClipUrls, analogClips, clipUrl, digitalClipUrl, digitalClips, digitalWords } from './say'
+import { Card, deal, parseAnalog, parseDigital } from './deal'
+import {
+	ANALOG_CLIPS, DIGITAL_CLIPS, SoundLanguage,
+	allClipUrls, analogClips, clipUrl, digitalClipUrl, digitalClips, digitalWords,
+} from './say'
 import { ensureCached, idbClear, idbCount } from './audioCache'
 import { timeInWords } from './words'
-import { preload, sayClips, stopSaying, unlockAudio } from './speaker'
+import { preload } from './speaker'
+import { useAudio } from './useAudio'
 import { Settings, applyTheme, fromSaved, loadSettings, preferredSound, saveSettings, toSaved } from './settingsStore'
 import { languageName, translator, uiDirection, UI_LANGUAGES } from './i18n'
 
@@ -29,16 +38,16 @@ const LANGUAGE_DEFS: { code: SoundLanguage, display: string, rtl?: boolean }[] =
 ]
 
 /*
- * Time: the analog clock, set by tapping, and said aloud in English or
- * Arabic, chosen in the bar as the other apps choose theirs; the display
- * writes the time out in the same language. The digital clock is a flip
- * clock in 24-hour time, set with + and −, and read aloud in English so far
- * ("sixteen oh five"); in Arabic it is silent and shows its digits. 🕹️ is in
- * the bar, disabled, until there is a game.
+ * Time: two clocks, the analog face set by tapping and the flip clock set
+ * with + and −, said aloud in English or Arabic — chosen in the bar as the
+ * other apps choose theirs — once the hands rest, the display writing the
+ * time out in the same language. The flip clock is read aloud in English so
+ * far; in Arabic it is silent and shows its digits.
  *
- * The time is said once the hands have rested a moment after a tap, so that
- * setting the hour and then the minute says the time once, not twice. A tap
- * stops whatever is being said, and 🔊/🔇 mutes it, as in the other apps.
+ * 🕹️ is the game, the other apps' own: a hand of clock cards of the clock
+ * chosen in ⚙️, 10, 20 or 50 of them, and a time said for the child to find.
+ * The shared useGame runs the round; here a prompt is a row of clips, the
+ * time as said, rather than one sound file.
  */
 function App() {
 	const [settings, setSettings] = useState<Settings>(loadSettings)
@@ -53,8 +62,7 @@ function App() {
 	// the language actually heard: the chosen one, or the first still shown
 	// when it has just been hidden in ⚙️ — none, when all of them are
 	const heard: SoundLanguage | null = LANGUAGES.some(l => l.code === lang) ? lang : (LANGUAGES[0]?.code ?? null)
-	// 🔇, for this visit, as the other apps keep it
-	const [muted, setMuted] = useState(false)
+	const analog = settings.clock === 'analog'
 
 	// the sound cache, as the other apps keep it: what is played is kept, and
 	// ✈️ keeps every clip of the languages shown. `caching` is true while ✈️
@@ -100,6 +108,9 @@ function App() {
 		setCachedCount(0)
 	}
 
+	// 🔊/🔇, a time said now or once the hands rest, and the feedback sounds
+	const audio = useAudio(() => void refreshCacheCount())
+
 	useEffect(() => {
 		applyTheme(settings.theme)
 	}, [settings.theme])
@@ -135,28 +146,15 @@ function App() {
 	 */
 	const [feedbackOpen, setFeedbackOpen] = useState(false)
 
-	const baabSettings = useBaabSettings('time', baab.session, {
-		read: () => toSaved(settings),
-		apply: saved => updateSettings(fromSaved(saved, settings), false),
-	})
-
-	// the time waiting to be said once the hands rest
-	const pending = useRef<ReturnType<typeof setTimeout> | null>(null)
 	// each language's clips, for each clock, are fetched on the first tap that
-	// needs them, not on load: decoding them needs an AudioContext, which only a
-	// gesture starts
+	// needs them, not on load: decoding them needs an AudioContext, which only
+	// a gesture starts
 	const fetched = useRef(new Set<string>())
-
-	const cancelPending = () => {
-		if (pending.current) clearTimeout(pending.current)
-		pending.current = null
-	}
-	useEffect(() => cancelPending, [])
 
 	// a gesture: wake the audio and fetch the language's clips for this clock,
 	// once
 	const touch = (clock: 'analog' | 'digital') => {
-		unlockAudio()
+		audio.unlock()
 		if (!heard || fetched.current.has(`${heard}:${clock}`)) return
 		fetched.current.add(`${heard}:${clock}`)
 		const codes = Object.keys((clock === 'analog' ? ANALOG_CLIPS[heard] : DIGITAL_CLIPS[heard]) ?? {})
@@ -164,47 +162,55 @@ function App() {
 			.then(refreshCacheCount)
 	}
 
-	const hush = () => {
-		cancelPending()
-		stopSaying()
-	}
-
-	// say these clips once the time has rested a moment, unless muted
-	const sayLater = (urls: string[]) => {
-		if (muted || urls.length === 0) return
-		pending.current = setTimeout(() => {
-			pending.current = null
-			// what is said is kept in the cache, so its count may have grown
-			void sayClips(urls).then(refreshCacheCount)
-		}, PAUSE_MS)
-	}
+	// what a time is said with, in the language heard: the clips' urls
+	const analogPrompt = (at: ClockTime) => heard ? analogClips(heard, at).map(code => clipUrl(heard, code)) : []
+	const digitalPrompt = (at: DigitalTime) => heard ? digitalClips(heard, at).map(code => digitalClipUrl(heard, code)) : []
 
 	// a tap on the face: the hands move, and the time is said once they rest
 	const setHands = (next: ClockTime) => {
 		touch('analog')
-		hush()
+		audio.stopSound()
 		setTime(next)
-		if (heard) sayLater(analogClips(heard, next).map(code => clipUrl(heard, code)))
+		audio.schedulePrompt(analogPrompt(next), PAUSE_MS)
 	}
 
 	// a + or − on the flip clock, held or not: said once it rests too
 	const setDigitalTime = (next: DigitalTime) => {
 		touch('digital')
-		hush()
+		audio.stopSound()
 		setDigital(next)
-		if (heard) sayLater(digitalClips(heard, next).map(code => digitalClipUrl(heard, code)))
+		audio.schedulePrompt(digitalPrompt(next), PAUSE_MS)
 	}
 
-	// muting also silences what is being said, and what is waiting to be
-	const toggleMute = () => {
-		if (!muted) hush()
-		setMuted(!muted)
-	}
+	/*
+	 * The game: a hand of cards of the clock chosen in ⚙️, dealt so that half
+	 * of it comes in pairs easy to mistake for each other (see deal.ts), and a
+	 * time said for the child to find. It needs a language the clock is said
+	 * in — the flip clock has no Arabic yet.
+	 */
+	const sayable = heard !== null && (analog || DIGITAL_CLIPS[heard] !== undefined)
+	const promptOf = (code: string) => analog ? analogPrompt(parseAnalog(code)) : digitalPrompt(parseDigital(code))
+	const game = useGame<Card, string[]>({
+		canPlay: sayable,
+		buildBoard: () => deal(settings.clock, settings.roundLength),
+		promptUrl: card => promptOf(card.code),
+		urlsOf: urls => urls,
+		preload: async urls => {
+			await preload(urls)
+			void refreshCacheCount()
+		},
+		audio,
+		// a round is labelled by the language it was said in and the clock it
+		// was read on, e.g. "en analog"
+		mode: `${heard ?? ''} ${settings.clock}`,
+		app: 'time',
+		roundSize: settings.roundLength,
+	})
 
 	// `share` is false for settings that came from baab, which has them
 	const updateSettings = (next: Settings, share = true) => {
 		// a change of clock drops a time still waiting to be said
-		if (next.clock !== settings.clock) hush()
+		if (next.clock !== settings.clock) audio.stopSound()
 
 		// ✈️ keeps only the languages shown: all of them when it is switched on,
 		// and while it is on, a language as soon as it is shown again
@@ -221,14 +227,45 @@ function App() {
 		if (share) baabSettings.save(toSaved(next))
 	}
 
+	/*
+	 * baab's copy of the settings, laid over this page's — or held while a
+	 * round is on: the clock and the languages cannot change under a child
+	 * mid-round, so settings arriving then wait for the round to end, as in
+	 * the other apps.
+	 */
+	const heldFromBaab = useRef<Record<string, unknown> | null>(null)
+	const takeFromBaab = (saved: Record<string, unknown>) => {
+		if (game.roundOn) {
+			heldFromBaab.current = saved
+			return
+		}
+		updateSettings(fromSaved(saved, settings), false)
+	}
+	const baabSettings = useBaabSettings('time', baab.session, {
+		read: () => toSaved(settings),
+		apply: saved => takeFromBaab(saved),
+	})
+	useEffect(() => {
+		if (game.roundOn || heldFromBaab.current === null) return
+		const saved = heldFromBaab.current
+		heldFromBaab.current = null
+		takeFromBaab(saved)
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [game.roundOn])
+
 	const t = translator(settings.uiLanguage)
-	const analog = settings.clock === 'analog'
-	// the display reads the time in words, in the language it is heard in —
+	// in a round the display shows the time asked, so the game can be played
+	// muted; outside one it reads the clock. In words, in the language heard —
 	// in digits when every language is hidden, or for the digital clock in a
 	// language it is not read in yet — shrinking a long one to fit before it
 	// scrolls
-	const words = !heard ? null : analog ? timeInWords(heard, time) : digitalWords(heard, digital)
-	const displayText = words ?? (analog ? digits(time) : digitalDigits(digital))
+	const shownAnalog = game.gameOn && game.target ? parseAnalog(game.target) : time
+	const shownDigital = game.gameOn && game.target ? parseDigital(game.target) : digital
+	const asking = !game.gameOn || game.target !== null
+	const words = !heard || !asking ? null : analog ? timeInWords(heard, shownAnalog) : digitalWords(heard, shownDigital)
+	const displayText = game.preparing
+		? '⏳'
+		: words ?? (!asking ? '' : analog ? digits(shownAnalog) : digitalDigits(shownDigital))
 	const displayRef = useFitText(displayText)
 	const displayDir = words && LANGUAGE_DEFS.find(l => l.code === heard)?.rtl ? 'rtl' : 'ltr'
 	// the sound languages, named in the interface language and sorted by it
@@ -238,36 +275,43 @@ function App() {
 
 	return (
 		<div className="Time">
+			{/* the app bar's four segments sit right-to-left: toolbar, display,
+			    game score, game actions (the last two only in game mode) */}
 			<header className="app-bar">
 				<div className="toolbar">
-					{/* the game's place in the bar, kept for when there is one */}
 					<button
 						type="button"
-						className="game-toggle"
-						aria-label={t('game.later')}
-						title={t('game.later')}
-						disabled
+						className={(game.gameOn ? 'game-toggle on' : 'game-toggle') + (game.preparing ? ' busy' : '')}
+						aria-label={game.gameOn ? t('game.end') : t('game.start')}
+						aria-pressed={game.gameOn}
+						title={game.gameOn ? t('game.end') : (game.canPlay ? t('game.start') : t('game.selectToPlay'))}
+						disabled={(!game.gameOn && !game.canPlay) || game.preparing}
+						onClick={() => {
+							audio.stopSound()
+							if (game.gameOn) game.exitGame()
+							else game.enterGame()
+						}}
 					>
 						🕹️
 					</button>
 					<button
 						type="button"
-						className={muted ? 'mute-toggle on' : 'mute-toggle'}
-						aria-label={muted ? t('mute.unmute') : t('mute.mute')}
-						aria-pressed={muted}
-						title={muted ? t('mute.unmuteTitle') : t('mute.muteTitle')}
-						onClick={toggleMute}
+						className={audio.muted ? 'mute-toggle on' : 'mute-toggle'}
+						aria-label={audio.muted ? t('mute.unmute') : t('mute.mute')}
+						aria-pressed={audio.muted}
+						title={audio.muted ? t('mute.unmuteTitle') : t('mute.muteTitle')}
+						onClick={audio.toggleMute}
 					>
-						{muted ? '🔇' : '🔊'}
+						{audio.muted ? '🔇' : '🔊'}
 					</button>
 					<select
 						className="language-select"
 						title={t('lang.title')}
 						aria-label={t('lang.title')}
 						value={heard ?? ''}
-						disabled={LANGUAGES.length === 0}
+						disabled={LANGUAGES.length === 0 || game.roundOn}
 						onChange={(e) => {
-							hush()
+							audio.stopSound()
 							setLang(e.target.value as SoundLanguage)
 						}}
 					>
@@ -282,6 +326,7 @@ function App() {
 						languages={localized(LANGUAGE_DEFS)}
 						caching={caching}
 						cachedCount={cachedCount}
+						locked={game.roundOn}
 						onChange={next => updateSettings(next)}
 						onClearCache={() => void clearSoundCache()}
 						account={signIn ? baab : undefined}
@@ -292,12 +337,65 @@ function App() {
 				<div className="display">
 					<h1 className="display-text" ref={displayRef} dir={displayDir}>{displayText}</h1>
 				</div>
+				{game.gameOn && (
+					<GameScore
+						t={t}
+						played={game.solved.length}
+						total={game.board.length}
+						mistakes={game.mistakes}
+						giveUps={game.giveUps}
+						ms={game.elapsedMs}
+					/>
+				)}
+				{game.gameOn && (
+					<GameActions
+						t={t}
+						roundActive={game.target !== null}
+						muted={audio.muted}
+						preparing={game.preparing}
+						onReplay={game.replay}
+						onGiveUp={game.giveUp}
+						onSweep={game.sweepSolved}
+						sweepReady={game.solved.length > 0}
+						onStart={game.startRound}
+						onStop={game.stopRound}
+					/>
+				)}
 			</header>
-			<main className="clock-stage">
-				{analog
-					? <AnalogClock time={time} onChange={setHands} t={t}/>
-					: <DigitalClock time={digital} onChange={setDigitalTime} t={t}/>}
-			</main>
+			{game.gameOn ? (
+				<main className="card-board">
+					{game.board.map(card => {
+						const givenUp = game.gaveUpCodes.includes(card.code)
+						const solved = game.solved.includes(card.code) && !givenUp
+						const wrong = game.wrongGuesses.includes(card.code)
+						return (
+							<button
+								key={`card-${card.code}`}
+								type="button"
+								className={'clock-card' + (wrong ? ' wrong' : '')}
+								disabled={solved || givenUp || wrong}
+								onClick={() => game.guess(card.code)}
+							>
+								<ClockCard kind={settings.clock} code={card.code}/>
+								{solved && <span className="card-mark">👍</span>}
+								{givenUp && <span className="card-mark">🤷‍♂️</span>}
+								{wrong && <span className="card-mark">👎</span>}
+							</button>
+						)
+					})}
+				</main>
+			) : (
+				<main className="clock-stage">
+					{analog
+						? <AnalogClock time={time} onChange={setHands} t={t}/>
+						: <DigitalClock time={digital} onChange={setDigitalTime} t={t}/>}
+				</main>
+			)}
+			{game.feedback && (
+				<div key={game.feedback.id} className="game-feedback" aria-hidden="true">
+					{game.feedback.emoji}
+				</div>
+			)}
 			{feedbackOpen && (
 				<FeedbackSheet
 					t={t}

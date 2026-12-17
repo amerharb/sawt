@@ -82,16 +82,54 @@ button:active {
 	border-radius: 6px;
 }
 
+/* the game toggle while a game is on, and while its sounds download */
+.game-toggle.on {
+	transform: scale(0.95);
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+	background-color: var(--active-bg);
+}
+
+.mute-toggle.on {
+	transform: scale(0.95);
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+	background-color: var(--active-bg);
+}
+
 .game-toggle:disabled {
 	opacity: 0.4;
 	cursor: not-allowed;
 }
 
-/* 🔇 looks pressed while muted */
-.mute-toggle.on {
-	transform: scale(0.95);
-	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
-	background-color: var(--active-bg);
+/* pulse while pre-loading the game's sounds */
+@media (prefers-reduced-motion: no-preference) {
+	.game-toggle.busy {
+		animation: flight-mode-pulse 1s ease-in-out infinite;
+	}
+}
+
+/* thumbs up/down that flashes once over the board after a guess */
+.game-feedback {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 30vmin;
+	pointer-events: none;
+	z-index: 1200;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.game-feedback {
+		animation: game-feedback-flash 0.7s ease-out forwards;
+	}
+}
+
+@keyframes game-feedback-flash {
+	0% { opacity: 0; transform: scale(0.6); }
+	25% { opacity: 1; transform: scale(1); }
+	70% { opacity: 1; transform: scale(1); }
+	100% { opacity: 0; transform: scale(1.1); }
 }
 
 /*
@@ -114,6 +152,17 @@ button:active {
 	background-color: var(--bg);
 	border-bottom: 1px solid var(--border);
 }
+
+/*
+ * Wide bar: the round actions sit beside the toolbar, so the two things
+ * pressed during a round — 🕹️ and 🤷‍♂️/⏹️/▶️ — are next to each other. Right to
+ * left that reads toolbar, actions, display, score; the stacked layout below
+ * resets it, keeping DOM order top to bottom.
+ */
+.toolbar { order: 1; }
+.game-actions { order: 2; }
+.display { order: 3; }
+.game-score { order: 4; }
 
 /* the controls */
 .toolbar {
@@ -148,6 +197,14 @@ button:active {
 		gap: 8px;
 	}
 
+	/* stacked: DOM order top to bottom, so the actions stay nearest the board */
+	.toolbar,
+	.display,
+	.game-score,
+	.game-actions {
+		order: 0;
+	}
+
 	/* stacked: the display takes the full row */
 	.display {
 		flex: none;
@@ -165,6 +222,61 @@ button:active {
 @keyframes display-overflow-scroll {
 	from { transform: translateX(0); }
 	to { transform: translateX(min(0px, calc(100cqw - 100%))); }
+}
+
+/* the round's score and its actions, in game mode */
+.game-score {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: clamp(6px, 1.5vw, 16px);
+	font-size: clamp(0.95rem, 3vw, 1.25rem);
+	font-weight: bold;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* segment 4: round actions (🤷‍♂️ give up, ✋ stop, 🔄 restart) */
+.game-actions {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.game-actions button {
+	font-size: 20px;
+	line-height: 1;
+	padding: 8px 12px;
+	margin: 0;
+	border-radius: 10px;
+}
+
+.game-actions button:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+/* smooth unfold when the game segments appear (modern CSS entry transition;
+   browsers without @starting-style / interpolate-size just show them instantly) */
+:root {
+	interpolate-size: allow-keywords;
+}
+
+.game-score,
+.game-actions {
+	height: auto;
+	overflow: hidden;
+	transition: opacity 0.3s ease, transform 0.3s ease, height 0.3s ease;
+}
+
+@starting-style {
+	.game-score,
+	.game-actions {
+		opacity: 0;
+		transform: translateY(-8px);
+		height: 0;
+	}
 }
 
 .language-select {
@@ -315,6 +427,13 @@ button:active {
 	display: flex;
 	gap: 6px;
 	align-items: center;
+}
+
+/* small leading indicator (the round length's 🏁) inside a segmented row */
+.settings-segmented-icon {
+	font-size: 20px;
+	line-height: 1;
+	flex: none;
 }
 
 /* the interface-language row: the dropdown fills it */

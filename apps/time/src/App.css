@@ -360,3 +360,146 @@
 		display: none;
 	}
 }
+
+/*
+ * The game's board: a hand of clock cards in a wrapping grid, each a button
+ * with a clock too small to set. A card solved, given up or wrongly tapped
+ * wears its mark at the top corner, as the other apps' cards do.
+ */
+.card-board {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(clamp(104px, 22vw, 150px), 1fr));
+	gap: clamp(8px, 1.5vw, 14px);
+	padding: 16px;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+.clock-card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1;
+	margin: 0;
+	padding: 8px;
+	border-radius: 14px;
+	font-size: 16px;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.clock-card:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.clock-card.wrong:disabled {
+	opacity: 0.6;
+}
+
+.card-mark {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	font-size: 22px;
+	line-height: 1;
+	pointer-events: none;
+}
+
+/* the analog card: the big face's colours, without its minute numbers */
+.card-analog {
+	width: 100%;
+	height: auto;
+	max-width: 100%;
+}
+
+.card-analog .card-face {
+	fill: var(--clock-face);
+	stroke: var(--fg);
+	stroke-width: 2.2;
+}
+
+.card-analog .card-tick {
+	stroke: var(--muted);
+	stroke-width: 0.8;
+}
+
+.card-analog .card-tick.five {
+	stroke: var(--fg);
+	stroke-width: 1.6;
+}
+
+.card-analog .card-number {
+	fill: var(--fg);
+	font-size: 10.5px;
+	font-weight: 700;
+	text-anchor: middle;
+	dominant-baseline: central;
+	font-variant-numeric: tabular-nums;
+}
+
+.card-analog .card-hand {
+	stroke-linecap: round;
+}
+
+.card-analog .card-hand.hour {
+	stroke: var(--hour);
+	stroke-width: 5;
+}
+
+.card-analog .card-hand.minute {
+	stroke: var(--minute);
+	stroke-width: 3;
+}
+
+.card-analog .card-pin {
+	fill: var(--fg);
+}
+
+/* the digital card: the flip clock's two cards at rest */
+.card-digital {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6%;
+	width: 100%;
+	container-type: inline-size;
+}
+
+.card-flip {
+	position: relative;
+	flex: 1;
+	aspect-ratio: 1 / 1.15;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+	background: linear-gradient(var(--card-top) 50%, var(--card-bottom) 50%);
+	color: var(--card-digit);
+	font-size: 30cqw;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+	box-shadow: 0 3px 8px var(--card-shadow);
+}
+
+/* the hinge across the middle */
+.card-flip::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(50% - 1px);
+	height: 2px;
+	background: var(--card-hinge);
+}
+
+.card-colon {
+	flex: none;
+	width: 4px;
+	height: 18px;
+	background:
+		radial-gradient(circle, var(--muted) 2px, transparent 2.5px) center top / 4px 4px no-repeat,
+		radial-gradient(circle, var(--muted) 2px, transparent 2.5px) center bottom / 4px 4px no-repeat;
+}

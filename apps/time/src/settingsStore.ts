@@ -23,6 +23,10 @@ export type Settings = {
 	// clocks, and a language shown later is kept as soon as it is — as in the
 	// other apps
 	flightMode: boolean,
+	// how many cards a round deals and asks: 10, 20 or 50. Never the whole
+	// board, as Flag and Map offer, because Time has no board to run out of —
+	// a clock has 144 times on its face and the flip clock 1,440
+	roundLength: number,
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -31,16 +35,20 @@ export const DEFAULT_SETTINGS: Settings = {
 	clock: 'analog',
 	hiddenLanguages: [],
 	flightMode: false,
+	roundLength: 20,
 }
 
 const STORAGE_KEY = 'time:settings'
+
+// the round lengths ⚙️'s 🕹️ offers
+export const ROUND_LENGTHS: readonly number[] = [10, 20, 50]
 
 /*
  * What a signed-in player's account keeps for Time (see useBaabSettings in
  * @sawt/game): everything but ✈️, which is about the sounds this device has
  * downloaded, not about the player — as Face keeps its own.
  */
-const SYNCED = ['theme', 'uiLanguage', 'clock', 'hiddenLanguages'] as const
+const SYNCED = ['theme', 'uiLanguage', 'clock', 'hiddenLanguages', 'roundLength'] as const
 export type SyncedKey = typeof SYNCED[number]
 
 // the settings as baab keeps them
@@ -62,6 +70,7 @@ export function fromSaved(saved: Record<string, unknown>, current: Settings): Se
 	if (Array.isArray(saved.hiddenLanguages)) {
 		next.hiddenLanguages = SOUND_LANGUAGES.filter(code => (saved.hiddenLanguages as unknown[]).includes(code))
 	}
+	if (ROUND_LENGTHS.includes(saved.roundLength as number)) next.roundLength = saved.roundLength as number
 	return next
 }
 
@@ -106,6 +115,9 @@ export function loadSettings(): Settings {
 					? SOUND_LANGUAGES.filter(code => (saved.hiddenLanguages as unknown[]).includes(code))
 					: DEFAULT_SETTINGS.hiddenLanguages,
 				flightMode: saved.flightMode === true,
+				roundLength: ROUND_LENGTHS.includes(saved.roundLength as number)
+					? saved.roundLength as number
+					: DEFAULT_SETTINGS.roundLength,
 			}
 		}
 	} catch {
