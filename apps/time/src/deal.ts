@@ -9,6 +9,10 @@
  * one of them by a step (4:15 and 4:20, 4:15 and 5:15); digital pairs are a
  * minute or an hour apart, or twelve hours (04:15 and 16:15), which is the
  * 24-hour clock's own trap.
+ *
+ * The hand is laid out in time order, not shuffled — as Number keeps its
+ * numbers and Week its days, the order being part of what is learnt: the
+ * face's from 12 round to 11, the flip clock's from 00:00 to 23:59.
  */
 import { ClockTime, DigitalTime, MINUTE_STEP, twoDigits } from './clock'
 import type { ClockKind } from './settingsStore'
@@ -66,9 +70,20 @@ export function neighbours(kind: ClockKind, code: string): string[] {
 	].map(digitalCode).filter(c => c !== code)
 }
 
+// where a time falls in the order the hand is laid out in: minutes from
+// 12:00 on the face, from midnight on the flip clock
+export function minuteOfDay(kind: ClockKind, code: string): number {
+	if (kind === 'analog') {
+		const { hour, minute } = parseAnalog(code)
+		return (hour % 12) * 60 + minute
+	}
+	const { hours, minutes } = parseDigital(code)
+	return hours * 60 + minutes
+}
+
 /*
- * A hand of `size` different times, shuffled: a time at random, then one of
- * its neighbours beside it, and so on until the hand is full.
+ * A hand of `size` different times, in time order: a time at random, then
+ * one of its neighbours beside it, and so on until the hand is full.
  */
 export function deal(kind: ClockKind, size: number, random: () => number = Math.random): Card[] {
 	const hand = new Set<string>()
@@ -80,10 +95,7 @@ export function deal(kind: ClockKind, size: number, random: () => number = Math.
 		const near = neighbours(kind, time).filter(c => !hand.has(c))
 		if (near.length > 0) hand.add(pick(near, random))
 	}
-	const codes = [...hand]
-	for (let i = codes.length - 1; i > 0; i--) {
-		const j = Math.floor(random() * (i + 1));
-		[codes[i], codes[j]] = [codes[j], codes[i]]
-	}
-	return codes.map(code => ({ code }))
+	return [...hand]
+		.sort((a, b) => minuteOfDay(kind, a) - minuteOfDay(kind, b))
+		.map(code => ({ code }))
 }

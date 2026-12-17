@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deal, neighbours, parseAnalog, parseDigital } from './deal'
+import { deal, minuteOfDay, neighbours, parseAnalog, parseDigital } from './deal'
 
 // a fixed sequence, so a failing hand can be dealt again
 function seeded(seed: number) {
@@ -26,6 +26,12 @@ describe('the analog hand', () => {
 		})
 	}
 
+	it('lays the hand out in time order, from 12 round to 11', () => {
+		const order = deal('analog', 50, seeded(7)).map(c => minuteOfDay('analog', c.code))
+		expect(order).toEqual([...order].sort((a, b) => a - b))
+		expect(minuteOfDay('analog', '12:30')).toBeLessThan(minuteOfDay('analog', '1:00'))
+	})
+
 	it('pairs a time with the ones it is mistaken for', () => {
 		// the hands swapped, a step either side, an hour either side
 		expect(neighbours('analog', '4:15').sort()).toEqual(['3:15', '3:20', '4:10', '4:20', '5:15'].sort())
@@ -50,6 +56,11 @@ describe('the digital hand', () => {
 			}
 		})
 	}
+
+	it('lays the hand out in time order, from midnight', () => {
+		const codes = deal('digital', 50, seeded(9)).map(c => c.code)
+		expect(codes).toEqual([...codes].sort())
+	})
 
 	it('pairs a time with the ones it is mistaken for', () => {
 		expect(neighbours('digital', '04:15').sort()).toEqual(['03:15', '04:14', '04:16', '05:15', '16:15'].sort())

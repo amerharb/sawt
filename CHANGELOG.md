@@ -356,16 +356,18 @@ In this version so far:
   · **Time's game: clock cards** — 🕹️, the shared game the other apps play: a
     hand of cards of the clock chosen in ⚙️ — faces without their minute
     numbers, or the flip clock's cards at rest — and a time said, in the
-    language heard, for the child to tap. ⚙️'s 🕹️ sets a round to 10, 20 or 50
-    cards, never the whole board, since a clock has none to run out of. Half of
-    each hand comes in pairs easy to mistake for each other (deal.ts): the hands
-    swapped, a step or an hour off, and on the flip clock twelve hours off. A
-    prompt is a row of clips, so `useAudio` gives the game the controls it
-    expects over Time's Web Audio player, with the other apps' feedback sounds.
-    The clock, the languages and the round length lock while a round is on, and
-    baab's settings wait for it to end. Rounds go to sada as `time`, labelled by
-    language and clock ("en analog"). Setting the hands to a time said, with ✅,
-    is the next way to play
+    language heard, for the child to tap. The hand is laid out in time order,
+    not shuffled, as Number keeps its numbers and Week its days — no app has a
+    setting for a game's order. ⚙️'s 🕹️ sets a round to 10, 20 or 50 cards, 10
+    to start, never the whole board, since a clock has none to run out of. Half
+    of each hand comes in pairs easy to mistake for each other (deal.ts): the
+    hands swapped, a step or an hour off, and on the flip clock twelve hours
+    off. A prompt is a row of clips, so `useAudio` gives the game the controls
+    it expects over Time's Web Audio player, with the other apps' feedback
+    sounds. The clock, the languages and the round length lock while a round is
+    on, and baab's settings wait for it to end. Rounds go to sada as `time`,
+    labelled by language and clock ("en analog"). Setting the hands to a time
+    said, with ✅, is the next way to play
 -->
 
 

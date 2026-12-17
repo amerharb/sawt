@@ -43,16 +43,17 @@ Two clocks, each said aloud, and a game:
 - **It is said once the hands rest**, a moment after the last tap, so
   setting the hour and then the minute says the time once. A tap stops what
   is being said, and 🔊/🔇 in the bar mutes it, as in the other apps.
-- **The game, 🕹️**, is the other apps' own: a hand of clock cards of the
-  clock chosen in ⚙️ — faces without their minute numbers, or the flip
-  clock's cards at rest — and a time said for the child to find. ⚙️'s 🕹️ sets
-  a round to 10, 20 or 50 cards; never the whole board, since a clock has no
-  board to run out of. Half of each hand comes in pairs easy to mistake for
-  each other: on the face, the hands swapped (4:15 and 3:20), a step off
-  (4:20) or an hour off (5:15); on the flip clock a minute or an hour off, or
-  twelve hours (04:15 and 16:15). The bar shows the time asked, so it can be
-  played muted, and the round goes to sada as the other apps' do. Setting the
-  hands to a time said, with ✅ to check, is the next way to play.
+- **The game, 🕹️**, is the other apps' own: a hand of clock cards of the clock
+  chosen in ⚙️ — faces without their minute numbers, or the flip clock's cards
+  at rest — and a time said for the child to find. The hand is laid out in
+  time order, as Number keeps its numbers and Week its days. ⚙️'s 🕹️ sets a
+  round to 10, 20 or 50 cards, 10 to start; never the whole board, since a
+  clock has no board to run out of. Half of each hand comes in pairs easy to
+  mistake for each other: on the face, the hands swapped (4:15 and 3:20), a
+  step off (4:20) or an hour off (5:15); on the flip clock a minute or an hour
+  off, or twelve hours (04:15 and 16:15). The bar shows the time asked, so it
+  can be played muted, and the round goes to sada as the other apps' do.
+  Setting the hands to a time said, with ✅ to check, is the next way to play.
 
 The display at the top writes the time out in words, in the language it is
 said in — "quarter to eleven", "الحادية عشرة إلا ربعًا" — as the other apps

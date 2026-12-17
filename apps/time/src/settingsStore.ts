@@ -35,7 +35,8 @@ export const DEFAULT_SETTINGS: Settings = {
 	clock: 'analog',
 	hiddenLanguages: [],
 	flightMode: false,
-	roundLength: 20,
+	// the shortest round to start with
+	roundLength: 10,
 }
 
 const STORAGE_KEY = 'time:settings'
