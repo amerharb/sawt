@@ -13,8 +13,8 @@
   "clock.hour": "الساعة {n}",
   "clock.minute": "الدقيقة {n}",
   "game.later": "اللعبة قادمة لاحقًا",
-  "group.speak": "متى يُقال الوقت",
-  "speak.pause": "قل الوقت عندما تتوقف العقارب",
-  "speak.press": "قل الوقت فقط عند الضغط على 🔊",
-  "say.now": "قل الوقت"
+  "mute.mute": "كتم",
+  "mute.unmute": "إلغاء الكتم",
+  "mute.muteTitle": "كتم جميع الأصوات",
+  "mute.unmuteTitle": "إلغاء كتم الأصوات"
 }

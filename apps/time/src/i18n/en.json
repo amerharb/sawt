@@ -13,8 +13,8 @@
   "clock.hour": "Hour {n}",
   "clock.minute": "Minute {n}",
   "game.later": "The game comes later",
-  "group.speak": "When to say the time",
-  "speak.pause": "Say the time when the hands stop",
-  "speak.press": "Say the time only when 🔊 is pressed",
-  "say.now": "Say the time"
+  "mute.mute": "Mute",
+  "mute.unmute": "Unmute",
+  "mute.muteTitle": "Mute all sounds",
+  "mute.unmuteTitle": "Unmute sounds"
 }

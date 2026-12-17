@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "@sawt/game": "*",
+    "@sawt/ui": "*",
     "@vercel/analytics": "^2.0.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"

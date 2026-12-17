@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 
 import { usePageLanguage } from '@sawt/game'
+import { useFitText } from '@sawt/ui'
 
 import AnalogClock from './AnalogClock'
 import SettingsPanel from './SettingsPanel'
 import { CLOCK_OPTIONS } from './clockOptions'
-import { ClockTime, digits, nowOnFace } from './clock'
+import { ClockTime, nowOnFace } from './clock'
 import { ANALOG_CLIPS, SoundLanguage, analogClips, clipUrl } from './say'
+import { timeInWords } from './words'
 import { preload, sayClips, stopSaying, unlockAudio } from './speaker'
 import { Settings, applyTheme, loadSettings, saveSettings } from './settingsStore'
 import { translator, uiDirection, UI_LANGUAGES } from './i18n'
@@ -23,9 +25,9 @@ const PAUSE_MS = 900
  * 🕹️ is in the bar, disabled, until there is a game; Arabic is the next
  * language to say the time in.
  *
- * When the time is said is a setting while both ways are tried out: once the
- * hands have rested a moment after a tap, or only when 🔊 is pressed. 🔊 says
- * it either way, and a tap stops whatever is being said.
+ * The time is said once the hands have rested a moment after a tap, so that
+ * setting the hour and then the minute says the time once, not twice. A tap
+ * stops whatever is being said, and 🔊/🔇 mutes it, as in the other apps.
  */
 function App() {
 	const [settings, setSettings] = useState<Settings>(loadSettings)
@@ -33,7 +35,8 @@ function App() {
 	const [time, setTime] = useState<ClockTime>(() => nowOnFace())
 	// the one language the time is said in so far
 	const lang: SoundLanguage = 'en'
-	const [speaking, setSpeaking] = useState(false)
+	// 🔇, for this visit, as the other apps keep it
+	const [muted, setMuted] = useState(false)
 
 	useEffect(() => {
 		applyTheme(settings.theme)
@@ -42,10 +45,8 @@ function App() {
 	// <html lang> follows the interface language (see usePageLanguage)
 	usePageLanguage(settings.uiLanguage)
 
-	// the time waiting to be said once the hands rest, and a count that tells
-	// a saying it was overtaken, so only the latest one clears 🔊
+	// the time waiting to be said once the hands rest
 	const pending = useRef<ReturnType<typeof setTimeout> | null>(null)
-	const turn = useRef(0)
 	// the clips are fetched on the first tap, not on load: decoding them needs
 	// an AudioContext, which browsers only let a gesture start
 	const fetched = useRef(false)
@@ -66,17 +67,7 @@ function App() {
 
 	const hush = () => {
 		cancelPending()
-		turn.current++
 		stopSaying()
-		setSpeaking(false)
-	}
-
-	const say = async (at: ClockTime) => {
-		hush()
-		const mine = turn.current
-		setSpeaking(true)
-		await sayClips(analogClips(lang, at).map(code => clipUrl(lang, code)))
-		if (mine === turn.current) setSpeaking(false)
 	}
 
 	// a tap on the face: the hands move, and the time is said once they rest
@@ -84,20 +75,33 @@ function App() {
 		touch()
 		hush()
 		setTime(next)
-		if (settings.speak === 'pause') {
-			pending.current = setTimeout(() => void say(next), PAUSE_MS)
+		if (!muted) {
+			pending.current = setTimeout(() => {
+				pending.current = null
+				void sayClips(analogClips(lang, next).map(code => clipUrl(lang, code)))
+			}, PAUSE_MS)
 		}
 	}
 
+	// muting also silences what is being said, and what is waiting to be
+	const toggleMute = () => {
+		if (!muted) hush()
+		setMuted(!muted)
+	}
+
 	const updateSettings = (next: Settings) => {
-		// a change of clock or of when to speak drops a time still waiting
-		if (next.clock !== settings.clock || next.speak !== settings.speak) hush()
+		// a change of clock drops a time still waiting to be said
+		if (next.clock !== settings.clock) hush()
 		setSettings(next)
 		saveSettings(next)
 	}
 
 	const t = translator(settings.uiLanguage)
 	const analog = settings.clock === 'analog'
+	// the display reads the time in words, in the interface language, shrinking
+	// a long one to fit before it scrolls
+	const displayText = timeInWords(settings.uiLanguage, time)
+	const displayRef = useFitText(displayText)
 	// the bar's switch shows the clock it would change to
 	const other = CLOCK_OPTIONS.find(o => o.value !== settings.clock) ?? CLOCK_OPTIONS[0]
 
@@ -117,17 +121,13 @@ function App() {
 					</button>
 					<button
 						type="button"
-						className={speaking ? 'say-button on' : 'say-button'}
-						aria-label={t('say.now')}
-						title={t('say.now')}
-						// the digital clock is not read aloud yet
-						disabled={!analog}
-						onClick={() => {
-							touch()
-							void say(time)
-						}}
+						className={muted ? 'mute-toggle on' : 'mute-toggle'}
+						aria-label={muted ? t('mute.unmute') : t('mute.mute')}
+						aria-pressed={muted}
+						title={muted ? t('mute.unmuteTitle') : t('mute.muteTitle')}
+						onClick={toggleMute}
 					>
-						🔊
+						{muted ? '🔇' : '🔊'}
 					</button>
 					<button
 						type="button"
@@ -146,7 +146,7 @@ function App() {
 					/>
 				</div>
 				<div className="display">
-					<h1 className="display-text" dir="ltr">{digits(time)}</h1>
+					<h1 className="display-text" ref={displayRef} dir={uiDirection(settings.uiLanguage)}>{displayText}</h1>
 				</div>
 			</header>
 			<main className="clock-stage">

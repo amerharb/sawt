@@ -31,14 +31,17 @@ before anything is built on it:
   holds the clips and the rule for putting them together; each language has
   its own, since Arabic puts the hour first ("الرابعة والنصف"), and Arabic is
   next.
-- **When it is said** is a setting in ⚙️, while both are tried out: once the
-  hands have rested a moment after a tap (⏳), or only when 🔊 is pressed
-  (👆). 🔊 in the bar says it either way.
+- **It is said once the hands rest**, a moment after the last tap, so
+  setting the hour and then the minute says the time once. A tap stops what
+  is being said, and 🔊/🔇 in the bar mutes it, as in the other apps.
 - **No game yet.** 🕹️ holds its place in the bar, disabled. Whether a round
   deals clock faces as cards, as the other apps do, or says a time for the
   child to set the hands to, is still open.
 
-The interface is in English and Arabic. The clock itself never mirrors.
+The interface is in English and Arabic. The display at the top writes the
+time out in words in the interface's language — "quarter to eleven",
+"الحادية عشرة إلا ربعًا" — whichever language it is said in. The clock itself
+never mirrors.
 
 ## Recording
 

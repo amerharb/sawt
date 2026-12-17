@@ -280,9 +280,17 @@ In this version so far:
     at the minute. The twelve o'clock times are recorded whole: an hour said on
     its own falls like the end of a sentence, which sounded wrong at the start
     of "three o'clock". 35 clips. `src/say.ts` holds them and the order they go
-    in, and `tools/regen-audio.py` records them from it. When it is said is a
-    setting while both are tried: once the hands rest after a tap (⏳), or only
-    on 🔊 (👆); 🔊 says it either way
+    in, and `tools/regen-audio.py` records them from it. It is said once the
+    hands rest, a moment after the last tap, and 🔊/🔇 mutes it as in the other
+    apps. Saying it only on a press of 🔊 was tried beside it and dropped
+  · **Time writes the time in words** — the display at the top, which showed
+    digits, now writes the time out in the interface language: "quarter to
+    eleven" in English, the words the clips say, and "الحادية عشرة إلا ربعًا" in
+    Arabic, read as the clock commonly is — the hour as an ordinal, then والربع,
+    والثلث, والنصف, and from twenty to the next hour إلا the minutes. The Arabic
+    wants its reader: the on-the-hour "الساعة الرابعة", and the
+    Levantine-leaning "والنصف إلا خمس دقائق" for 25 past and "والنصف وخمس دقائق"
+    for 35, are choices
 -->
 
 

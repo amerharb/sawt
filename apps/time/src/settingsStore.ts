@@ -10,23 +10,17 @@ export type Theme = 'system' | 'light' | 'dark'
 // which face the clock shows; the digital one is a placeholder for now
 export type ClockKind = 'analog' | 'digital'
 
-// when the time is said: once the hands have rested a moment after a tap,
-// or only when 🔊 is pressed — both are offered while it is being tried out
-export type SpeakWhen = 'pause' | 'press'
-
 export type Settings = {
 	theme: Theme,
 	// the interface language (button titles, settings labels)
 	uiLanguage: UiLanguage,
 	clock: ClockKind,
-	speak: SpeakWhen,
 }
 
 export const DEFAULT_SETTINGS: Settings = {
 	theme: 'system',
 	uiLanguage: 'en',
 	clock: 'analog',
-	speak: 'pause',
 }
 
 const STORAGE_KEY = 'time:settings'
@@ -57,12 +51,16 @@ export function loadSettings(): Settings {
 	try {
 		const raw = localStorage.getItem(STORAGE_KEY)
 		if (raw) {
-			const saved = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } as Settings
-			// a language or clock this build does not know falls back to the default
-			if (!UI_LANGUAGE_CODES.includes(saved.uiLanguage)) saved.uiLanguage = DEFAULT_SETTINGS.uiLanguage
-			if (saved.clock !== 'analog' && saved.clock !== 'digital') saved.clock = DEFAULT_SETTINGS.clock
-			if (saved.speak !== 'pause' && saved.speak !== 'press') saved.speak = DEFAULT_SETTINGS.speak
-			return saved
+			const saved = JSON.parse(raw) as Partial<Record<keyof Settings, unknown>>
+			// only the fields this build knows, each checked: a value it does not
+			// know falls back to the default, and a field it no longer has is dropped
+			return {
+				theme: saved.theme === 'light' || saved.theme === 'dark' ? saved.theme : DEFAULT_SETTINGS.theme,
+				uiLanguage: UI_LANGUAGE_CODES.includes(saved.uiLanguage as string)
+					? saved.uiLanguage as UiLanguage
+					: DEFAULT_SETTINGS.uiLanguage,
+				clock: saved.clock === 'digital' ? 'digital' : DEFAULT_SETTINGS.clock,
+			}
 		}
 	} catch {
 		// localStorage may be unavailable (e.g. private mode); fall back to defaults
