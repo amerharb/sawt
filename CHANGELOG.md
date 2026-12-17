@@ -412,6 +412,20 @@ In this version so far:
     the short way, 12 to 1 a step on and 11 to 9 two back, but half the face
     either way — 1 to 7, 7 to 1, 12 to 6, 6 to 12 — now goes on clockwise, as a
     clock does, where it went back (clock.ts's minuteTurn and shortestTurn)
+  · **Time speaks German, and in German** — a third interface language and a
+    third voice, Katja, the one the other apps' German is in. The face is read
+    as German reads it, the minutes first and around the half hour to the next
+    hour's half: "Viertel nach vier", "fünf vor halb fünf", "halb fünf", "fünf
+    nach halb fünf", "Viertel vor fünf", on the hour "vier Uhr" whole; twenty
+    past and twenty to are "zwanzig nach" and "zwanzig vor", the forms
+    understood everywhere, over the regional "zehn vor halb". The flip clock is
+    the hour with Uhr and the minutes as a number — "sechzehn Uhr fünf", "null
+    Uhr fünfzehn" — and on the hour "sechzehn Uhr" ends the time, so German has
+    its hours twice: `d`, cut out of "… Uhr zwanzig" as English's are out of "…
+    twenty", to lead on, and `u`, whole, to fall. 35 and 107 clips. Of the 164
+    interface strings, 145 are the other apps' German word for word and 18 are
+    Time's own; the bar's words are the clips' words, as English's are. Not
+    reviewed by ear
 -->
 
 

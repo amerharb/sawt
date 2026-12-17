@@ -2,7 +2,7 @@
  * Saying the time aloud, by stitching short recorded clips together rather
  * than recording every time whole.
  *
- * The analog clock in English needs thirty-five clips, and so does Arabic's: the twelve hours, eleven
+ * The analog clock in English needs thirty-five clips, and so do Arabic's and German's: the twelve hours, eleven
  * ways of saying the minutes — "five past" round to "half past", then
  * "twenty-five to" back down to "five to" — and the twelve o'clock times,
  * each recorded whole. A time is one or two of them:
@@ -27,7 +27,7 @@
  */
 import { ClockTime, DigitalTime } from './clock'
 
-export type SoundLanguage = 'en' | 'ar'
+export type SoundLanguage = 'en' | 'ar' | 'de'
 
 // one language's analog clips, by code: the code is the file name, the words
 // are what the recording says
@@ -119,6 +119,54 @@ export const ANALOG_CLIPS: Record<SoundLanguage, Record<string, string>> = {
 		m50: 'إِلَّا عَشْرَ دَقَائِقْ',
 		m55: 'إِلَّا خَمْسَ دَقَائِقْ',
 	},
+	/*
+	 * German counts the minutes first, as English does — "Viertel nach vier" —
+	 * but around the half hour it counts to the next hour's half: 4:30 is
+	 * "halb fünf", half way to five, 4:25 "fünf vor halb fünf" and 4:35 "fünf
+	 * nach halb fünf". So from twenty-five past, the hour said is the next.
+	 * Twenty past and twenty to are "zwanzig nach vier" and "zwanzig vor
+	 * fünf", the forms understood everywhere, where some regions say "zehn vor
+	 * halb fünf"; and a quarter is "Viertel nach" and "Viertel vor", not the
+	 * east's "viertel fünf". On the hour it is "vier Uhr", one clip, and one
+	 * o'clock "ein Uhr" where the hour alone is "eins".
+	 */
+	de: {
+		h1: 'eins',
+		h2: 'zwei',
+		h3: 'drei',
+		h4: 'vier',
+		h5: 'fünf',
+		h6: 'sechs',
+		h7: 'sieben',
+		h8: 'acht',
+		h9: 'neun',
+		h10: 'zehn',
+		h11: 'elf',
+		h12: 'zwölf',
+		oclock1: 'ein Uhr',
+		oclock2: 'zwei Uhr',
+		oclock3: 'drei Uhr',
+		oclock4: 'vier Uhr',
+		oclock5: 'fünf Uhr',
+		oclock6: 'sechs Uhr',
+		oclock7: 'sieben Uhr',
+		oclock8: 'acht Uhr',
+		oclock9: 'neun Uhr',
+		oclock10: 'zehn Uhr',
+		oclock11: 'elf Uhr',
+		oclock12: 'zwölf Uhr',
+		past5: 'fünf nach',
+		past10: 'zehn nach',
+		past15: 'Viertel nach',
+		past20: 'zwanzig nach',
+		half25: 'fünf vor halb',
+		half30: 'halb',
+		half35: 'fünf nach halb',
+		to20: 'zwanzig vor',
+		to15: 'Viertel vor',
+		to10: 'zehn vor',
+		to5: 'fünf vor',
+	},
 }
 
 // the hour after this one, on a twelve-hour face
@@ -135,6 +183,11 @@ export function analogClips(lang: SoundLanguage, time: ClockTime): string[] {
 			if (time.minute === 0) return [`oclock${time.hour}`]
 			if (time.minute <= 35) return [`h${time.hour}`, `m${time.minute}`]
 			return [`h${nextHour(time.hour)}`, `m${time.minute}`]
+		case 'de':
+			if (time.minute === 0) return [`oclock${time.hour}`]
+			if (time.minute <= 20) return [`past${time.minute}`, `h${time.hour}`]
+			if (time.minute <= 35) return [`half${time.minute}`, `h${nextHour(time.hour)}`]
+			return [`to${60 - time.minute}`, `h${nextHour(time.hour)}`]
 	}
 }
 
@@ -172,6 +225,14 @@ export const clipUrl = (lang: SoundLanguage, code: string) => `/sound/lang/${lan
  * asks for: written plainly, Fatima says "al-ʿishrīn", and the mark is the one
  * of five spellings that kept the long u, picked by ear. The bar's words lose
  * it with the other marks.
+ *
+ * German reads it as German does, the hour with "Uhr" and then the minutes
+ * as a number: "sechzehn Uhr fünf", "neun Uhr dreißig", "null Uhr
+ * fünfzehn", one o'clock "ein Uhr". On the hour there are no minutes to say,
+ * so "sechzehn Uhr" ends the time — and an hour that ends a time falls where
+ * one that leads on does not. So German has its hours twice: `d`, recorded
+ * inside "sechzehn Uhr zwanzig" and cut out as English's are, to lead on to
+ * the minutes, and `u`, recorded whole, for the hour itself.
  */
 export const DIGITAL_CLIPS: Partial<Record<SoundLanguage, Record<string, string>>> = {
 	en: {
@@ -346,12 +407,124 @@ export const DIGITAL_CLIPS: Partial<Record<SoundLanguage, Record<string, string>
 		n58: 'وَثَمَانٍ وَخَمْسُونَ دَقِيقَةْ',
 		n59: 'وَتِسْعٌ وَخَمْسُونَ دَقِيقَةْ',
 	},
+	de: {
+		d0: 'null Uhr',
+		d1: 'ein Uhr',
+		d2: 'zwei Uhr',
+		d3: 'drei Uhr',
+		d4: 'vier Uhr',
+		d5: 'fünf Uhr',
+		d6: 'sechs Uhr',
+		d7: 'sieben Uhr',
+		d8: 'acht Uhr',
+		d9: 'neun Uhr',
+		d10: 'zehn Uhr',
+		d11: 'elf Uhr',
+		d12: 'zwölf Uhr',
+		d13: 'dreizehn Uhr',
+		d14: 'vierzehn Uhr',
+		d15: 'fünfzehn Uhr',
+		d16: 'sechzehn Uhr',
+		d17: 'siebzehn Uhr',
+		d18: 'achtzehn Uhr',
+		d19: 'neunzehn Uhr',
+		d20: 'zwanzig Uhr',
+		d21: 'einundzwanzig Uhr',
+		d22: 'zweiundzwanzig Uhr',
+		d23: 'dreiundzwanzig Uhr',
+		u0: 'null Uhr',
+		u1: 'ein Uhr',
+		u2: 'zwei Uhr',
+		u3: 'drei Uhr',
+		u4: 'vier Uhr',
+		u5: 'fünf Uhr',
+		u6: 'sechs Uhr',
+		u7: 'sieben Uhr',
+		u8: 'acht Uhr',
+		u9: 'neun Uhr',
+		u10: 'zehn Uhr',
+		u11: 'elf Uhr',
+		u12: 'zwölf Uhr',
+		u13: 'dreizehn Uhr',
+		u14: 'vierzehn Uhr',
+		u15: 'fünfzehn Uhr',
+		u16: 'sechzehn Uhr',
+		u17: 'siebzehn Uhr',
+		u18: 'achtzehn Uhr',
+		u19: 'neunzehn Uhr',
+		u20: 'zwanzig Uhr',
+		u21: 'einundzwanzig Uhr',
+		u22: 'zweiundzwanzig Uhr',
+		u23: 'dreiundzwanzig Uhr',
+		n1: 'eins',
+		n2: 'zwei',
+		n3: 'drei',
+		n4: 'vier',
+		n5: 'fünf',
+		n6: 'sechs',
+		n7: 'sieben',
+		n8: 'acht',
+		n9: 'neun',
+		n10: 'zehn',
+		n11: 'elf',
+		n12: 'zwölf',
+		n13: 'dreizehn',
+		n14: 'vierzehn',
+		n15: 'fünfzehn',
+		n16: 'sechzehn',
+		n17: 'siebzehn',
+		n18: 'achtzehn',
+		n19: 'neunzehn',
+		n20: 'zwanzig',
+		n21: 'einundzwanzig',
+		n22: 'zweiundzwanzig',
+		n23: 'dreiundzwanzig',
+		n24: 'vierundzwanzig',
+		n25: 'fünfundzwanzig',
+		n26: 'sechsundzwanzig',
+		n27: 'siebenundzwanzig',
+		n28: 'achtundzwanzig',
+		n29: 'neunundzwanzig',
+		n30: 'dreißig',
+		n31: 'einunddreißig',
+		n32: 'zweiunddreißig',
+		n33: 'dreiunddreißig',
+		n34: 'vierunddreißig',
+		n35: 'fünfunddreißig',
+		n36: 'sechsunddreißig',
+		n37: 'siebenunddreißig',
+		n38: 'achtunddreißig',
+		n39: 'neununddreißig',
+		n40: 'vierzig',
+		n41: 'einundvierzig',
+		n42: 'zweiundvierzig',
+		n43: 'dreiundvierzig',
+		n44: 'vierundvierzig',
+		n45: 'fünfundvierzig',
+		n46: 'sechsundvierzig',
+		n47: 'siebenundvierzig',
+		n48: 'achtundvierzig',
+		n49: 'neunundvierzig',
+		n50: 'fünfzig',
+		n51: 'einundfünfzig',
+		n52: 'zweiundfünfzig',
+		n53: 'dreiundfünfzig',
+		n54: 'vierundfünfzig',
+		n55: 'fünfundfünfzig',
+		n56: 'sechsundfünfzig',
+		n57: 'siebenundfünfzig',
+		n58: 'achtundfünfzig',
+		n59: 'neunundfünfzig',
+	},
 }
 
 // the clips a digital time is said with: the hour, then the minutes — or
-// none, in a language the digital clock is not read in yet
+// none, in a language the digital clock is not read in yet. German says no
+// minutes on the hour, and its hour then ends the time (see above)
 export function digitalClips(lang: SoundLanguage, time: DigitalTime): string[] {
-	return DIGITAL_CLIPS[lang] ? [`d${time.hours}`, `n${time.minutes}`] : []
+	if (!DIGITAL_CLIPS[lang]) return []
+	if (lang === 'de' && time.minutes === 0) return [`u${time.hours}`]
+	return [`d${time.hours}`, `n${time.minutes}`]
 }
 
 // the vowel marks the Arabic clips carry to be read right, which the display

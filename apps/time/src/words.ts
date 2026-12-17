@@ -4,8 +4,8 @@
  * other apps show a name in the language it is heard in — the interface
  * language is for the buttons and ⚙️.
  *
- * English is the words the clips say (see say.ts), so what is shown and what
- * is heard cannot differ. Arabic is written here without its vowels, which
+ * English and German are the words the clips say (see say.ts), so what is
+ * shown and what is heard cannot differ. Arabic is written here without its vowels, which
  * the clips carry to be read right: the hour as a feminine ordinal, then the
  * minutes — and from twenty to the hour, the next hour "less" the minutes,
  * as English says "to".
@@ -56,7 +56,8 @@ function arabic(time: ClockTime): string {
 export function timeInWords(lang: SoundLanguage, time: ClockTime): string {
 	switch (lang) {
 		case 'en':
-			return analogWords('en', time)
+		case 'de':
+			return analogWords(lang, time)
 		case 'ar':
 			return arabic(time)
 	}

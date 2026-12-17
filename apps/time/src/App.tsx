@@ -40,6 +40,7 @@ const INVITED_TO = new URLSearchParams(window.location.search).get('room') ?? un
 const LANGUAGE_DEFS: { code: SoundLanguage, display: string, rtl?: boolean }[] = [
 	{ code: 'en', display: 'English' },
 	{ code: 'ar', display: 'عربي', rtl: true },
+	{ code: 'de', display: 'Deutsch' },
 ]
 
 /*

@@ -53,6 +53,7 @@ VOICES = {
 	# Fatima, from the Emirates, as Week's Arabic is: Syria's Amany ends a word
 	# stopped on ف with an /s/
 	'ar': 'ar-AE-FatimaNeural',
+	'de': 'de-DE-KatjaNeural',
 }
 
 # each clock's table in src/say.ts, and the folder its clips are served from
@@ -61,7 +62,7 @@ TABLES = {'analog': 'ANALOG_CLIPS', 'digital': 'DIGITAL_CLIPS'}
 # the word a leading clip is recorded in front of, then cut away. Arabic has
 # none: its hours are written with their case vowel, which is how they are
 # said to lead on, so they are recorded on their own as the analog's are
-CARRIER = {'en': 'twenty'}
+CARRIER = {'en': 'twenty', 'de': 'zwanzig'}
 
 # Leading clips that come out wrong inside the carrier, recorded instead as
 # "<words>," — the comma keeps the voice up as if more followed — and trimmed

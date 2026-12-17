@@ -26,27 +26,35 @@ Two clocks, each said aloud, and a game:
   two cards, the hours and the minutes, each set with a + above and a − below
   — red for the hours and blue for the minutes, as the hands are — that flip
   to their new value the way the real thing does: forward on a +, and on a −
-  the same flip run backwards, as if the card were going back in time.
-  Holding a button keeps it going. Each part wraps on its own, 59 and a
-  minute being 00 with the hour left alone. It keeps its own time, apart from
-  the analog face's. It is read aloud in English in 24-hour time, as
-  everyday speech reads it — "sixteen oh five", "sixteen hundred", "nine
-  thirty", the hour's leading zero dropped — and in Arabic in formal Arabic:
-  "السادسة عشرة وخمس دقائق", "السادسة عشرة تمامًا", "منتصف الليل وخمس عشرة
-  دقيقة", the hour an ordinal and the minutes counted in دقيقة. 84 clips a
-  language, the hour and then the minutes. ⚙️'s 👁️ tab switches between the two clocks, each drawn as a
-  small icon of itself rather than an emoji.
-- **The time is said aloud in English or Arabic**, chosen in the bar as
-  the other apps choose their language, as people read an analog clock:
-  "quarter past six", "الرابعة والربع". It is stitched from short clips
-  rather than recorded whole — the hours and eleven ways of saying the
-  minutes — so that the digital clock, read to the minute, can be said the
-  same way later. The twelve on-the-hour times are each recorded whole, "six
-  o'clock", "السَّاعَةُ السَّادِسَةْ": an hour said on its own falls, as the
-  last word of a sentence does, which is wrong where it leads on. 35 clips a
-  language. `src/say.ts` holds the clips and each language's rule for putting
-  them together: English says the minutes first, Arabic the hour, written
-  with its case vowel — الرَّابِعَةُ — so it is said as the start of a phrase.
+  the same flip run backwards, as if the card were going back in time. Holding
+  a button keeps it going. Each part wraps on its own, 59 and a minute being
+  00 with the hour left alone. It keeps its own time, apart from the analog
+  face's. It is read aloud in English in 24-hour time, as everyday speech
+  reads it — "sixteen oh five", "sixteen hundred", "nine thirty", the hour's
+  leading zero dropped — and in Arabic in formal Arabic: "السادسة عشرة وخمس
+  دقائق", "السادسة عشرة تمامًا", "منتصف الليل وخمس عشرة دقيقة", the hour an
+  ordinal and the minutes counted in دقيقة — and in German as German reads it,
+  the hour with Uhr and then the minutes: "sechzehn Uhr fünf", "neun Uhr
+  dreißig", "null Uhr fünfzehn". The hour and then the minutes, 84 clips for
+  English and for Arabic; German's are 107, its hours twice, as on the hour
+  "sechzehn Uhr" ends the time and must fall where elsewhere it leads on. ⚙️'s
+  👁️ tab switches between the two clocks, each drawn as a small icon of itself
+  rather than an emoji.
+- **The time is said aloud in English, Arabic or German**, chosen in the bar
+  as the other apps choose their language, as people read an analog clock:
+  "quarter past six", "الرابعة والربع", "Viertel nach sechs". It is stitched
+  from short clips rather than recorded whole — the hours and eleven ways of
+  saying the minutes — so that the digital clock, read to the minute, can be
+  said the same way later. The twelve on-the-hour times are each recorded
+  whole, "six o'clock", "السَّاعَةُ السَّادِسَةْ": an hour said on its own
+  falls, as the last word of a sentence does, which is wrong where it leads
+  on. 35 clips a language. `src/say.ts` holds the clips and each language's
+  rule for putting them together: English says the minutes first, Arabic the
+  hour, written with its case vowel — الرَّابِعَةُ — so it is said as the
+  start of a phrase. German says the minutes first too, but counts to the next
+  hour's half: 4:30 is "halb fünf", 4:25 "fünf vor halb fünf", 4:35 "fünf nach
+  halb fünf"; twenty past and twenty to are "zwanzig nach vier" and "zwanzig
+  vor fünf", the forms understood everywhere.
 - **It is said once the hands rest**, a moment after the last tap, so
   setting the hour and then the minute says the time once. A tap stops what
   is being said, and 🔊/🔇 in the bar mutes it, as in the other apps.
@@ -70,11 +78,12 @@ Two clocks, each said aloud, and a game:
   morning; the board is laid out in time order there too.
 
 The display at the top writes the time out in words, in the language it is
-said in — "quarter to eleven", "الحادية عشرة إلا ربعًا" — as the other apps
-show a name in the language it is heard in. The interface, in English and
-Arabic, is for the buttons and ⚙️, whose four tabs are the other apps' own:
-👁️ what you see, 👂 what you hear, and 🕹️ and 👤, which say they are still
-to come. The clock itself never mirrors.
+said in — "quarter to eleven", "الحادية عشرة إلا ربعًا", "Viertel vor elf" —
+as the other apps show a name in the language it is heard in. The interface,
+in English, Arabic and German, is for the buttons and ⚙️, whose four tabs are
+the other apps' own: 👁️ what you see, 👂 what you hear, 🕹️ the round's length
+and the animal to be in 🏟️, and 👤 the account and 💬. The clock itself never
+mirrors.
 
 Signing in is the family's, as in the other apps: 👤 in ⚙️ shows who is
 signed in and opens baab's sheet, and a signed-in player's settings — the
@@ -84,10 +93,10 @@ refuses Time's sign-in as an unknown app.
 
 Sounds are kept on the device as the other apps keep them, in the app's own
 IndexedDB cache: what is said is kept, and ✈️ in 👂 keeps every clip of the
-languages shown, for both clocks — 154 with English and Arabic shown — and a
-language as soon as it is shown again. 🔊 beside it counts what is kept, and
-🗑️ empties it, except while ✈️ is on. Raise the cache's version in
-`src/audioCache.ts` when a clip is re-recorded under the same name.
+languages shown, for both clocks — 380 with all three shown — and a language
+as soon as it is shown again. 🔊 beside it counts what is kept, and 🗑️ empties
+it, except while ✈️ is on. Raise the cache's version in `src/audioCache.ts`
+when a clip is re-recorded under the same name.
 
 ## Recording
 
@@ -121,5 +130,5 @@ opens, its 💬 and the languages chosen — and baab since its 0.7.0.
 ## Credits
 
 The clips are synthesized with Microsoft Edge neural text-to-speech: English
-by Ava and Arabic by Fatima, from the Emirates — the voices the other apps
-speak them in.
+by Ava, Arabic by Fatima, from the Emirates, and German by Katja — the voices
+the other apps speak them in.
