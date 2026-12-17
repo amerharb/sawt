@@ -46,6 +46,11 @@ Deployment pendings, if still open by release time:
     record, so every app's subdomain has its own. Until it answers, Time's tile
     on the landing page stays beta. A merge now starts eleven production builds,
     not ten, and Time's first is at this version's merge
+  · Time's sign-in needs baab 0.7.0 deployed, which adds `time` to `model::APPS`
+    (on baab's `version/0.7.0` branch): until then baab refuses Time's sign-in
+    with `unknown app` and answers its settings with `404`, while every other
+    app signs in as before. So the release needs baab ≥ 0.7.0, where 0.62.0
+    needed 0.5.0
 
 Open questions carried in:
   · the feedback sheet's strings were machine-drafted in eight languages —
@@ -339,6 +344,12 @@ In this version so far:
     empties the cache, but not while ✈️ is on. Until now Time fetched its clips
     afresh each visit and held them only until the page closed; the ✈️ row was
     left out of ⚙️ with the cache, not by choice
+  · **Time signs in** — baab, as in the other apps: 👤 in ⚙️ shows who is signed
+    in and opens the sheet, and a signed-in player's settings — theme, interface
+    language, clock and the languages shown, not ✈️ — are kept by baab under
+    `time` and follow them, the account's copy winning at sign-in. `.env` turns
+    baab on; sada and saha stay off until sada knows Time and there is a game.
+    The 40 `baab.*` strings are Face's, in English and Arabic
 -->
 
 

@@ -55,6 +55,12 @@ Arabic, is for the buttons and ⚙️, whose four tabs are the other apps' own:
 👁️ what you see, 👂 what you hear, and 🕹️ and 👤, which say they are still
 to come. The clock itself never mirrors.
 
+Signing in is the family's, as in the other apps: 👤 in ⚙️ shows who is
+signed in and opens baab's sheet, and a signed-in player's settings — the
+theme, the interface language, the clock and the languages shown, not ✈️ —
+travel with them. It needs baab 0.7.0, which knows Time; an older baab
+refuses Time's sign-in as an unknown app.
+
 Sounds are kept on the device as the other apps keep them, in the app's own
 IndexedDB cache: what is said is kept, and ✈️ in 👂 keeps every clip of the
 languages shown, for both clocks — 154 with English and Arabic shown — and a

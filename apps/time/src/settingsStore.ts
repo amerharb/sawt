@@ -35,6 +35,36 @@ export const DEFAULT_SETTINGS: Settings = {
 
 const STORAGE_KEY = 'time:settings'
 
+/*
+ * What a signed-in player's account keeps for Time (see useBaabSettings in
+ * @sawt/game): everything but ✈️, which is about the sounds this device has
+ * downloaded, not about the player — as Face keeps its own.
+ */
+const SYNCED = ['theme', 'uiLanguage', 'clock', 'hiddenLanguages'] as const
+export type SyncedKey = typeof SYNCED[number]
+
+// the settings as baab keeps them
+export function toSaved(settings: Settings): Record<string, unknown> {
+	return Object.fromEntries(SYNCED.map(key => [key, settings[key]]))
+}
+
+/*
+ * The settings baab handed back, laid over `current`. baab keeps whatever an
+ * app once sent, from whichever build, so every field is checked against what
+ * this build knows, and one that does not fit is passed over rather than
+ * applied.
+ */
+export function fromSaved(saved: Record<string, unknown>, current: Settings): Settings {
+	const next = { ...current }
+	if (saved.theme === 'system' || saved.theme === 'light' || saved.theme === 'dark') next.theme = saved.theme
+	if (UI_LANGUAGE_CODES.includes(saved.uiLanguage as string)) next.uiLanguage = saved.uiLanguage as UiLanguage
+	if (saved.clock === 'analog' || saved.clock === 'digital') next.clock = saved.clock
+	if (Array.isArray(saved.hiddenLanguages)) {
+		next.hiddenLanguages = SOUND_LANGUAGES.filter(code => (saved.hiddenLanguages as unknown[]).includes(code))
+	}
+	return next
+}
+
 const UI_LANGUAGE_CODES: string[] = UI_LANGUAGES.map(l => l.code)
 // every language the time can be said in
 export const SOUND_LANGUAGES = Object.keys(ANALOG_CLIPS) as SoundLanguage[]

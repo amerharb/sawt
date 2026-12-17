@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ClockKind, Settings, Theme } from './settingsStore'
 import ClockIcon from './ClockIcons'
+import { AccountSetting } from '@sawt/game'
+import type { Baab } from '@sawt/game'
 import type { SoundLanguage } from './say'
 
 // structural type so this stays app-agnostic (no import from i18n)
@@ -21,9 +23,8 @@ const THEME_OPTIONS: { value: Theme, icon: string, key: string }[] = [
 
 /*
  * Four tabs, as the other apps have: 👁️ what you see, 👂 what you hear, 🕹️
- * the game, and 👤 you. The game and signing in are not built yet, so their
- * tabs say so — they are here now so the panel is laid out the way it will
- * stay. The version sits under all four, since it belongs to the panel and
+ * the game, and 👤 you — who is signed in. The game is not built yet, so its
+ * tab says so; it is here now so the panel is laid out the way it will stay. The version sits under all four, since it belongs to the panel and
  * not to any one tab.
  */
 const TABS = [
@@ -46,9 +47,13 @@ type Props = {
 	cachedCount: number,
 	onChange: (settings: Settings) => void,
 	onClearCache: () => void,
+	// the session, and the sign-in sheet's opener; both absent while sign-in
+	// is off, and then 👤 says it is still to come
+	account?: Baab,
+	onSignIn?: () => void,
 }
 
-export default function SettingsPanel({ settings, t, uiLanguages, languages, caching, cachedCount, onChange, onClearCache }: Readonly<Props>) {
+export default function SettingsPanel({ settings, t, uiLanguages, languages, caching, cachedCount, onChange, onClearCache, account, onSignIn }: Readonly<Props>) {
 	const [open, setOpen] = useState(false)
 	// the panel closes and reopens on the tab it was left on
 	const [tab, setTab] = useState<TabId>('see')
@@ -236,7 +241,19 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, cac
 
 					{tab === 'me' && (
 						<div className="settings-tabpanel" role="tabpanel" id="settings-panel-me" aria-labelledby="settings-tab-me">
-							<p className="settings-later">{t('account.later')}</p>
+							{/* the sheet is its own view, so the panel gets out of its way */}
+							{account && onSignIn ? (
+								<AccountSetting
+									t={t}
+									baab={account}
+									onOpen={() => {
+										setOpen(false)
+										onSignIn()
+									}}
+								/>
+							) : (
+								<p className="settings-later">{t('account.later')}</p>
+							)}
 						</div>
 					)}
 

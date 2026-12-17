@@ -3,7 +3,7 @@ import './App.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 
-import { usePageLanguage } from '@sawt/game'
+import { BAAB, BaabSheet, useBaab, useBaabSettings, usePageLanguage } from '@sawt/game'
 import { useFitText } from '@sawt/ui'
 
 import AnalogClock from './AnalogClock'
@@ -14,8 +14,8 @@ import { ANALOG_CLIPS, DIGITAL_CLIPS, SoundLanguage, allClipUrls, analogClips, c
 import { ensureCached, idbClear, idbCount } from './audioCache'
 import { timeInWords } from './words'
 import { preload, sayClips, stopSaying, unlockAudio } from './speaker'
-import { Settings, applyTheme, loadSettings, preferredSound, saveSettings } from './settingsStore'
-import { languageName, translator, UI_LANGUAGES } from './i18n'
+import { Settings, applyTheme, fromSaved, loadSettings, preferredSound, saveSettings, toSaved } from './settingsStore'
+import { languageName, translator, uiDirection, UI_LANGUAGES } from './i18n'
 
 // how long the hands must rest after a tap before the time is said
 const PAUSE_MS = 900
@@ -106,6 +106,30 @@ function App() {
 	// <html lang> follows the interface language (see usePageLanguage)
 	usePageLanguage(settings.uiLanguage)
 
+	/*
+	 * baab: the family's one sign-in, as in the other apps. The session is a
+	 * cookie for the whole of sawt.info, so a player signed in on the landing
+	 * page is signed in here too; 👤 in ⚙️ shows who, and opens the sheet. A
+	 * build without VITE_BAAB_ENABLED neither draws the account nor asks baab
+	 * anything.
+	 *
+	 * Signed in, the settings travel with the player: baab keeps Time's beside
+	 * the other apps', the account's copy wins at sign-in, and every change is
+	 * sent a moment later. ✈️ stays on the device it was turned on on.
+	 */
+	const signIn = BAAB.enabled
+	const baab = useBaab('time', signIn)
+	const [baabOpen, setBaabOpen] = useState(false)
+	const baabShown = baabOpen || baab.arrival !== null
+	const closeBaab = () => {
+		setBaabOpen(false)
+		baab.settle()
+	}
+	const baabSettings = useBaabSettings('time', baab.session, {
+		read: () => toSaved(settings),
+		apply: saved => updateSettings(fromSaved(saved, settings), false),
+	})
+
 	// the time waiting to be said once the hands rest
 	const pending = useRef<ReturnType<typeof setTimeout> | null>(null)
 	// each language's clips, for each clock, are fetched on the first tap that
@@ -167,7 +191,8 @@ function App() {
 		setMuted(!muted)
 	}
 
-	const updateSettings = (next: Settings) => {
+	// `share` is false for settings that came from baab, which has them
+	const updateSettings = (next: Settings, share = true) => {
 		// a change of clock drops a time still waiting to be said
 		if (next.clock !== settings.clock) hush()
 
@@ -183,6 +208,7 @@ function App() {
 
 		setSettings(next)
 		saveSettings(next)
+		if (share) baabSettings.save(toSaved(next))
 	}
 
 	const t = translator(settings.uiLanguage)
@@ -246,8 +272,10 @@ function App() {
 						languages={localized(LANGUAGE_DEFS)}
 						caching={caching}
 						cachedCount={cachedCount}
-						onChange={updateSettings}
+						onChange={next => updateSettings(next)}
 						onClearCache={() => void clearSoundCache()}
+						account={signIn ? baab : undefined}
+						onSignIn={signIn ? () => setBaabOpen(true) : undefined}
 					/>
 				</div>
 				<div className="display">
@@ -259,6 +287,9 @@ function App() {
 					? <AnalogClock time={time} onChange={setHands} t={t}/>
 					: <DigitalClock time={digital} onChange={setDigitalTime} t={t}/>}
 			</main>
+			{signIn && baabShown && (
+				<BaabSheet t={t} dir={uiDirection(settings.uiLanguage)} language={settings.uiLanguage} baab={baab} onClose={closeBaab}/>
+			)}
 			<Analytics/>
 		</div>
 	)
