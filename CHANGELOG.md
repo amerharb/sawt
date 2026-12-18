@@ -266,6 +266,24 @@ Open questions carried in:
     back without touching production's numbers
 
 In this version so far:
+  · **Time speaks Swedish, and in Swedish** — a fourth interface language and a
+    fourth voice, Sofie, the one the other apps' Swedish is in. The face is read
+    as Swedish reads it, counting as German does: "kvart över fyra", "fem i halv
+    fem", "halv fem", "fem över halv fem", "kvart i fem", on the hour "klockan
+    fyra" whole; twenty past and twenty to are "tjugo över" and "tjugo i",
+    chosen over "tio i halv" and "tio över halv". The flip clock reads the
+    digits as they stand, the timetable's way — "sexton noll fem", "nio trettio"
+    — and on the hour as speech does, "klockan sexton", the three chosen before
+    recording; 00:00 is "midnatt", as Arabic's 00 hour is منتصف الليل, and 00:15
+    "noll femton". Its hours come twice, as German's do: `d` cut out of "…
+    trettio", whose t gives the cut a silence where "tjugo" opens on a hiss, and
+    `u` whole; "ett" and "tjugoett", which end on the t "trettio" opens with,
+    kept its release in the cut and are recorded as "ett," and "tjugoett,"
+    instead, as English's four and five are. 35 and 107 clips, recorded one by
+    one with retries after Edge began refusing most Swedish requests partway
+    through, while it went on answering English. Of the 165 interface strings,
+    146 are the other apps' Swedish word for word and 18 are Time's own;
+    `language.sv` joins the other three dictionaries
 -->
 
 ## [0.63.0] 2026-12-17

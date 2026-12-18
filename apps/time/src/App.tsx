@@ -41,6 +41,7 @@ const LANGUAGE_DEFS: { code: SoundLanguage, display: string, rtl?: boolean }[] =
 	{ code: 'en', display: 'English' },
 	{ code: 'ar', display: 'عربي', rtl: true },
 	{ code: 'de', display: 'Deutsch' },
+	{ code: 'sv', display: 'Svenska' },
 ]
 
 /*

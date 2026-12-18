@@ -35,26 +35,31 @@ Two clocks, each said aloud, and a game:
   دقائق", "السادسة عشرة تمامًا", "منتصف الليل وخمس عشرة دقيقة", the hour an
   ordinal and the minutes counted in دقيقة — and in German as German reads it,
   the hour with Uhr and then the minutes: "sechzehn Uhr fünf", "neun Uhr
-  dreißig", "null Uhr fünfzehn". The hour and then the minutes, 84 clips for
-  English and for Arabic; German's are 107, its hours twice, as on the hour
-  "sechzehn Uhr" ends the time and must fall where elsewhere it leads on. ⚙️'s
-  👁️ tab switches between the two clocks, each drawn as a small icon of itself
-  rather than an emoji.
-- **The time is said aloud in English, Arabic or German**, chosen in the bar
-  as the other apps choose their language, as people read an analog clock:
-  "quarter past six", "الرابعة والربع", "Viertel nach sechs". It is stitched
-  from short clips rather than recorded whole — the hours and eleven ways of
-  saying the minutes — so that the digital clock, read to the minute, can be
-  said the same way later. The twelve on-the-hour times are each recorded
-  whole, "six o'clock", "السَّاعَةُ السَّادِسَةْ": an hour said on its own
-  falls, as the last word of a sentence does, which is wrong where it leads
-  on. 35 clips a language. `src/say.ts` holds the clips and each language's
-  rule for putting them together: English says the minutes first, Arabic the
-  hour, written with its case vowel — الرَّابِعَةُ — so it is said as the
-  start of a phrase. German says the minutes first too, but counts to the next
-  hour's half: 4:30 is "halb fünf", 4:25 "fünf vor halb fünf", 4:35 "fünf nach
-  halb fünf"; twenty past and twenty to are "zwanzig nach vier" and "zwanzig
-  vor fünf", the forms understood everywhere.
+  dreißig", "null Uhr fünfzehn". In Swedish it reads the digits as they stand,
+  the timetable's way — "sexton noll fem", "nio trettio" — and on the hour as
+  everyday speech does, "klockan sexton", and 00:00 "midnatt". The hour and
+  then the minutes, 84 clips for English and for Arabic; German's and
+  Swedish's are 107, their hours twice, as on the hour "sechzehn Uhr" and
+  "klockan sexton" end the time and must fall where elsewhere the hour leads
+  on. ⚙️'s 👁️ tab switches between the two clocks, each drawn as a small icon
+  of itself rather than an emoji.
+- **The time is said aloud in English, Arabic, German or Swedish**, chosen in
+  the bar as the other apps choose their language, as people read an analog
+  clock: "quarter past six", "الرابعة والربع", "Viertel nach sechs", "kvart
+  över sex". It is stitched from short clips rather than recorded whole — the
+  hours and eleven ways of saying the minutes — so that the digital clock,
+  read to the minute, can be said the same way later. The twelve on-the-hour
+  times are each recorded whole, "six o'clock", "السَّاعَةُ السَّادِسَةْ": an
+  hour said on its own falls, as the last word of a sentence does, which is
+  wrong where it leads on. 35 clips a language. `src/say.ts` holds the clips
+  and each language's rule for putting them together: English says the minutes
+  first, Arabic the hour, written with its case vowel — الرَّابِعَةُ — so it
+  is said as the start of a phrase. German says the minutes first too, but
+  counts to the next hour's half: 4:30 is "halb fünf", 4:25 "fünf vor halb
+  fünf", 4:35 "fünf nach halb fünf"; twenty past and twenty to are "zwanzig
+  nach vier" and "zwanzig vor fünf", the forms understood everywhere. Swedish
+  counts as German does — "halv fem", "fem i halv fem", "tjugo över fyra" over
+  "tio i halv fem" — and says "klockan fyra" on the hour.
 - **It is said once the hands rest**, a moment after the last tap, so
   setting the hour and then the minute says the time once. A tap stops what
   is being said, and 🔊/🔇 in the bar mutes it, as in the other apps.
@@ -78,12 +83,12 @@ Two clocks, each said aloud, and a game:
   morning; the board is laid out in time order there too.
 
 The display at the top writes the time out in words, in the language it is
-said in — "quarter to eleven", "الحادية عشرة إلا ربعًا", "Viertel vor elf" —
-as the other apps show a name in the language it is heard in. The interface,
-in English, Arabic and German, is for the buttons and ⚙️, whose four tabs are
-the other apps' own: 👁️ what you see, 👂 what you hear, 🕹️ the round's length
-and the animal to be in 🏟️, and 👤 the account and 💬. The clock itself never
-mirrors.
+said in — "quarter to eleven", "الحادية عشرة إلا ربعًا", "Viertel vor elf",
+"kvart i elva" — as the other apps show a name in the language it is heard in.
+The interface, in English, Arabic, German and Swedish, is for the buttons and
+⚙️, whose four tabs are the other apps' own: 👁️ what you see, 👂 what you hear,
+🕹️ the round's length and the animal to be in 🏟️, and 👤 the account and 💬. The
+clock itself never mirrors.
 
 Signing in is the family's, as in the other apps: 👤 in ⚙️ shows who is
 signed in and opens baab's sheet, and a signed-in player's settings — the
@@ -93,10 +98,10 @@ refuses Time's sign-in as an unknown app.
 
 Sounds are kept on the device as the other apps keep them, in the app's own
 IndexedDB cache: what is said is kept, and ✈️ in 👂 keeps every clip of the
-languages shown, for both clocks — 380 with all three shown — and a language
-as soon as it is shown again. 🔊 beside it counts what is kept, and 🗑️ empties
-it, except while ✈️ is on. Raise the cache's version in `src/audioCache.ts`
-when a clip is re-recorded under the same name.
+languages shown, for both clocks — 522 with all four shown — and a language as
+soon as it is shown again. 🔊 beside it counts what is kept, and 🗑️ empties it,
+except while ✈️ is on. Raise the cache's version in `src/audioCache.ts` when a
+clip is re-recorded under the same name.
 
 ## Recording
 
@@ -130,5 +135,5 @@ opens, its 💬 and the languages chosen — and baab since its 0.7.0.
 ## Credits
 
 The clips are synthesized with Microsoft Edge neural text-to-speech: English
-by Ava, Arabic by Fatima, from the Emirates, and German by Katja — the voices
-the other apps speak them in.
+by Ava, Arabic by Fatima, from the Emirates, German by Katja and Swedish by
+Sofie — the voices the other apps speak them in.
