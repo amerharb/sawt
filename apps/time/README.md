@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-0.63.0-blue.svg)](https://github.com/amerharb/sawt)
+[![Version](https://img.shields.io/badge/version-0.64.0-blue.svg)](https://github.com/amerharb/sawt)
 # Time
 
 Learning to read a clock. Sister project of [Week](../week),
