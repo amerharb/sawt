@@ -87,8 +87,8 @@ said in — "quarter to eleven", "الحادية عشرة إلا ربعًا", "V
 "kvart i elva" — as the other apps show a name in the language it is heard in.
 The interface, in English, Arabic, German and Swedish, is for the buttons and
 ⚙️, whose four tabs are the other apps' own: 👁️ what you see, 👂 what you hear,
-🕹️ the round's length and the animal to be in 🏟️, and 👤 the account and 💬. The
-clock itself never mirrors.
+🕹️ the round's length and the animal to be in 🏟️, and 👤 the account, 🔗 a link
+to what is on screen, and 💬. The clock itself never mirrors.
 
 Signing in is the family's, as in the other apps: 👤 in ⚙️ shows who is
 signed in and opens baab's sheet, and a signed-in player's settings — the
@@ -102,6 +102,26 @@ languages shown, for both clocks — 522 with all four shown — and a language 
 soon as it is shown again. 🔊 beside it counts what is kept, and 🗑️ empties it,
 except while ✈️ is on. Raise the cache's version in `src/audioCache.ts` when a
 clip is re-recorded under the same name.
+
+## URL parameters
+
+For a shareable link, as in the other apps; 🔗 in ⚙️'s 👤 copies one that
+opens on what is on screen. Every value is checked against what Time has, and
+a parameter with nothing usable left in it is ignored rather than applied.
+What a link chose holds for that visit even against a signed-in player's
+settings from baab, and is saved only once the player changes something.
+
+- `l` — interface language: `en`, `ar`, `de` or `sv`, e.g. `?l=sv`
+- `s` — which languages the time is said in are shown, the **first** one
+  heard, e.g. `?s=sv,en`
+- `t` — theme: `system`, `light` or `dark`; 🔗 leaves `system` out
+- `c` — the clock, `analog` or `digital`: Time's own, which the other apps
+  have no use for; 🔗 always writes it
+- `room` — a courtyard's six digits, the link 🔗 copies inside 🏟️, e.g.
+  `?room=004271`
+
+There is no `i`: Time has no items to hide. `src/link.ts` reads and writes
+them, the first three through `@sawt/url-state` as every app does.
 
 ## Recording
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { COPY_ICON, COPY_TITLE, useCopyLink } from '@sawt/ui'
 import { ClockKind, ROUND_LENGTHS, Settings, Theme } from './settingsStore'
 import ClockIcon from './ClockIcons'
 import { AccountSetting, AvatarSetting } from '@sawt/game'
@@ -55,13 +56,16 @@ type Props = {
 	onFeedback?: () => void,
 	// hears the animal a child picks to be in a courtyard, so baab can keep it
 	onAvatar?: (i: number) => void,
+	// the link 🔗 copies: what is on screen, as an address (see link.ts)
+	shareUrl: () => string,
 	// while a round is on, what would change it — the clock, the languages,
 	// the round length — waits for it to end
 	locked: boolean,
 }
 
-export default function SettingsPanel({ settings, t, uiLanguages, languages, caching, cachedCount, onChange, onClearCache, account, onSignIn, onFeedback, onAvatar, locked }: Readonly<Props>) {
+export default function SettingsPanel({ settings, t, uiLanguages, languages, caching, cachedCount, onChange, onClearCache, account, onSignIn, onFeedback, onAvatar, shareUrl, locked }: Readonly<Props>) {
 	const [open, setOpen] = useState(false)
+	const { status: copyStatus, copy } = useCopyLink()
 	// the panel closes and reopens on the tab it was left on
 	const [tab, setTab] = useState<TabId>('see')
 	const containerRef = useRef<HTMLDivElement | null>(null)
@@ -291,10 +295,21 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, cac
 								<p className="settings-later">{t('account.later')}</p>
 							)}
 
-							{/* a word back to us; a click on it is a click inside the
-							    panel, which the outside-click handler rightly ignores */}
-							{onFeedback && (
-								<div className="settings-send">
+							{/* the two things that leave the app: a link to what is on
+							    screen, and a word back to us. A click on either is a click
+							    *inside* the panel, which the outside-click handler rightly
+							    ignores */}
+							<div className="settings-send">
+								<button
+									type="button"
+									className="settings-copy-link"
+									aria-label={t('share.copy')}
+									title={t(COPY_TITLE[copyStatus])}
+									onClick={() => copy(shareUrl())}
+								>
+									{COPY_ICON[copyStatus]}
+								</button>
+								{onFeedback && (
 									<button
 										type="button"
 										className="settings-feedback"
@@ -307,8 +322,8 @@ export default function SettingsPanel({ settings, t, uiLanguages, languages, cac
 									>
 										💬
 									</button>
-								</div>
-							)}
+								)}
+							</div>
 						</div>
 					)}
 

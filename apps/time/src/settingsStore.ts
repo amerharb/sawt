@@ -61,17 +61,23 @@ export function toSaved(settings: Settings): Record<string, unknown> {
  * The settings baab handed back, laid over `current`. baab keeps whatever an
  * app once sent, from whichever build, so every field is checked against what
  * this build knows, and one that does not fit is passed over rather than
- * applied.
+ * applied. `skip` names fields this page load already chose — a shared
+ * link's clock, say — which baab's copy must not undo.
  */
-export function fromSaved(saved: Record<string, unknown>, current: Settings): Settings {
+export function fromSaved(
+	saved: Record<string, unknown>,
+	current: Settings,
+	skip: ReadonlySet<SyncedKey> = new Set(),
+): Settings {
 	const next = { ...current }
-	if (saved.theme === 'system' || saved.theme === 'light' || saved.theme === 'dark') next.theme = saved.theme
-	if (UI_LANGUAGE_CODES.includes(saved.uiLanguage as string)) next.uiLanguage = saved.uiLanguage as UiLanguage
-	if (saved.clock === 'analog' || saved.clock === 'digital') next.clock = saved.clock
-	if (Array.isArray(saved.hiddenLanguages)) {
+	const take = (key: SyncedKey) => !skip.has(key)
+	if (take('theme') && (saved.theme === 'system' || saved.theme === 'light' || saved.theme === 'dark')) next.theme = saved.theme
+	if (take('uiLanguage') && UI_LANGUAGE_CODES.includes(saved.uiLanguage as string)) next.uiLanguage = saved.uiLanguage as UiLanguage
+	if (take('clock') && (saved.clock === 'analog' || saved.clock === 'digital')) next.clock = saved.clock
+	if (take('hiddenLanguages') && Array.isArray(saved.hiddenLanguages)) {
 		next.hiddenLanguages = SOUND_LANGUAGES.filter(code => (saved.hiddenLanguages as unknown[]).includes(code))
 	}
-	if (ROUND_LENGTHS.includes(saved.roundLength as number)) next.roundLength = saved.roundLength as number
+	if (take('roundLength') && ROUND_LENGTHS.includes(saved.roundLength as number)) next.roundLength = saved.roundLength as number
 	return next
 }
 
