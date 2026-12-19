@@ -2,7 +2,7 @@
  * Saying the time aloud, by stitching short recorded clips together rather
  * than recording every time whole.
  *
- * The analog clock in English needs thirty-five clips, and so do Arabic's and German's: the twelve hours, eleven
+ * The analog clock in English needs thirty-five clips, and so do Arabic's, German's and Swedish's: the twelve hours, eleven
  * ways of saying the minutes — "five past" round to "half past", then
  * "twenty-five to" back down to "five to" — and the twelve o'clock times,
  * each recorded whole. A time is one or two of them:
@@ -27,7 +27,7 @@
  */
 import { ClockTime, DigitalTime } from './clock'
 
-export type SoundLanguage = 'en' | 'ar' | 'de'
+export type SoundLanguage = 'en' | 'ar' | 'de' | 'sv'
 
 // one language's analog clips, by code: the code is the file name, the words
 // are what the recording says
@@ -167,6 +167,51 @@ export const ANALOG_CLIPS: Record<SoundLanguage, Record<string, string>> = {
 		to10: 'zehn vor',
 		to5: 'fünf vor',
 	},
+	/*
+	 * Swedish counts as German does, the minutes first and around the half
+	 * hour to the next hour's half: "kvart över fyra", "fem i halv fem", "halv
+	 * fem" for 4:30, "fem över halv fem", "kvart i fem". Twenty past and twenty
+	 * to are "tjugo över fyra" and "tjugo i fem", chosen over the half hour's
+	 * "tio i halv fem", as German's "zwanzig nach" was. On the hour it is
+	 * "klockan fyra", one clip.
+	 */
+	sv: {
+		h1: 'ett',
+		h2: 'två',
+		h3: 'tre',
+		h4: 'fyra',
+		h5: 'fem',
+		h6: 'sex',
+		h7: 'sju',
+		h8: 'åtta',
+		h9: 'nio',
+		h10: 'tio',
+		h11: 'elva',
+		h12: 'tolv',
+		oclock1: 'klockan ett',
+		oclock2: 'klockan två',
+		oclock3: 'klockan tre',
+		oclock4: 'klockan fyra',
+		oclock5: 'klockan fem',
+		oclock6: 'klockan sex',
+		oclock7: 'klockan sju',
+		oclock8: 'klockan åtta',
+		oclock9: 'klockan nio',
+		oclock10: 'klockan tio',
+		oclock11: 'klockan elva',
+		oclock12: 'klockan tolv',
+		past5: 'fem över',
+		past10: 'tio över',
+		past15: 'kvart över',
+		past20: 'tjugo över',
+		half25: 'fem i halv',
+		half30: 'halv',
+		half35: 'fem över halv',
+		to20: 'tjugo i',
+		to15: 'kvart i',
+		to10: 'tio i',
+		to5: 'fem i',
+	},
 }
 
 // the hour after this one, on a twelve-hour face
@@ -184,6 +229,7 @@ export function analogClips(lang: SoundLanguage, time: ClockTime): string[] {
 			if (time.minute <= 35) return [`h${time.hour}`, `m${time.minute}`]
 			return [`h${nextHour(time.hour)}`, `m${time.minute}`]
 		case 'de':
+		case 'sv':
 			if (time.minute === 0) return [`oclock${time.hour}`]
 			if (time.minute <= 20) return [`past${time.minute}`, `h${time.hour}`]
 			if (time.minute <= 35) return [`half${time.minute}`, `h${nextHour(time.hour)}`]
@@ -233,6 +279,12 @@ export const clipUrl = (lang: SoundLanguage, code: string) => `/sound/lang/${lan
  * one that leads on does not. So German has its hours twice: `d`, recorded
  * inside "sechzehn Uhr zwanzig" and cut out as English's are, to lead on to
  * the minutes, and `u`, recorded whole, for the hour itself.
+ *
+ * Swedish reads the digits as they stand, the timetable's way, the hour's
+ * leading zero dropped: "sexton noll fem", "nio trettio", "sexton tjugo".
+ * On the hour it is everyday speech, "klockan sexton", and the 00 hour's
+ * "midnatt" — so Swedish too has its hours twice, `d` cut out of "sexton
+ * trettio" (a t to cut at, where "tjugo" opens on a hiss) and `u` whole.
  */
 export const DIGITAL_CLIPS: Partial<Record<SoundLanguage, Record<string, string>>> = {
 	en: {
@@ -516,14 +568,124 @@ export const DIGITAL_CLIPS: Partial<Record<SoundLanguage, Record<string, string>
 		n58: 'achtundfünfzig',
 		n59: 'neunundfünfzig',
 	},
+	sv: {
+		d0: 'noll',
+		d1: 'ett',
+		d2: 'två',
+		d3: 'tre',
+		d4: 'fyra',
+		d5: 'fem',
+		d6: 'sex',
+		d7: 'sju',
+		d8: 'åtta',
+		d9: 'nio',
+		d10: 'tio',
+		d11: 'elva',
+		d12: 'tolv',
+		d13: 'tretton',
+		d14: 'fjorton',
+		d15: 'femton',
+		d16: 'sexton',
+		d17: 'sjutton',
+		d18: 'arton',
+		d19: 'nitton',
+		d20: 'tjugo',
+		d21: 'tjugoett',
+		d22: 'tjugotvå',
+		d23: 'tjugotre',
+		u0: 'midnatt',
+		u1: 'klockan ett',
+		u2: 'klockan två',
+		u3: 'klockan tre',
+		u4: 'klockan fyra',
+		u5: 'klockan fem',
+		u6: 'klockan sex',
+		u7: 'klockan sju',
+		u8: 'klockan åtta',
+		u9: 'klockan nio',
+		u10: 'klockan tio',
+		u11: 'klockan elva',
+		u12: 'klockan tolv',
+		u13: 'klockan tretton',
+		u14: 'klockan fjorton',
+		u15: 'klockan femton',
+		u16: 'klockan sexton',
+		u17: 'klockan sjutton',
+		u18: 'klockan arton',
+		u19: 'klockan nitton',
+		u20: 'klockan tjugo',
+		u21: 'klockan tjugoett',
+		u22: 'klockan tjugotvå',
+		u23: 'klockan tjugotre',
+		n1: 'noll ett',
+		n2: 'noll två',
+		n3: 'noll tre',
+		n4: 'noll fyra',
+		n5: 'noll fem',
+		n6: 'noll sex',
+		n7: 'noll sju',
+		n8: 'noll åtta',
+		n9: 'noll nio',
+		n10: 'tio',
+		n11: 'elva',
+		n12: 'tolv',
+		n13: 'tretton',
+		n14: 'fjorton',
+		n15: 'femton',
+		n16: 'sexton',
+		n17: 'sjutton',
+		n18: 'arton',
+		n19: 'nitton',
+		n20: 'tjugo',
+		n21: 'tjugoett',
+		n22: 'tjugotvå',
+		n23: 'tjugotre',
+		n24: 'tjugofyra',
+		n25: 'tjugofem',
+		n26: 'tjugosex',
+		n27: 'tjugosju',
+		n28: 'tjugoåtta',
+		n29: 'tjugonio',
+		n30: 'trettio',
+		n31: 'trettioett',
+		n32: 'trettiotvå',
+		n33: 'trettiotre',
+		n34: 'trettiofyra',
+		n35: 'trettiofem',
+		n36: 'trettiosex',
+		n37: 'trettiosju',
+		n38: 'trettioåtta',
+		n39: 'trettionio',
+		n40: 'fyrtio',
+		n41: 'fyrtioett',
+		n42: 'fyrtiotvå',
+		n43: 'fyrtiotre',
+		n44: 'fyrtiofyra',
+		n45: 'fyrtiofem',
+		n46: 'fyrtiosex',
+		n47: 'fyrtiosju',
+		n48: 'fyrtioåtta',
+		n49: 'fyrtionio',
+		n50: 'femtio',
+		n51: 'femtioett',
+		n52: 'femtiotvå',
+		n53: 'femtiotre',
+		n54: 'femtiofyra',
+		n55: 'femtiofem',
+		n56: 'femtiosex',
+		n57: 'femtiosju',
+		n58: 'femtioåtta',
+		n59: 'femtionio',
+	},
 }
 
 // the clips a digital time is said with: the hour, then the minutes — or
-// none, in a language the digital clock is not read in yet. German says no
-// minutes on the hour, and its hour then ends the time (see above)
+// none, in a language the digital clock is not read in yet. German and
+// Swedish say no minutes on the hour, and the hour then ends the time
+// (see above)
 export function digitalClips(lang: SoundLanguage, time: DigitalTime): string[] {
 	if (!DIGITAL_CLIPS[lang]) return []
-	if (lang === 'de' && time.minutes === 0) return [`u${time.hours}`]
+	if ((lang === 'de' || lang === 'sv') && time.minutes === 0) return [`u${time.hours}`]
 	return [`d${time.hours}`, `n${time.minutes}`]
 }
 

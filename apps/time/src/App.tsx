@@ -17,6 +17,7 @@ import DigitalClock from './DigitalClock'
 import SettingsPanel from './SettingsPanel'
 import { ClockTime, DigitalTime, digitalDigits, digits, nowDigital, nowOnFace } from './clock'
 import { Card, deal, parseAnalog, parseDigital } from './deal'
+import { fromLink, toLink } from './link'
 import { fromRace, inTimeOrder, racePool } from './race'
 import {
 	ANALOG_CLIPS, DIGITAL_CLIPS, SoundLanguage,
@@ -41,6 +42,7 @@ const LANGUAGE_DEFS: { code: SoundLanguage, display: string, rtl?: boolean }[] =
 	{ code: 'en', display: 'English' },
 	{ code: 'ar', display: 'عربي', rtl: true },
 	{ code: 'de', display: 'Deutsch' },
+	{ code: 'sv', display: 'Svenska' },
 ]
 
 /*
@@ -56,14 +58,21 @@ const LANGUAGE_DEFS: { code: SoundLanguage, display: string, rtl?: boolean }[] =
  * courtyard, the same race the other apps run.
  */
 function App() {
-	const [settings, setSettings] = useState<Settings>(loadSettings)
+	/*
+	 * Where the page starts: the saved settings, with a shared link's laid
+	 * over them for this visit — the languages shown and heard, the interface
+	 * language, the theme and the clock (see link.ts). They are not saved
+	 * until the player changes something, as in the other apps.
+	 */
+	const [arrival] = useState(() => fromLink(window.location.search, loadSettings()))
+	const [settings, setSettings] = useState<Settings>(arrival.settings)
 	// the face starts at the time it is now, to the nearest five minutes
 	const [time, setTime] = useState<ClockTime>(() => nowOnFace())
 	// the digital clock keeps its own time, 24-hour and to the minute, which
 	// the analog face's twelve hours and fives could not hold
 	const [digital, setDigital] = useState<DigitalTime>(() => nowDigital())
 	// the language chosen in the bar, starting from the interface's
-	const [lang, setLang] = useState<SoundLanguage>(() => preferredSound(settings))
+	const [lang, setLang] = useState<SoundLanguage>(() => arrival.sound ?? preferredSound(settings))
 	const LANGUAGES = LANGUAGE_DEFS.filter(l => !settings.hiddenLanguages.includes(l.code))
 	// the language actually heard: the chosen one, or the first still shown
 	// when it has just been hidden in ⚙️ — none, when all of them are
@@ -307,6 +316,7 @@ function App() {
 	 * opened or joined, never mid-round, so it needs no waiting.
 	 */
 	const heldFromBaab = useRef<Record<string, unknown> | null>(null)
+	const urlChose = useRef(arrival.chose)
 	const shared = (next: Settings) => ({ ...toSaved(next), avatar: preferredAvatar() })
 	const takeFromBaab = (saved: Record<string, unknown>) => {
 		if (typeof saved.avatar === 'number') setPreferredAvatar(saved.avatar)
@@ -314,7 +324,10 @@ function App() {
 			heldFromBaab.current = saved
 			return
 		}
-		updateSettings(fromSaved(saved, settings), false)
+		// what a shared link chose stands for this visit; after baab's first
+		// word, the player's own settings are theirs again
+		updateSettings(fromSaved(saved, settings, urlChose.current), false)
+		urlChose.current = new Set()
 	}
 	const baabSettings = useBaabSettings('time', baab.session, {
 		read: () => shared(settings),
@@ -447,6 +460,9 @@ function App() {
 						onSignIn={signIn ? () => setBaabOpen(true) : undefined}
 						onFeedback={SADA.enabled ? () => setFeedbackOpen(true) : undefined}
 						onAvatar={() => baabSettings.save(shared(settings))}
+						// 🔗: a link to what is on screen — the languages, with the one
+						// heard first, the interface language, the theme and the clock
+						shareUrl={() => window.location.origin + window.location.pathname + toLink(settings, heard)}
 					/>
 				</div>
 				<div className="display">

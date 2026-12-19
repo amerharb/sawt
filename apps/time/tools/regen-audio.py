@@ -54,6 +54,7 @@ VOICES = {
 	# stopped on ف with an /s/
 	'ar': 'ar-AE-FatimaNeural',
 	'de': 'de-DE-KatjaNeural',
+	'sv': 'sv-SE-SofieNeural',
 }
 
 # each clock's table in src/say.ts, and the folder its clips are served from
@@ -62,14 +63,18 @@ TABLES = {'analog': 'ANALOG_CLIPS', 'digital': 'DIGITAL_CLIPS'}
 # the word a leading clip is recorded in front of, then cut away. Arabic has
 # none: its hours are written with their case vowel, which is how they are
 # said to lead on, so they are recorded on their own as the analog's are
-CARRIER = {'en': 'twenty', 'de': 'zwanzig'}
+# Swedish's is "trettio": its t gives the cut a silence to find, where
+# "tjugo" opens on a hiss that runs into the hour
+CARRIER = {'en': 'twenty', 'de': 'zwanzig', 'sv': 'trettio'}
 
 # Leading clips that come out wrong inside the carrier, recorded instead as
 # "<words>," — the comma keeps the voice up as if more followed — and trimmed
 # of the pause. Edge says "four twenty" and "five twenty" so tightly that the
 # cut clipped "four"'s vowel and caught the t of "twenty" after "five"; the
-# comma takes were picked by ear in December 2026.
-BY_COMMA = {('en', 'd4'), ('en', 'd5')}
+# comma takes were picked by ear in December 2026. Swedish's "ett" and
+# "tjugoett" end on the t that "trettio" opens with, the two run into one
+# closure, so the cut kept the release that belongs to "trettio".
+BY_COMMA = {('en', 'd4'), ('en', 'd5'), ('sv', 'd1'), ('sv', 'd21')}
 
 # the silence left at each end of a clip after trimming, so a word's first
 # consonant and last breath are not clipped off

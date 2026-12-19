@@ -168,3 +168,56 @@ describe('German, digital', () => {
 		expect(used.size).toBe(107)
 	})
 })
+
+describe('Swedish, analog', () => {
+	const say = (hour: number, minute: number) => analogWords('sv', { hour, minute })
+
+	it('counts the minutes first, and to the next hour from twenty-five past', () => {
+		expect(say(4, 0)).toBe('klockan fyra')
+		expect(say(1, 0)).toBe('klockan ett')
+		expect(say(4, 5)).toBe('fem över fyra')
+		expect(say(4, 15)).toBe('kvart över fyra')
+		expect(say(4, 20)).toBe('tjugo över fyra')
+		expect(say(4, 25)).toBe('fem i halv fem')
+		expect(say(4, 30)).toBe('halv fem')
+		expect(say(4, 35)).toBe('fem över halv fem')
+		expect(say(4, 40)).toBe('tjugo i fem')
+		expect(say(4, 45)).toBe('kvart i fem')
+		expect(say(12, 30)).toBe('halv ett')
+		expect(say(12, 55)).toBe('fem i ett')
+	})
+})
+
+describe('Swedish, digital', () => {
+	const say = (hours: number, minutes: number) => digitalWords('sv', { hours, minutes })
+
+	it('reads the digits as they stand, the hour\'s leading zero dropped', () => {
+		expect(say(16, 5)).toBe('sexton noll fem')
+		expect(say(16, 20)).toBe('sexton tjugo')
+		expect(say(9, 30)).toBe('nio trettio')
+		expect(say(0, 15)).toBe('noll femton')
+		expect(say(21, 47)).toBe('tjugoett fyrtiosju')
+		expect(say(23, 59)).toBe('tjugotre femtionio')
+	})
+
+	it('says klockan on the hour, and midnatt for the 00 hour', () => {
+		expect(say(16, 0)).toBe('klockan sexton')
+		expect(say(0, 0)).toBe('midnatt')
+		expect(digitalClips('sv', { hours: 16, minutes: 0 })).toEqual(['u16'])
+		expect(digitalClips('sv', { hours: 16, minutes: 5 })).toEqual(['d16', 'n5'])
+	})
+
+	it('has a clip for every minute of the day, and no clip unused', () => {
+		const used = new Set<string>()
+		for (let hours = 0; hours < 24; hours++) {
+			for (let minutes = 0; minutes < 60; minutes++) {
+				for (const code of digitalClips('sv', { hours, minutes })) {
+					expect(DIGITAL_CLIPS.sv?.[code], `${hours}:${minutes} wants ${code}`).toBeDefined()
+					used.add(code)
+				}
+			}
+		}
+		expect([...used].sort()).toEqual(Object.keys(DIGITAL_CLIPS.sv ?? {}).sort())
+		expect(used.size).toBe(107)
+	})
+})

@@ -3,14 +3,15 @@
  * the selected UI language; any key missing in it falls back to English
  * (en.json is the full key set), and an unknown key resolves to itself.
  *
- * Three interface languages, English, Arabic and German, the three the clock
- * is read aloud in.
+ * Four interface languages, English, Arabic, German and Swedish, the four the
+ * clock is read aloud in.
  */
 import en from './en.json'
 import ar from './ar.json'
 import de from './de.json'
+import sv from './sv.json'
 
-export type UiLanguage = 'en' | 'ar' | 'de'
+export type UiLanguage = 'en' | 'ar' | 'de' | 'sv'
 
 export type Translate = (key: string) => string
 
@@ -19,9 +20,10 @@ export const UI_LANGUAGES: { code: UiLanguage, display: string, rtl?: boolean }[
 	{ code: 'en', display: 'English' },
 	{ code: 'ar', display: 'عربي', rtl: true },
 	{ code: 'de', display: 'Deutsch' },
+	{ code: 'sv', display: 'Svenska' },
 ]
 
-const DICTS: Record<string, Partial<Record<string, string>>> = { en, ar, de }
+const DICTS: Record<string, Partial<Record<string, string>>> = { en, ar, de, sv }
 
 // a translate function for the given language, falling back to English
 export function translator(lang: string): Translate {
