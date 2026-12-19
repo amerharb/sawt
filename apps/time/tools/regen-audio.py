@@ -55,6 +55,8 @@ VOICES = {
 	'ar': 'ar-AE-FatimaNeural',
 	'de': 'de-DE-KatjaNeural',
 	'sv': 'sv-SE-SofieNeural',
+	# Elvira, from Spain, as Week's, Colour's and Verb's Spanish is
+	'es': 'es-ES-ElviraNeural',
 }
 
 # each clock's table in src/say.ts, and the folder its clips are served from
@@ -75,6 +77,17 @@ CARRIER = {'en': 'twenty', 'de': 'zwanzig', 'sv': 'trettio'}
 # "tjugoett" end on the t that "trettio" opens with, the two run into one
 # closure, so the cut kept the release that belongs to "trettio".
 BY_COMMA = {('en', 'd4'), ('en', 'd5'), ('sv', 'd1'), ('sv', 'd21')}
+
+# Spanish says the hour first on both clocks — "las cuatro y cuarto", "las
+# dieciséis y cinco" — so its hours lead on everywhere, and the minutes open
+# on "y", a vowel the cut would find no silence before. Every Spanish hour is
+# recorded by comma instead: the face's `h` and the flip clock's `d`.
+COMMA_LEADS = {('es', 'analog', 'h'), ('es', 'digital', 'd')}
+
+
+def by_comma(lang: str, clock: str, code: str) -> bool:
+	"""Whether a clip is recorded as "<words>," and trimmed (see BY_COMMA)."""
+	return (lang, code) in BY_COMMA or (lang, clock, code[0]) in COMMA_LEADS
 
 # the silence left at each end of a clip after trimming, so a word's first
 # consonant and last breath are not clipped off
@@ -211,7 +224,7 @@ def main() -> None:
 
 	print(f'{args.lang} {args.clock} — {voice}')
 	for code in which:
-		how = ('   (as "…,")' if (args.lang, code) in BY_COMMA
+		how = ('   (as "…,")' if by_comma(args.lang, args.clock, code)
 		       else f'   (inside "… {CARRIER[args.lang]}")' if leads(args.clock, code) and args.lang in CARRIER
 		       else '')
 		as_said = said_as(args.lang, args.clock, have[code])
@@ -226,7 +239,7 @@ def main() -> None:
 	tmp = out / '_tmp.mp3'
 	for code in which:
 		spoken = said_as(args.lang, args.clock, have[code])
-		if leads(args.clock, code) and (args.lang, code) in BY_COMMA:
+		if by_comma(args.lang, args.clock, code):
 			said = record(voice, spoken + ',', tmp)
 			print(f'  {code}  said as "{said}", by comma')
 			shape = TRIM

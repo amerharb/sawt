@@ -275,6 +275,23 @@ Open questions carried in:
     do on its own; it gives up on the first clip Edge will not say
 
 In this version so far:
+  · **Time speaks Spanish, and in Spanish** — a fifth interface language and a
+    fifth voice, Elvira, from Spain, the one Week's, Colour's and Verb's Spanish
+    is in. The face puts the hour first, as Arabic does, and from twenty-five to
+    counts the next hour less the minutes, Spain's way: "las cuatro y cuarto",
+    "las cuatro y media", "las cinco menos veinte", "las cinco menos cuarto",
+    and on the hour "las cuatro en punto", one clip, "la una" singular. The flip
+    clock joins the minutes with "y", the hours feminine — "las dieciséis y
+    cinco", "las nueve y treinta", "las veintiuna y diez", "las cero y quince" —
+    and on the hour says "las dieciséis horas", as 24-hour times are announced,
+    one o'clock "la una". The four readings were chosen before recording, over
+    "veinte para las cinco", "son las cuatro", "las dieciséis cero cinco" and
+    "en punto" on the flip clock. The hours lead on on both clocks, and the
+    minutes open on "y", a vowel a cut finds no silence before, so every Spanish
+    hour is recorded by comma, "las cuatro," — `COMMA_LEADS` in the recording
+    tool. 35 and 107 clips, recorded one by one with retries. Of the 170
+    interface strings, 148 are the other apps' Spanish, Week's dictionary being
+    the only full one, and 21 are Time's own; `language.es` joins the other four
 -->
 
 ## [0.64.0] 2026-12-18

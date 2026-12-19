@@ -11,7 +11,7 @@ describe('a shared link', () => {
 		expect(arrival.settings.uiLanguage).toBe('sv')
 		expect(arrival.settings.theme).toBe('dark')
 		expect(arrival.settings.clock).toBe('digital')
-		expect(arrival.settings.hiddenLanguages.sort()).toEqual(['ar', 'de'])
+		expect(arrival.settings.hiddenLanguages.sort()).toEqual(['ar', 'de', 'es'])
 		expect(arrival.sound).toBe('sv')
 		expect([...arrival.chose].sort()).toEqual(['clock', 'hiddenLanguages', 'theme', 'uiLanguage'])
 		// what it did not name is the saved settings'
@@ -33,12 +33,12 @@ describe('a shared link', () => {
 
 describe('the link 🔗 copies', () => {
 	it('names the languages with the one heard first, the interface, the theme and the clock', () => {
-		const settings: Settings = { ...saved, uiLanguage: 'de', theme: 'dark', clock: 'digital', hiddenLanguages: ['ar'] }
+		const settings: Settings = { ...saved, uiLanguage: 'de', theme: 'dark', clock: 'digital', hiddenLanguages: ['ar', 'es'] }
 		expect(toLink(settings, 'sv')).toBe('?l=de&s=sv,en,de&t=dark&c=digital')
 	})
 
 	it('leaves a theme that follows the device out, and still names the clock', () => {
-		expect(toLink({ ...saved, theme: 'system' }, 'en')).toBe('?l=en&s=en,ar,de,sv&c=analog')
+		expect(toLink({ ...saved, theme: 'system' }, 'en')).toBe('?l=en&s=en,ar,de,sv,es&c=analog')
 	})
 
 	it('reads back as what it was made from', () => {
