@@ -194,5 +194,11 @@
 	"baab.deleteYes": "Yes, delete everything",
 	"baab.deleteCancel": "Keep it",
 	"baab.deleted": "Your account is deleted.",
-	"baab.privacy": "Privacy"
+	"baab.privacy": "Privacy",
+	"group.intros": "Intros",
+	"intro.drum": "Drum roll",
+	"intro.fanfare": "Fanfare",
+	"intro.prelude": "Prelude",
+	"intro.played": "played",
+	"intro.skipped": "skipped"
 }

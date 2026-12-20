@@ -194,5 +194,11 @@
 	"baab.deleteYes": "Evet, her şeyi sil",
 	"baab.deleteCancel": "Vazgeç",
 	"baab.deleted": "Hesabın silindi.",
-	"baab.privacy": "Gizlilik"
+	"baab.privacy": "Gizlilik",
+	"group.intros": "Girişler",
+	"intro.drum": "Davul rulosu",
+	"intro.fanfare": "Fanfar",
+	"intro.prelude": "Prelüd",
+	"intro.played": "çalınır",
+	"intro.skipped": "atlanır"
 }

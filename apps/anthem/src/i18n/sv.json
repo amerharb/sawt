@@ -194,5 +194,11 @@
 	"baab.deleteYes": "Ja, radera allt",
 	"baab.deleteCancel": "Behåll det",
 	"baab.deleted": "Ditt konto är raderat.",
-	"baab.privacy": "Integritet"
+	"baab.privacy": "Integritet",
+	"group.intros": "Intron",
+	"intro.drum": "Trumvirvel",
+	"intro.fanfare": "Fanfar",
+	"intro.prelude": "Förspel",
+	"intro.played": "spelas",
+	"intro.skipped": "hoppas över"
 }

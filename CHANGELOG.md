@@ -331,6 +331,17 @@ In this version so far:
     the child's own rendering, as any unknown value does. `music.intro` and
     `music.introInstrument` leave all eight dictionaries. Checked in the pane:
     four choices in the menu, and 🎺 and 👥 starting Russia from 0 s
+  · **Anthem plays or skips each kind of intro** — ⚙️'s 👂 has three switches, 🥁
+    a drum roll, 📣 a fanfare and 🎻 a prelude, the three kinds every intro is
+    labelled with, all on to start. A kind switched off starts the anthem after
+    it, whatever the rendering: 🎺, 🎤 and 👥 from the recording's `intro`, 🎼 from
+    its tune; a melody never carries a drum roll, so 🥁 only skips into a
+    recording. Today 8 instrumental intros are drum rolls, 15 recordings and 8
+    melodies open on a fanfare, and 18 recordings and 7 melodies on a prelude.
+    Kept as `skippedIntros` with the other settings and synced with baab; a
+    saved list this build does not know is passed over. 📣 and 🎻 were picked from
+    four candidates each. Checked in the pane: Russia's 🎺 from 0 s with 📣 on and
+    from 2.55 s with it off
 -->
 
 ## [0.64.0] 2026-12-18

@@ -101,10 +101,12 @@ Sister project of [Flag](../flag),
 - 🎼 **Notes (live)** — the melody synthesized in the browser from stored notes,
   a few hundred bytes of text instead of a recording
 
-Each plays the whole anthem, its intro included. Until 0.65.0 there were also
-🥁 **Intro**, the opening alone, and 🥁🎺 **Intro + Instrument**, and 🎺 started
-after the intro; the intro is to come back as a setting of its own, to play or
-skip it whatever the type. 🎤 and 👥 apply to countries with that kind of sung
+Each plays the whole anthem, its intro included, unless ⚙️'s 👂 skips that kind
+of intro: three switches, 🥁 a drum roll, 📣 a fanfare and 🎻 a prelude, all on
+to start, and a kind switched off starts the anthem after it, whatever the type.
+They are kept with the other settings and follow a signed-in player. Until
+0.65.0 there were also 🥁 **Intro**, the opening alone, and 🥁🎺 **Intro +
+Instrument**, and 🎺 started after the intro. 🎤 and 👥 apply to countries with that kind of sung
 recording, and 🎼 to those whose melody has been written out; a country without
 the selected type is shown disabled rather than hidden.
 

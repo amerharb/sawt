@@ -194,5 +194,11 @@
 	"baab.deleteYes": "Ναι, διαγραφή όλων",
 	"baab.deleteCancel": "Ακύρωση",
 	"baab.deleted": "Ο λογαριασμός σου διαγράφηκε.",
-	"baab.privacy": "Απόρρητο"
+	"baab.privacy": "Απόρρητο",
+	"group.intros": "Εισαγωγές",
+	"intro.drum": "Τυμπανοκρουσία",
+	"intro.fanfare": "Φανφάρα",
+	"intro.prelude": "Πρελούδιο",
+	"intro.played": "παίζεται",
+	"intro.skipped": "παραλείπεται"
 }

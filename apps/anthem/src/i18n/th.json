@@ -194,5 +194,11 @@
 	"baab.deleteYes": "ใช่ ลบทั้งหมด",
 	"baab.deleteCancel": "เก็บไว้",
 	"baab.deleted": "ลบบัญชีของคุณแล้ว",
-	"baab.privacy": "ความเป็นส่วนตัว"
+	"baab.privacy": "ความเป็นส่วนตัว",
+	"group.intros": "บทนำ",
+	"intro.drum": "รัวกลอง",
+	"intro.fanfare": "แตรฟันแฟร์",
+	"intro.prelude": "บทโหมโรง",
+	"intro.played": "เล่น",
+	"intro.skipped": "ข้าม"
 }

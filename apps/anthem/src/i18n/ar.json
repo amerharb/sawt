@@ -194,5 +194,11 @@
 	"baab.deleteYes": "نعم، احذف كل شيء",
 	"baab.deleteCancel": "تراجع",
 	"baab.deleted": "حُذف حسابك.",
-	"baab.privacy": "الخصوصية"
+	"baab.privacy": "الخصوصية",
+	"group.intros": "المقدمات",
+	"intro.drum": "قرع الطبول",
+	"intro.fanfare": "النفير",
+	"intro.prelude": "الافتتاحية",
+	"intro.played": "تُعزف",
+	"intro.skipped": "تُتخطّى"
 }

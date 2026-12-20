@@ -23,7 +23,7 @@ import {
 	toSaved,
 	fromSaved,
 } from './settingsStore'
-import type { SyncedKey } from './settingsStore'
+import type { IntroKind, SyncedKey } from './settingsStore'
 import { ensureCached, idbCount, idbClear } from './audioCache'
 import { useAudio, clipUrl, Clip } from './useAudio'
 import { translator, UI_LANGUAGES, uiDirection } from './i18n'
@@ -147,19 +147,24 @@ const melodyUrl = (code: string, score: Score) => `/melody/${code}.txt?v=${score
 
 /*
  * What to play for a country in a given rendering: the whole of it, intro
- * included. 🎺, 🎤 and 👥 are each one recording played from its start, and
- * 🎼 notes is synthesized live from the whole melody file, its intro and its
- * tune. Since 0.65.0 there is no 🥁 intro or 🥁🎺 rendering, and 🎺 no longer
- * starts after the intro: the intro is to come back as a setting of its own,
- * to play or skip whatever the rendering, which is what each recording's
- * `intro` and the melody file's empty line are kept for.
+ * included, unless ⚙️'s 👂 skips that kind of intro. 🎺, 🎤 and 👥 are each one
+ * recording, played from its start or, its intro skipped, from `intro`; 🎼
+ * notes is synthesized live from the melody file, its intro and its tune or,
+ * the intro skipped, the tune alone. A melody never carries a drum roll, so 🥁
+ * only ever skips into a recording.
  */
-function clipFor(c: Country, type: MusicType): Clip {
+function clipFor(c: Country, type: MusicType, skipped: readonly IntroKind[] = []): Clip {
 	const { instrument, vocal, choral, score } = c.anthem
-	if (type === 'notes') return score ? { score: { tempo: score.tempo, url: melodyUrl(c.code, score), part: 'whole' } } : ''
-	if (type === 'vocal') return vocal ? soundUrl('vocal', c.code, vocal) : ''
-	if (type === 'choral') return choral ? soundUrl('choral', c.code, choral) : ''
-	return instrument ? soundUrl('instrument', c.code, instrument) : ''
+	const skips = (kind?: string) => kind !== undefined && (skipped as readonly string[]).includes(kind)
+	if (type === 'notes') {
+		if (!score) return ''
+		return { score: { tempo: score.tempo, url: melodyUrl(c.code, score), part: skips(score.introType) ? 'tune' : 'whole' } }
+	}
+	const kind = type === 'vocal' || type === 'choral' ? type : 'instrument'
+	const rec = type === 'vocal' ? vocal : type === 'choral' ? choral : instrument
+	if (!rec) return ''
+	const url = soundUrl(kind, c.code, rec)
+	return rec.intro > 0 && skips(rec.introType) ? { url, start: rec.intro } : url
 }
 
 /*
@@ -392,7 +397,7 @@ function App() {
 	// the anthem sound file(s) of a country in the selected rendering (an array
 	// when it's a general-intro-then-instrument sequence)
 	// what to play for a country in the selected rendering
-	const anthemClip = (c: Country) => clipFor(c, musicType)
+	const anthemClip = (c: Country) => clipFor(c, musicType, settings.skippedIntros)
 	const byCode = (code: string) => ALL_COUNTRIES.find(c => c.code === code)
 
 	// the game: recognise the country from its anthem — the cards keep their
@@ -453,7 +458,7 @@ function App() {
 		// the clip of a dealt code, in the room's rendering when it holds one
 		promptUrl: (code, sound) => {
 			const country = byCode(code)
-			return country ? clipFor(country, musicOf(sound ?? null) ?? musicType) : ''
+			return country ? clipFor(country, musicOf(sound ?? null) ?? musicType, settings.skippedIntros) : ''
 		},
 		urlsOf: clip => {
 			const url = clipUrl(clip)
@@ -707,7 +712,7 @@ function App() {
 							sweepReady: race.canSweep,
 							onReplay: () => {
 								const country = race.target ? byCode(race.target) : undefined
-								if (country) audio.play(clipFor(country, heard))
+								if (country) audio.play(clipFor(country, heard, settings.skippedIntros))
 							},
 							onGiveUp: race.skip,
 						} : {

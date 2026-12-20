@@ -1,7 +1,11 @@
 import { groupByContinent, regionGroups } from '@sawt/world'
 import { useEffect, useRef, useState } from 'react'
 import { useCopyLink, COPY_ICON, COPY_TITLE } from '@sawt/ui'
-import { Theme, DisplayMode, SortMode, Settings, ROUND_LENGTHS } from './settingsStore'
+import { Theme, DisplayMode, SortMode, Settings, ROUND_LENGTHS, INTRO_KINDS } from './settingsStore'
+import type { IntroKind } from './settingsStore'
+
+// each kind of intro's switch in 👂: 🥁 a drum roll, 📣 a fanfare, 🎻 a prelude
+const INTRO_ICONS: Record<IntroKind, string> = { drum: '🥁', fanfare: '📣', prelude: '🎻' }
 import { AvatarSetting, AccountSetting } from '@sawt/game'
 import type { Baab } from '@sawt/game'
 
@@ -345,6 +349,34 @@ export default function SettingsPanel({ settings, countries, caching, cachedCoun
 
 					{tab === 'hear' && (
 						<div className="settings-tabpanel" role="tabpanel" id="settings-panel-hear" aria-labelledby="settings-tab-hear">
+							{/* each kind of intro played or skipped: pressed plays it, released
+							    starts the anthem after it, whatever the rendering */}
+							<div className="settings-row">
+								<div className="settings-segmented" role="group" aria-label={t('group.intros')}>
+									{INTRO_KINDS.map(kind => {
+										const played = !settings.skippedIntros.includes(kind)
+										const label = `${t(`intro.${kind}`)}: ${t(played ? 'intro.played' : 'intro.skipped')}`
+										return (
+											<button
+												key={`intro-${kind}`}
+												type="button"
+												className={played ? 'segment selected' : 'segment'}
+												aria-pressed={played}
+												aria-label={t(`intro.${kind}`)}
+												title={label}
+												onClick={() => onChange({
+													...settings,
+													skippedIntros: played
+														? [...settings.skippedIntros, kind]
+														: settings.skippedIntros.filter(k => k !== kind),
+												})}
+											>
+												{INTRO_ICONS[kind]}
+											</button>
+										)
+									})}
+								</div>
+							</div>
 							<div className="settings-cache-row">
 								<button
 									type="button"

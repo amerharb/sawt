@@ -20,6 +20,12 @@ export type DisplayMode = 'flag' | 'name'
 //   'random' — a fixed random order (see Settings.randomOrder)
 export type SortMode = 'code' | 'name' | 'random'
 
+// the kinds of intro ⚙️'s 👂 can skip, which are every kind a recording or a
+// melody can open on (see IntroType in countries/Country.ts): 🥁 a drum roll,
+// 📣 a fanfare, 🎻 a prelude
+export type IntroKind = 'drum' | 'fanfare' | 'prelude'
+export const INTRO_KINDS: readonly IntroKind[] = ['drum', 'fanfare', 'prelude']
+
 export type Settings = {
 	theme: Theme,
 	// the interface language (button tooltips, settings labels, and — in "name"
@@ -40,6 +46,9 @@ export type Settings = {
 	// the frozen random order (country codes) used when sortMode === 'random'.
 	// covers every country, including hidden ones, so a card keeps its slot when shown.
 	randomOrder: string[],
+	// the kinds of intro not to play: a rendering whose intro is one of these
+	// starts after it. Empty — every intro played — is the default
+	skippedIntros: IntroKind[],
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -51,6 +60,7 @@ export const DEFAULT_SETTINGS: Settings = {
 	roundLength: 20,
 	sortMode: 'code',
 	randomOrder: [],
+	skippedIntros: [],
 }
 
 const STORAGE_KEY = 'anthem:settings'
@@ -68,7 +78,7 @@ export const ROUND_LENGTHS: readonly number[] = [10, 20, 50, 0]
  * and a visit starts on 🎺 unless a link says otherwise — so it does not
  * travel.
  */
-const SYNCED = ['theme', 'uiLanguage', 'displayMode', 'hiddenCountries', 'roundLength', 'sortMode', 'randomOrder'] as const
+const SYNCED = ['theme', 'uiLanguage', 'displayMode', 'hiddenCountries', 'roundLength', 'sortMode', 'randomOrder', 'skippedIntros'] as const
 export type SyncedKey = typeof SYNCED[number]
 
 // the settings as baab keeps them
@@ -82,6 +92,12 @@ const SORTS: readonly SortMode[] = ['code', 'name', 'random']
 
 const strings = (value: unknown): string[] | null =>
 	Array.isArray(value) && value.every(v => typeof v === 'string') ? value : null
+
+// the intro kinds in a saved list that this build knows, in their own order
+const introKinds = (value: unknown): IntroKind[] | null => {
+	const list = strings(value)
+	return list ? INTRO_KINDS.filter(kind => list.includes(kind)) : null
+}
 
 /*
  * The settings baab handed back, laid over `current`. Baab keeps
@@ -119,6 +135,8 @@ export function fromSaved(
 	if (order && order.length === known.countries.length && known.countries.every(code => order.includes(code))) {
 		next.randomOrder = order
 	}
+	const intros = take('skippedIntros') ? introKinds(saved.skippedIntros) : null
+	if (intros) next.skippedIntros = intros
 	return next
 }
 
@@ -153,7 +171,9 @@ export function loadSettings(): Settings {
 	try {
 		const raw = localStorage.getItem(STORAGE_KEY)
 		if (raw) {
-			return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) }
+			const loaded: Settings = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) }
+			// saved by a build before 0.65.0, or edited by hand: keep what is known
+			return { ...loaded, skippedIntros: introKinds(loaded.skippedIntros) ?? [] }
 		}
 	} catch {
 		// localStorage may be unavailable (e.g. private mode); fall back to defaults

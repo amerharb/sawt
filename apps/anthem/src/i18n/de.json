@@ -194,5 +194,11 @@
 	"baab.deleteYes": "Ja, alles löschen",
 	"baab.deleteCancel": "Behalten",
 	"baab.deleted": "Dein Konto ist gelöscht.",
-	"baab.privacy": "Datenschutz"
+	"baab.privacy": "Datenschutz",
+	"group.intros": "Einleitungen",
+	"intro.drum": "Trommelwirbel",
+	"intro.fanfare": "Fanfare",
+	"intro.prelude": "Vorspiel",
+	"intro.played": "wird gespielt",
+	"intro.skipped": "wird übersprungen"
 }
