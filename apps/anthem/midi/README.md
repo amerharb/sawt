@@ -116,6 +116,7 @@ provenance is looked up.
 Text notation beats a MIDI file where it exists — there is no melody line to guess
 at and no arranger's octave doublings to see through. Worth looking for a
 `<score>` block on Wikipedia before reaching for BitMidi.
+| Государственный гимн Российской Федерации (Russia) | the official score printed in annex 1 of federal constitutional law 3-FKZ of 2000, [Commons](https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B3%D0%B8%D0%BC%D0%BD_%D0%A0%D0%A4_(25.12.2000_%E2%84%96_3-%D0%A4%D0%9A%D0%97).svg) — PD-RU-exempt, the anthem being an official state symbol | The top line, read by eye: C major, 4/4, marked *Широко. Торжественно.* ♩ = 76; the pickup, eighteen bars, and the three bars *для окончания*, 83 beats with a whole-number check on every bar. The intro is the opening bar's top note, the C of a chord held under a fermata. **The MIDI was not used**: Commons' `Гимн России1.mid` (PD-RU-exempt) names itself the anthem of the USSR in its track title, and against the 2000 edition it has even eighths in bars 3, 7 and 19 where the score is dotted, and a held C in bar 14 where the score leaps to F. Already in the Navy Band's C major — its opening and closing chords measure C from their fundamentals — so nothing was transposed. No file to keep |
 
 ## How a score is derived
 

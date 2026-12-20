@@ -441,6 +441,14 @@ using them and has to travel with the app:
   [about page](https://president.az/en/pages/view/site_info/about) licenses
   everything on it — Aydın Əzimov's arrangement for choir and orchestra; mixed
   down to mono and raised to the app's level
+- 👥 Russia —
+  ["Государственный гимн Российской Федерации"](https://commons.wikimedia.org/wiki/File:Russian_Anthem_chorus.ogg),
+  the Presidential Orchestra of the Russian Federation under Pavel Ovsyannikov
+  and the State Kremlin Capella under Gennady Dmitryak (2001), from
+  [Kremlin.ru](http://flag.kremlin.ru/gimn/),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — the official
+  recording; the first verse and its chorus joined to the third verse's final
+  ending, and mixed down to mono for the app
 - 🎼 Puerto Rico — the melody transcribed from the top line of the piano sheet
   on [nationalanthems.info](https://nationalanthems.info/pr.htm),
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); transposed to F minor

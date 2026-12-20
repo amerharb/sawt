@@ -10,7 +10,7 @@ export type Language = 'en' | 'ar' | 'de' | 'el' | 'sv' | 'th' | 'tr' | 'zh'
 export type NativeLanguage =
 	| 'ar' | 'az' | 'bg' | 'bn' | 'ca' | 'cs' | 'da' | 'de' | 'el' | 'en' | 'es' | 'et' | 'fa'
 	| 'fi' | 'fr' | 'ga' | 'hr' | 'hu' | 'id' | 'it' | 'ja' | 'kk' | 'ko' | 'la' | 'lb' | 'lv' | 'mi' | 'mt' | 'my' | 'nl' | 'no'
-	| 'pl' | 'pt' | 'ro' | 'sk' | 'sq' | 'sr' | 'sv' | 'th' | 'to' | 'tr' | 'uk' | 'ur' | 'zh'
+	| 'pl' | 'pt' | 'ro' | 'ru' | 'sk' | 'sq' | 'sr' | 'sv' | 'th' | 'to' | 'tr' | 'uk' | 'ur' | 'zh'
 
 /*
  * What comes before the tune in a recording. `none` is the default and is not

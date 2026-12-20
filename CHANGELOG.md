@@ -292,6 +292,29 @@ In this version so far:
     tool. 35 and 107 clips, recorded one by one with retries. Of the 170
     interface strings, 148 are the other apps' Spanish, Week's dictionary being
     the only full one, and 21 are Time's own; `language.es` joins the other four
+  · **Anthem adds Russia** — Государственный гимн Российской Федерации, its
+    eighty-third country, carried on Russian law as Kazakhstan is on Kazakh law:
+    federal constitutional law 3-FKZ of 2000 makes the anthem an official state
+    symbol and the Civil Code, article 1259(6), leaves state symbols outside
+    copyright. Alexandrov's music (died 1946) is free everywhere; Mikhalkov's
+    words (died 2009) are in term until 2079 where the term is life plus seventy
+    and are carried there by choice. The law wants the anthem played exactly as
+    approved, lists its occasions without making them the only ones, and leaves
+    its use in other works to the President; the app plays the anthem itself and
+    🎼 is its tune, so none of these was read as a block, a reading weighed and
+    accepted before Russia went in. 🎺 is the Navy Band's, in C major at about
+    81, the official score's form: the opening chord under its fermata, the
+    verse and chorus once, the final ending; 🥁 ends at 2.55 s in the file, 2.59
+    s in the band's, picked by ear from three. 👥 is the Kremlin's official 2001
+    recording, the Presidential Orchestra and the State Kremlin Capella, CC BY
+    4.0 and credited: it sings three verses, so verse 1 and its chorus are
+    joined to verse 3's final ending at bar 19, which both sing alike, 75.5 s. 🎼
+    is the top line of the official score in the law's annex, ♩ = 76 as printed,
+    chosen by ear over 81 and 72, with the opening chord's top C as its intro;
+    the Commons MIDI was set aside, being the Soviet anthem's, with even eighths
+    where the 2000 edition is dotted and a held C where it leaps to F. The words
+    are the three verses with the chorus after each, as the annex prints them.
+    No 🎤
 -->
 
 ## [0.64.0] 2026-12-18
