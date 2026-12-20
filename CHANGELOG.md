@@ -86,10 +86,6 @@ Open questions carried in:
   · the item lists still lock for the whole of a room, not just for a round.
     saha 0.6.0's `retune` carries a pool as well as a sound, so the same
     message would open them — if the board changing between rounds is wanted
-  · 👥 and 🎤 stay beta in production: seven countries have a choir — five since
-    0.52.0 (Czechia, the United Kingdom, Indonesia, South Korea, Bangladesh) and
-    Chile and Azerbaijan in 0.55.0 — and three a solo voice (Switzerland,
-    Czechia, the United States), out of eighty-two
   · Australia's 🎤 is open. Peter Dawson's 1927 is public domain and is the
     Australian voice for this anthem, but it runs 173 s against the 88 s of
     the longest vocal in the app, and opens on an orchestral introduction none
@@ -315,6 +311,15 @@ In this version so far:
     where the 2000 edition is dotted and a held C where it leaps to F. The words
     are the three verses with the chorus after each, as the annex prints them.
     No 🎤
+  · **Anthem's 🎤 and 👥 come out of beta** — the sound menu offers the solo voice
+    and the choir in production, where until now they showed only in
+    development. Three countries are sung solo, Switzerland, Czechia and the
+    United States, and eight by a choir, Azerbaijan, Bangladesh, Chile, Czechia,
+    the United Kingdom, Indonesia, South Korea and, in this version, Russia. A
+    country without the chosen recording stays on the board greyed out, and a
+    round deals only from those that have it, as for 🥁; the labels were already
+    in all eight interface languages. The open question that kept them back,
+    that too few countries could answer in them, is closed by the choice
 -->
 
 ## [0.64.0] 2026-12-18

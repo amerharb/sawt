@@ -113,15 +113,15 @@ import { ve } from './countries/ve'
 
 // the anthem renderings the app can play. This replaces the old "content
 // language" dropdown: the choice is now which rendering you hear.
-// 🎤 vocal and 👥 choral are beta: three countries have a solo recording and
-// seven a choir, so they show while developing and stay hidden from production
-// until enough of the board can answer in them. 🎼 notes left beta long ago —
-// sixty-five of the sixty-seven have a written melody.
+// 🎤 vocal and 👥 choral came out of beta in 0.65.0, with three countries
+// sung solo and eight by a choir: a country without the chosen recording stays
+// on the board, greyed out, and a round deals only from those that have it.
+// 🎼 notes left beta long before.
 export type MusicType = 'instrument' | 'vocal' | 'choral' | 'notes' | 'intro' | 'introInstrument'
 const MUSIC_TYPE_DEFS: { type: MusicType, icon: string, key: string, beta?: boolean }[] = [
 	{ type: 'instrument', icon: '🎺', key: 'music.instrument' },
-	{ type: 'vocal', icon: '🎤', key: 'music.vocal', beta: true },
-	{ type: 'choral', icon: '👥', key: 'music.choral', beta: true },
+	{ type: 'vocal', icon: '🎤', key: 'music.vocal' },
+	{ type: 'choral', icon: '👥', key: 'music.choral' },
 	{ type: 'notes', icon: '🎼', key: 'music.notes' },
 	{ type: 'intro', icon: '🥁', key: 'music.intro' },
 	{ type: 'introInstrument', icon: '🥁🎺', key: 'music.introInstrument' },
