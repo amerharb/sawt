@@ -117,30 +117,23 @@ import { ve } from './countries/ve'
 // sung solo and eight by a choir: a country without the chosen recording stays
 // on the board, greyed out, and a round deals only from those that have it.
 // 🎼 notes left beta long before.
-export type MusicType = 'instrument' | 'vocal' | 'choral' | 'notes' | 'intro' | 'introInstrument'
+export type MusicType = 'instrument' | 'vocal' | 'choral' | 'notes'
 const MUSIC_TYPE_DEFS: { type: MusicType, icon: string, key: string, beta?: boolean }[] = [
 	{ type: 'instrument', icon: '🎺', key: 'music.instrument' },
 	{ type: 'vocal', icon: '🎤', key: 'music.vocal' },
 	{ type: 'choral', icon: '👥', key: 'music.choral' },
 	{ type: 'notes', icon: '🎼', key: 'music.notes' },
-	{ type: 'intro', icon: '🥁', key: 'music.intro' },
-	{ type: 'introInstrument', icon: '🥁🎺', key: 'music.introInstrument' },
 ]
 const MUSIC_TYPES = MUSIC_TYPE_DEFS.filter(isVisible)
 
 // availability by rendering: each recording is there when the country carries
-// it (`instrument`, `vocal`, `choral`), 🎼 notes when it carries a `score`, and
-// 🥁 intro only where the instrumental recording actually has one. 🎺 and 🥁🎺
-// share the instrumental file, and with no intro the 🎺 window simply starts at
-// 0, so 🥁🎺 is the whole recording either way.
+// it (`instrument`, `vocal`, `choral`), and 🎼 notes when it carries a `score`
 function hasType(c: Country, type: MusicType): boolean {
 	const { instrument, vocal, choral, score } = c.anthem
 	if (type === 'vocal') return !!vocal
 	if (type === 'choral') return !!choral
 	if (type === 'notes') return !!score
-	if (!instrument) return false
-	if (type === 'intro') return instrument.intro > 0
-	return true
+	return !!instrument
 }
 
 /*
@@ -152,32 +145,30 @@ const soundUrl = (kind: 'instrument' | 'vocal' | 'choral', code: string, rec: Re
 	`/sound/${kind}/${code}.aac?v=${rec.hash}`
 const melodyUrl = (code: string, score: Score) => `/melody/${code}.txt?v=${score.hash}`
 
-// What to play for a country in a given rendering. The three instrumental
-// renderings are windows into ONE recording (`/sound/instrument/<code>.aac`):
-// 🥁 intro is 0 → intro, 🎺 instrument is intro → end, 🥁🎺 is the whole file.
-// 🎤 vocal and 👥 choral are recordings of their own, each played from its own
-// intro, and 🎼 notes is synthesized live from the melody file.
+/*
+ * What to play for a country in a given rendering: the whole of it, intro
+ * included. 🎺, 🎤 and 👥 are each one recording played from its start, and
+ * 🎼 notes is synthesized live from the whole melody file, its intro and its
+ * tune. Since 0.65.0 there is no 🥁 intro or 🥁🎺 rendering, and 🎺 no longer
+ * starts after the intro: the intro is to come back as a setting of its own,
+ * to play or skip whatever the rendering, which is what each recording's
+ * `intro` and the melody file's empty line are kept for.
+ */
 function clipFor(c: Country, type: MusicType): Clip {
 	const { instrument, vocal, choral, score } = c.anthem
-	if (type === 'notes' && score) return { score: { tempo: score.tempo, url: melodyUrl(c.code, score) } }
-	const sung = type === 'vocal' ? vocal : type === 'choral' ? choral : undefined
-	if (sung && (type === 'vocal' || type === 'choral')) {
-		const url = soundUrl(type, c.code, sung)
-		return sung.intro > 0 ? { url, start: sung.intro } : url
-	}
-	if (!instrument) return ''
-	const url = soundUrl('instrument', c.code, instrument)
-	if (type === 'intro') return { url, end: instrument.intro }
-	if (type === 'instrument') return instrument.intro > 0 ? { url, start: instrument.intro } : url
-	return url // introInstrument: the whole recording
+	if (type === 'notes') return score ? { score: { tempo: score.tempo, url: melodyUrl(c.code, score), part: 'whole' } } : ''
+	if (type === 'vocal') return vocal ? soundUrl('vocal', c.code, vocal) : ''
+	if (type === 'choral') return choral ? soundUrl('choral', c.code, choral) : ''
+	return instrument ? soundUrl('instrument', c.code, instrument) : ''
 }
 
 /*
  * A rendering as saha writes it, and back. The courtyard's ids are lowercase
- * letters, digits and hyphens — nothing else travels — so `introInstrument`
- * goes as `intro-instrument` and comes home through this app's own list. An
- * id no build recognises resolves to nothing rather than to a rendering
- * somebody else made up.
+ * letters, digits and hyphens — nothing else travels — so a rendering with a
+ * capital in its name would go hyphenated and come home through this app's
+ * own list. An id no build recognises — `intro` or `intro-instrument` from a
+ * build before 0.65.0 — resolves to nothing rather than to a rendering
+ * somebody else made up, and this child hears their own.
  */
 const sahaSound = (type: MusicType): string => type.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)
 const musicOf = (id: string | null): MusicType | null =>

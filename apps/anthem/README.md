@@ -2,8 +2,8 @@
 # Anthem
 
 Small React project to play national anthems and guess the country. Pick an
-anthem type (🎺 instrument, 🥁 intro, or the melody played live from notes), then
-listen and recognise the country.
+anthem type (🎺 instrument, 🎤 solo, 👥 choir, or the melody played live from
+notes), then listen and recognise the country.
 Sister project of [Flag](../flag),
 [Color](../color),
 [Week](https://github.com/amerharb/week) and
@@ -95,17 +95,18 @@ Sister project of [Flag](../flag),
 - More to come, see How to contribute
 
 ## Anthem types
-- 🎺 **Instrument** — the instrumental anthem (after the intro, when there is one)
+- 🎺 **Instrument** — the instrumental anthem
 - 🎤 **Solo vocal** — the anthem sung by one singer in its native language
 - 👥 **Choir** — the anthem sung by a chorus
 - 🎼 **Notes (live)** — the melody synthesized in the browser from stored notes,
   a few hundred bytes of text instead of a recording
-- 🥁 **Intro** — just the anthem's opening intro
-- 🥁🎺 **Intro + Instrument** — the intro straight into the anthem
 
-🥁 only applies to anthems that have a distinct intro, 🎤 and 👥 to countries with
-that kind of sung recording, and 🎼 to those whose melody has been written out; a
-country without the selected type is shown disabled rather than hidden.
+Each plays the whole anthem, its intro included. Until 0.65.0 there were also
+🥁 **Intro**, the opening alone, and 🥁🎺 **Intro + Instrument**, and 🎺 started
+after the intro; the intro is to come back as a setting of its own, to play or
+skip it whatever the type. 🎤 and 👥 apply to countries with that kind of sung
+recording, and 🎼 to those whose melody has been written out; a country without
+the selected type is shown disabled rather than hidden.
 
 ## Interface languages
 - English
@@ -133,9 +134,10 @@ applied — so a mistyped code cannot leave you with a blank screen.
 
 - `i` — items: which countries are shown, e.g. `?i=sy,iq`
 - `l` — interface language, e.g. `?l=ar`
-- `s` — sound: which anthem rendering plays — `instrument`, `intro`, `introInstrument`,
-  `vocal`, `choral` or `notes`. Anthem's sound is a single choice with nothing to hide, so
-  this takes one value rather than a list
+- `s` — sound: which anthem rendering plays — `instrument`, `vocal`, `choral` or
+  `notes`. Anthem's sound is a single choice with nothing to hide, so this takes one
+  value rather than a list. A link from before 0.65.0 with `intro` or
+  `introInstrument` is passed over, and the app opens on `instrument`
 - `t` — theme: `system`, `light` or `dark`
 - `room` — a courtyard's six digits, e.g. `?room=004271`. This is the link 🔗
   copies inside 🏟️: opening it lands on the join screen with the number already
@@ -143,7 +145,7 @@ applied — so a mistyped code cannot leave you with a blank screen.
   never points at a room that is over. The leading zeros are part of the code,
   so `?room=4271` is not the same room — it is not a room at all.
 
-Example: `/?i=sy,iq,se&s=introInstrument&l=ar`
+Example: `/?i=sy,iq,se&s=choral&l=ar`
 
 List order does not affect the on-screen order.
 
@@ -313,17 +315,17 @@ recording is an object of the same shape in the country file — `hash`, `intro`
 and, where there is an intro, `introType`. A country carries the ones it has:
 
 - `instrument/<code>.aac` (`anthem.instrument`) — the **whole** instrumental
-  recording, intro included. The 🥁 / 🎺 / 🥁🎺 renderings are all windows into
-  this single file, so there is nothing to split or trim: set `intro` (seconds)
-  and the app plays 0 → intro, intro → end, or the whole thing
+  recording, intro included, which 🎺 plays from start to end. `intro` (seconds)
+  marks where the intro ends, nothing being split or trimmed at it: until 0.65.0
+  it divided 🥁 from 🎺, and it is kept for the setting to play or skip the intro
 - `vocal/<code>.aac` (`anthem.vocal`) — sung by one singer
 - `choral/<code>.aac` (`anthem.choral`) — sung by a chorus
 
 The 🎼 melody is a text file beside them, `public/melody/<code>.txt` — the
 notes in the format `src/synth.ts` describes — with `anthem.score` holding its
 tempo, its key and its hash. **An empty line splits the file**: the notes before
-the first one are the intro, the notes after it the tune, and 🎼 plays the tune,
-the way 🎺 starts after a recording's intro. A file with no empty line is all
+the first one are the intro, the notes after it the tune, and 🎼 plays both, as
+🎺 plays a recording whole. A file with no empty line is all
 tune. `score.introType` says what the intro is, as it does for a recording.
 **A drum intro is not written into the melody**: where a recording opens on a
 roll (Austria, Belgium, Egypt, Pakistan, the United Kingdom), its melody file has no

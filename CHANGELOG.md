@@ -320,6 +320,17 @@ In this version so far:
     round deals only from those that have it, as for 🥁; the labels were already
     in all eight interface languages. The open question that kept them back,
     that too few countries could answer in them, is closed by the choice
+  · **Anthem plays every rendering whole** — the sound menu loses 🥁 Intro and 🥁🎺
+    Intro + Instrument, and keeps 🎺, 🎤, 👥 and 🎼, each of which now plays the
+    whole anthem, its intro included: 🎺 no longer starts after the intro, 🎤 and
+    👥 no longer start at theirs, and 🎼 plays its melody file's intro and tune
+    both. The intro is to come back as a setting of its own, to play or skip it
+    whatever the rendering, so each recording's `intro` and the melody file's
+    empty line are kept. A link with `?s=intro` or `?s=introInstrument`, or a
+    courtyard held to either by an older build, is passed over and falls back to
+    the child's own rendering, as any unknown value does. `music.intro` and
+    `music.introInstrument` leave all eight dictionaries. Checked in the pane:
+    four choices in the menu, and 🎺 and 👥 starting Russia from 0 s
 -->
 
 ## [0.64.0] 2026-12-18

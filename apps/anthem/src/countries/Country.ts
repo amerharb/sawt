@@ -14,7 +14,8 @@ export type NativeLanguage =
 
 /*
  * What comes before the tune in a recording. `none` is the default and is not
- * written out; the others say what the 🥁 window holds.
+ * written out; the others say what the intro holds — played as part of the
+ * whole recording since 0.65.0, and kept for the setting to play or skip it.
  *   drum     a roll on the drums, unpitched — Belgium's, Pakistan's, the UK's
  *   fanfare  a short instrumental call or opening bars, under ten seconds
  *   prelude  a long orchestral introduction, part of the composition itself —
@@ -76,7 +77,7 @@ export type Country = {
 			// the anthem's title translated. Not shown in the UI yet, so it is
 			// partial — fill a language in when there is a reliable translation.
 			name: Partial<Record<Language, string>>,
-			// 🎺 instrument, 🥁 intro and 🥁🎺 are all windows into this one file
+			// 🎺, the whole instrumental recording, intro included
 			instrument?: Recording,
 			// 🎤, one singer
 			vocal?: Recording,
