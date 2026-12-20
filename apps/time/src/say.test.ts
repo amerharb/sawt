@@ -221,3 +221,55 @@ describe('Swedish, digital', () => {
 		expect(used.size).toBe(107)
 	})
 })
+
+describe('Spanish, analog', () => {
+	const say = (hour: number, minute: number) => analogWords('es', { hour, minute })
+
+	it('says the hour first, and from twenty-five to, the next hour less the minutes', () => {
+		expect(say(4, 0)).toBe('las cuatro en punto')
+		expect(say(1, 0)).toBe('la una en punto')
+		expect(say(4, 5)).toBe('las cuatro y cinco')
+		expect(say(4, 15)).toBe('las cuatro y cuarto')
+		expect(say(4, 30)).toBe('las cuatro y media')
+		expect(say(4, 35)).toBe('las cinco menos veinticinco')
+		expect(say(4, 40)).toBe('las cinco menos veinte')
+		expect(say(4, 45)).toBe('las cinco menos cuarto')
+		expect(say(12, 45)).toBe('la una menos cuarto')
+		expect(say(1, 10)).toBe('la una y diez')
+	})
+})
+
+describe('Spanish, digital', () => {
+	const say = (hours: number, minutes: number) => digitalWords('es', { hours, minutes })
+
+	it('joins the minutes with y, the hours feminine', () => {
+		expect(say(16, 5)).toBe('las dieciséis y cinco')
+		expect(say(16, 20)).toBe('las dieciséis y veinte')
+		expect(say(9, 30)).toBe('las nueve y treinta')
+		expect(say(0, 15)).toBe('las cero y quince')
+		expect(say(1, 40)).toBe('la una y cuarenta')
+		expect(say(21, 10)).toBe('las veintiuna y diez')
+		expect(say(23, 59)).toBe('las veintitrés y cincuenta y nueve')
+	})
+
+	it('says horas on the hour, and la una alone', () => {
+		expect(say(16, 0)).toBe('las dieciséis horas')
+		expect(say(0, 0)).toBe('las cero horas')
+		expect(say(1, 0)).toBe('la una')
+		expect(digitalClips('es', { hours: 16, minutes: 0 })).toEqual(['u16'])
+	})
+
+	it('has a clip for every minute of the day, and no clip unused', () => {
+		const used = new Set<string>()
+		for (let hours = 0; hours < 24; hours++) {
+			for (let minutes = 0; minutes < 60; minutes++) {
+				for (const code of digitalClips('es', { hours, minutes })) {
+					expect(DIGITAL_CLIPS.es?.[code], `${hours}:${minutes} wants ${code}`).toBeDefined()
+					used.add(code)
+				}
+			}
+		}
+		expect([...used].sort()).toEqual(Object.keys(DIGITAL_CLIPS.es ?? {}).sort())
+		expect(used.size).toBe(107)
+	})
+})

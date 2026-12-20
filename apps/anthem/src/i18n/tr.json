@@ -33,8 +33,6 @@
 	"music.vocal": "Solo vokal",
 	"music.choral": "Koro",
 	"music.notes": "Notalar (canlı)",
-	"music.intro": "Giriş",
-	"music.introInstrument": "Giriş + enstrümantal",
 	"display.group": "Kartta görünen",
 	"display.flag": "Bayrak",
 	"display.name": "Ad",
@@ -196,5 +194,13 @@
 	"baab.deleteYes": "Evet, her şeyi sil",
 	"baab.deleteCancel": "Vazgeç",
 	"baab.deleted": "Hesabın silindi.",
-	"baab.privacy": "Gizlilik"
+	"baab.privacy": "Gizlilik",
+	"group.intros": "Girişler",
+	"intro.drum": "Davul rulosu",
+	"intro.fanfare": "Fanfar",
+	"intro.prelude": "Prelüd",
+	"intro.played": "çalınır",
+	"intro.skipped": "atlanır",
+	"group.sounds": "Sesler",
+	"sound.countTitle": "Gösterilen ve buna sahip ülkeler"
 }

@@ -33,8 +33,6 @@
 	"music.vocal": "Σόλο φωνητικό",
 	"music.choral": "Χορωδία",
 	"music.notes": "Νότες (ζωντανά)",
-	"music.intro": "Εισαγωγή",
-	"music.introInstrument": "Εισαγωγή + ορχηστρικό",
 	"display.group": "Η κάρτα δείχνει",
 	"display.flag": "Σημαία",
 	"display.name": "Όνομα",
@@ -196,5 +194,13 @@
 	"baab.deleteYes": "Ναι, διαγραφή όλων",
 	"baab.deleteCancel": "Ακύρωση",
 	"baab.deleted": "Ο λογαριασμός σου διαγράφηκε.",
-	"baab.privacy": "Απόρρητο"
+	"baab.privacy": "Απόρρητο",
+	"group.intros": "Εισαγωγές",
+	"intro.drum": "Τυμπανοκρουσία",
+	"intro.fanfare": "Φανφάρα",
+	"intro.prelude": "Πρελούδιο",
+	"intro.played": "παίζεται",
+	"intro.skipped": "παραλείπεται",
+	"group.sounds": "Ήχοι",
+	"sound.countTitle": "Χώρες στην οθόνη που το έχουν"
 }

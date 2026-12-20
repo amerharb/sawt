@@ -13,6 +13,22 @@
   every country and adding the code to `SoundLanguage` in Map's
   `src/languages.ts` (TypeScript will then point out every gap).
 
+## Anthem
+
+- **Scotland with bagpipes** — "Flower of Scotland" came in with 0.65.0 on
+  Keith Terrett's rendering from nationalanthems.info (CC BY 4.0), made with
+  Sibelius, because no free recording with bagpipes was found. Replace it
+  with a full bagpipe performance that is freely licensed, the composition
+  aside (Roy Williamson's, in term until 2060, carried by choice). What was
+  looked at and why it is out: the Royal Scots Dragoon Guards' recording on
+  Commons and the Wikipedia article is a 2009 Scotdisc album track ("Auld
+  Lang Syne", from YouTube's auto-generated "Topic" channel via The Orchard),
+  tagged CC BY-SA by an uploader who could not license it; the Internet
+  Archive's one take is 29 s of street playing in Glasgow under CC BY-NC-SA;
+  and none of Freesound's free bagpipe clips is this tune. A new 🎺 goes in
+  as `public/sound/instrument/gb-sct.aac` with its intro measured again, its
+  credit replacing Terrett's in the README.
+
 ## Sign-in
 
 - **Mail in more languages** — the sheet's mail-language choice (0.51.0)

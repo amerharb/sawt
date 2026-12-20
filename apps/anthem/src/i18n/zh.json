@@ -33,8 +33,6 @@
 	"music.vocal": "独唱",
 	"music.choral": "合唱",
 	"music.notes": "乐谱（实时演奏）",
-	"music.intro": "前奏",
-	"music.introInstrument": "前奏 + 器乐",
 	"display.group": "卡片显示",
 	"display.flag": "国旗",
 	"display.name": "名称",
@@ -196,5 +194,13 @@
 	"baab.deleteYes": "是的，全部删除",
 	"baab.deleteCancel": "保留",
 	"baab.deleted": "你的账号已删除。",
-	"baab.privacy": "隐私"
+	"baab.privacy": "隐私",
+	"group.intros": "前奏",
+	"intro.drum": "鼓声",
+	"intro.fanfare": "号角",
+	"intro.prelude": "序曲",
+	"intro.played": "播放",
+	"intro.skipped": "跳过",
+	"group.sounds": "声音",
+	"sound.countTitle": "显示的国家中拥有此声音的"
 }

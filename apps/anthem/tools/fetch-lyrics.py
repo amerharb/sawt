@@ -150,6 +150,28 @@ SOURCES = {
 		'expect_lines': 4,
 		'pd': 'words Józef Wybicki, died 1822; the melody is an anonymous 18th-century mazurka',
 	},
+	'ru': {
+		'lang': 'ru',
+		'wiki': 'en',
+		'site': 'wikipedia',
+		# the English article's first <poem> is the Cyrillic text: the first verse,
+		# the chorus under a "Припев:" label, then the second and third verses
+		# with only the label after each. Annex 2 of the anthem law prints the
+		# chorus in full after every verse, which `take` writes out
+		'page': 'National anthem of Russia',
+		'poem': 0,
+		'take': [[1, 4], [6, 9], [10, 13], [6, 9], [15, 18], [6, 9]],
+		'stanzas': 6,
+		'expect_lines': 4,
+		'pd': ('NOT an author-death-year claim. Sergey Mikhalkov wrote the words of '
+		       '2000 and died in 2009; Alexander Alexandrov, the composer, died in '
+		       '1946. The ground is Russian law: the anthem is an official state '
+		       'symbol (federal constitutional law 3-FKZ of 2000, article 2), its words '
+		       'are set out in that law\'s annex 2, and article 1259(6) of the Civil '
+		       'Code leaves official state symbols outside copyright. Where the term '
+		       'is life plus seventy, Mikhalkov\'s words are protected until the end '
+		       'of 2079, and they are carried there by choice, as since 0.60.0'),
+	},
 	'ua': {
 		'lang': 'uk',
 		'wiki': 'en',

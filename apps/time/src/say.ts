@@ -2,7 +2,7 @@
  * Saying the time aloud, by stitching short recorded clips together rather
  * than recording every time whole.
  *
- * The analog clock in English needs thirty-five clips, and so do Arabic's, German's and Swedish's: the twelve hours, eleven
+ * The analog clock in English needs thirty-five clips, and so does every other language's: the twelve hours, eleven
  * ways of saying the minutes — "five past" round to "half past", then
  * "twenty-five to" back down to "five to" — and the twelve o'clock times,
  * each recorded whole. A time is one or two of them:
@@ -27,7 +27,7 @@
  */
 import { ClockTime, DigitalTime } from './clock'
 
-export type SoundLanguage = 'en' | 'ar' | 'de' | 'sv'
+export type SoundLanguage = 'en' | 'ar' | 'de' | 'sv' | 'es'
 
 // one language's analog clips, by code: the code is the file name, the words
 // are what the recording says
@@ -212,6 +212,51 @@ export const ANALOG_CLIPS: Record<SoundLanguage, Record<string, string>> = {
 		to10: 'tio i',
 		to5: 'fem i',
 	},
+	/*
+	 * Spanish puts the hour first, as Arabic does — "las cuatro y cuarto" —
+	 * and from twenty-five to, Spain's way and Elvira's, the next hour less the
+	 * minutes: "las cinco menos veinte", "las cinco menos cuarto". On the hour
+	 * it is "las cuatro en punto", one clip, and one o'clock is singular: "la
+	 * una". The hours lead on, so they are recorded as "las cuatro," with a
+	 * comma (see tools/regen-audio.py).
+	 */
+	es: {
+		h1: 'la una',
+		h2: 'las dos',
+		h3: 'las tres',
+		h4: 'las cuatro',
+		h5: 'las cinco',
+		h6: 'las seis',
+		h7: 'las siete',
+		h8: 'las ocho',
+		h9: 'las nueve',
+		h10: 'las diez',
+		h11: 'las once',
+		h12: 'las doce',
+		oclock1: 'la una en punto',
+		oclock2: 'las dos en punto',
+		oclock3: 'las tres en punto',
+		oclock4: 'las cuatro en punto',
+		oclock5: 'las cinco en punto',
+		oclock6: 'las seis en punto',
+		oclock7: 'las siete en punto',
+		oclock8: 'las ocho en punto',
+		oclock9: 'las nueve en punto',
+		oclock10: 'las diez en punto',
+		oclock11: 'las once en punto',
+		oclock12: 'las doce en punto',
+		m5: 'y cinco',
+		m10: 'y diez',
+		m15: 'y cuarto',
+		m20: 'y veinte',
+		m25: 'y veinticinco',
+		m30: 'y media',
+		m35: 'menos veinticinco',
+		m40: 'menos veinte',
+		m45: 'menos cuarto',
+		m50: 'menos diez',
+		m55: 'menos cinco',
+	},
 }
 
 // the hour after this one, on a twelve-hour face
@@ -227,6 +272,10 @@ export function analogClips(lang: SoundLanguage, time: ClockTime): string[] {
 		case 'ar':
 			if (time.minute === 0) return [`oclock${time.hour}`]
 			if (time.minute <= 35) return [`h${time.hour}`, `m${time.minute}`]
+			return [`h${nextHour(time.hour)}`, `m${time.minute}`]
+		case 'es':
+			if (time.minute === 0) return [`oclock${time.hour}`]
+			if (time.minute <= 30) return [`h${time.hour}`, `m${time.minute}`]
 			return [`h${nextHour(time.hour)}`, `m${time.minute}`]
 		case 'de':
 		case 'sv':
@@ -285,6 +334,13 @@ export const clipUrl = (lang: SoundLanguage, code: string) => `/sound/lang/${lan
  * On the hour it is everyday speech, "klockan sexton", and the 00 hour's
  * "midnatt" — so Swedish too has its hours twice, `d` cut out of "sexton
  * trettio" (a t to cut at, where "tjugo" opens on a hiss) and `u` whole.
+ *
+ * Spanish joins the minutes with "y" and says the hour as the face does, the
+ * hours being feminine — "las dieciséis y cinco", "las nueve y treinta", "la
+ * una y cuarenta", "las veintiuna y diez", the midnight hour "las cero y
+ * quince" — and on the hour "las dieciséis horas", as 24-hour times are
+ * announced, one o'clock "la una". Its hours twice too: `d`, recorded as "las
+ * dieciséis," with a comma to lead on, and `u` whole.
  */
 export const DIGITAL_CLIPS: Partial<Record<SoundLanguage, Record<string, string>>> = {
 	en: {
@@ -677,15 +733,124 @@ export const DIGITAL_CLIPS: Partial<Record<SoundLanguage, Record<string, string>
 		n58: 'femtioåtta',
 		n59: 'femtionio',
 	},
+	es: {
+		d0: 'las cero',
+		d1: 'la una',
+		d2: 'las dos',
+		d3: 'las tres',
+		d4: 'las cuatro',
+		d5: 'las cinco',
+		d6: 'las seis',
+		d7: 'las siete',
+		d8: 'las ocho',
+		d9: 'las nueve',
+		d10: 'las diez',
+		d11: 'las once',
+		d12: 'las doce',
+		d13: 'las trece',
+		d14: 'las catorce',
+		d15: 'las quince',
+		d16: 'las dieciséis',
+		d17: 'las diecisiete',
+		d18: 'las dieciocho',
+		d19: 'las diecinueve',
+		d20: 'las veinte',
+		d21: 'las veintiuna',
+		d22: 'las veintidós',
+		d23: 'las veintitrés',
+		u0: 'las cero horas',
+		u1: 'la una',
+		u2: 'las dos horas',
+		u3: 'las tres horas',
+		u4: 'las cuatro horas',
+		u5: 'las cinco horas',
+		u6: 'las seis horas',
+		u7: 'las siete horas',
+		u8: 'las ocho horas',
+		u9: 'las nueve horas',
+		u10: 'las diez horas',
+		u11: 'las once horas',
+		u12: 'las doce horas',
+		u13: 'las trece horas',
+		u14: 'las catorce horas',
+		u15: 'las quince horas',
+		u16: 'las dieciséis horas',
+		u17: 'las diecisiete horas',
+		u18: 'las dieciocho horas',
+		u19: 'las diecinueve horas',
+		u20: 'las veinte horas',
+		u21: 'las veintiuna horas',
+		u22: 'las veintidós horas',
+		u23: 'las veintitrés horas',
+		n1: 'y uno',
+		n2: 'y dos',
+		n3: 'y tres',
+		n4: 'y cuatro',
+		n5: 'y cinco',
+		n6: 'y seis',
+		n7: 'y siete',
+		n8: 'y ocho',
+		n9: 'y nueve',
+		n10: 'y diez',
+		n11: 'y once',
+		n12: 'y doce',
+		n13: 'y trece',
+		n14: 'y catorce',
+		n15: 'y quince',
+		n16: 'y dieciséis',
+		n17: 'y diecisiete',
+		n18: 'y dieciocho',
+		n19: 'y diecinueve',
+		n20: 'y veinte',
+		n21: 'y veintiuno',
+		n22: 'y veintidós',
+		n23: 'y veintitrés',
+		n24: 'y veinticuatro',
+		n25: 'y veinticinco',
+		n26: 'y veintiséis',
+		n27: 'y veintisiete',
+		n28: 'y veintiocho',
+		n29: 'y veintinueve',
+		n30: 'y treinta',
+		n31: 'y treinta y uno',
+		n32: 'y treinta y dos',
+		n33: 'y treinta y tres',
+		n34: 'y treinta y cuatro',
+		n35: 'y treinta y cinco',
+		n36: 'y treinta y seis',
+		n37: 'y treinta y siete',
+		n38: 'y treinta y ocho',
+		n39: 'y treinta y nueve',
+		n40: 'y cuarenta',
+		n41: 'y cuarenta y uno',
+		n42: 'y cuarenta y dos',
+		n43: 'y cuarenta y tres',
+		n44: 'y cuarenta y cuatro',
+		n45: 'y cuarenta y cinco',
+		n46: 'y cuarenta y seis',
+		n47: 'y cuarenta y siete',
+		n48: 'y cuarenta y ocho',
+		n49: 'y cuarenta y nueve',
+		n50: 'y cincuenta',
+		n51: 'y cincuenta y uno',
+		n52: 'y cincuenta y dos',
+		n53: 'y cincuenta y tres',
+		n54: 'y cincuenta y cuatro',
+		n55: 'y cincuenta y cinco',
+		n56: 'y cincuenta y seis',
+		n57: 'y cincuenta y siete',
+		n58: 'y cincuenta y ocho',
+		n59: 'y cincuenta y nueve',
+	},
 }
 
 // the clips a digital time is said with: the hour, then the minutes — or
-// none, in a language the digital clock is not read in yet. German and
-// Swedish say no minutes on the hour, and the hour then ends the time
+// none, in a language the digital clock is not read in yet. German, Swedish
+// and Spanish say no minutes on the hour, and the hour then ends the time
 // (see above)
 export function digitalClips(lang: SoundLanguage, time: DigitalTime): string[] {
 	if (!DIGITAL_CLIPS[lang]) return []
-	if ((lang === 'de' || lang === 'sv') && time.minutes === 0) return [`u${time.hours}`]
+	if ((lang === 'de' || lang === 'sv' || lang === 'es') && time.minutes === 0) return [`u${time.hours}`]
 	return [`d${time.hours}`, `n${time.minutes}`]
 }
 

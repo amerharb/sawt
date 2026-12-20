@@ -1,7 +1,11 @@
 import { groupByContinent, regionGroups } from '@sawt/world'
 import { useEffect, useRef, useState } from 'react'
 import { useCopyLink, COPY_ICON, COPY_TITLE } from '@sawt/ui'
-import { Theme, DisplayMode, SortMode, Settings, ROUND_LENGTHS } from './settingsStore'
+import { Theme, DisplayMode, SortMode, Settings, ROUND_LENGTHS, INTRO_KINDS } from './settingsStore'
+import type { IntroKind, Rendering } from './settingsStore'
+
+// each kind of intro's switch in 👂: 🥁 a drum roll, 📣 a fanfare, 🎻 a prelude
+const INTRO_ICONS: Record<IntroKind, string> = { drum: '🥁', fanfare: '📣', prelude: '🎻' }
 import { AvatarSetting, AccountSetting } from '@sawt/game'
 import type { Baab } from '@sawt/game'
 
@@ -54,6 +58,8 @@ type Props = {
 	// supported — each with its flag and its name, the name already written in
 	// the interface language and the list already sorted by it
 	countries: { code: string, flag: string, name: string }[],
+	// every rendering, labelled, with how many of the countries shown have it
+	sounds: { type: Rendering, label: string, count: number }[],
 	// true while flight-mode downloads are running
 	caching: boolean,
 	// number of sound files currently in the cache
@@ -87,7 +93,7 @@ type Props = {
 	onAvatar?: (i: number) => void,
 }
 
-export default function SettingsPanel({ settings, countries, caching, cachedCount, locked, roundRunning, t, uiLanguage, uiLanguages, onSetUiLanguage, onSetDisplayMode, onSetSort, onChange, onClearCache, shareUrl, onFeedback, account, onSignIn, onAvatar }: Readonly<Props>) {
+export default function SettingsPanel({ settings, countries, sounds, caching, cachedCount, locked, roundRunning, t, uiLanguage, uiLanguages, onSetUiLanguage, onSetDisplayMode, onSetSort, onChange, onClearCache, shareUrl, onFeedback, account, onSignIn, onAvatar }: Readonly<Props>) {
 	const [open, setOpen] = useState(false)
 	// the panel closes and reopens on the tab it was left on
 	const [tab, setTab] = useState<TabId>('see')
@@ -345,6 +351,63 @@ export default function SettingsPanel({ settings, countries, caching, cachedCoun
 
 					{tab === 'hear' && (
 						<div className="settings-tabpanel" role="tabpanel" id="settings-panel-hear" aria-labelledby="settings-tab-hear">
+							{/* the renderings: an unticked one leaves the app bar's menu and
+							    what ✈️ downloads, so the counts say what caching would take.
+							    The last one ticked cannot be unticked */}
+							<div className="settings-row">
+								<div className="settings-checklist settings-sounds" role="group" aria-label={t('group.sounds')}>
+									{sounds.map(s => {
+										const shown = !settings.hiddenSounds.includes(s.type)
+										const last = shown && sounds.filter(o => !settings.hiddenSounds.includes(o.type)).length === 1
+										return (
+											<label key={`setting-sound-${s.type}`} className="settings-check">
+												<input
+													type="checkbox"
+													checked={shown}
+													disabled={locked || last}
+													onChange={() => onChange({
+														...settings,
+														hiddenSounds: shown
+															? [...settings.hiddenSounds, s.type]
+															: settings.hiddenSounds.filter(h => h !== s.type),
+													})}
+												/>
+												<span className="settings-sound-label">{s.label}</span>
+												<span className="settings-sound-count" title={t('sound.countTitle')}>{s.count}</span>
+											</label>
+										)
+									})}
+								</div>
+							</div>
+
+							{/* each kind of intro played or skipped: pressed plays it, released
+							    starts the anthem after it, whatever the rendering */}
+							<div className="settings-row">
+								<div className="settings-segmented" role="group" aria-label={t('group.intros')}>
+									{INTRO_KINDS.map(kind => {
+										const played = !settings.skippedIntros.includes(kind)
+										const label = `${t(`intro.${kind}`)}: ${t(played ? 'intro.played' : 'intro.skipped')}`
+										return (
+											<button
+												key={`intro-${kind}`}
+												type="button"
+												className={played ? 'segment selected' : 'segment'}
+												aria-pressed={played}
+												aria-label={t(`intro.${kind}`)}
+												title={label}
+												onClick={() => onChange({
+													...settings,
+													skippedIntros: played
+														? [...settings.skippedIntros, kind]
+														: settings.skippedIntros.filter(k => k !== kind),
+												})}
+											>
+												{INTRO_ICONS[kind]}
+											</button>
+										)
+									})}
+								</div>
+							</div>
 							<div className="settings-cache-row">
 								<button
 									type="button"

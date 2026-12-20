@@ -33,8 +33,6 @@
 	"music.vocal": "Solo-Gesang",
 	"music.choral": "Chor",
 	"music.notes": "Noten (live)",
-	"music.intro": "Intro",
-	"music.introInstrument": "Intro + Instrumental",
 	"display.group": "Karte zeigt",
 	"display.flag": "Flagge",
 	"display.name": "Name",
@@ -196,5 +194,13 @@
 	"baab.deleteYes": "Ja, alles löschen",
 	"baab.deleteCancel": "Behalten",
 	"baab.deleted": "Dein Konto ist gelöscht.",
-	"baab.privacy": "Datenschutz"
+	"baab.privacy": "Datenschutz",
+	"group.intros": "Einleitungen",
+	"intro.drum": "Trommelwirbel",
+	"intro.fanfare": "Fanfare",
+	"intro.prelude": "Vorspiel",
+	"intro.played": "wird gespielt",
+	"intro.skipped": "wird übersprungen",
+	"group.sounds": "Klänge",
+	"sound.countTitle": "Angezeigte Länder, die es haben"
 }

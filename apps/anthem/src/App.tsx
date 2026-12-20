@@ -23,7 +23,7 @@ import {
 	toSaved,
 	fromSaved,
 } from './settingsStore'
-import type { SyncedKey } from './settingsStore'
+import type { IntroKind, Rendering, SyncedKey } from './settingsStore'
 import { ensureCached, idbCount, idbClear } from './audioCache'
 import { useAudio, clipUrl, Clip } from './useAudio'
 import { translator, UI_LANGUAGES, uiDirection } from './i18n'
@@ -82,6 +82,8 @@ import { lr } from './countries/lr'
 import { lu } from './countries/lu'
 import { lv } from './countries/lv'
 import { ma } from './countries/ma'
+import { ru } from './countries/ru'
+import { gbSct } from './countries/gb-sct'
 import { md } from './countries/md'
 import { mm } from './countries/mm'
 import { mt } from './countries/mt'
@@ -112,34 +114,27 @@ import { ve } from './countries/ve'
 
 // the anthem renderings the app can play. This replaces the old "content
 // language" dropdown: the choice is now which rendering you hear.
-// 🎤 vocal and 👥 choral are beta: three countries have a solo recording and
-// seven a choir, so they show while developing and stay hidden from production
-// until enough of the board can answer in them. 🎼 notes left beta long ago —
-// sixty-five of the sixty-seven have a written melody.
-export type MusicType = 'instrument' | 'vocal' | 'choral' | 'notes' | 'intro' | 'introInstrument'
+// 🎤 vocal and 👥 choral came out of beta in 0.65.0, with three countries
+// sung solo and eight by a choir: a country without the chosen recording stays
+// on the board, greyed out, and a round deals only from those that have it.
+// 🎼 notes left beta long before.
+export type MusicType = Rendering
 const MUSIC_TYPE_DEFS: { type: MusicType, icon: string, key: string, beta?: boolean }[] = [
 	{ type: 'instrument', icon: '🎺', key: 'music.instrument' },
-	{ type: 'vocal', icon: '🎤', key: 'music.vocal', beta: true },
-	{ type: 'choral', icon: '👥', key: 'music.choral', beta: true },
+	{ type: 'vocal', icon: '🎤', key: 'music.vocal' },
+	{ type: 'choral', icon: '👥', key: 'music.choral' },
 	{ type: 'notes', icon: '🎼', key: 'music.notes' },
-	{ type: 'intro', icon: '🥁', key: 'music.intro' },
-	{ type: 'introInstrument', icon: '🥁🎺', key: 'music.introInstrument' },
 ]
 const MUSIC_TYPES = MUSIC_TYPE_DEFS.filter(isVisible)
 
 // availability by rendering: each recording is there when the country carries
-// it (`instrument`, `vocal`, `choral`), 🎼 notes when it carries a `score`, and
-// 🥁 intro only where the instrumental recording actually has one. 🎺 and 🥁🎺
-// share the instrumental file, and with no intro the 🎺 window simply starts at
-// 0, so 🥁🎺 is the whole recording either way.
+// it (`instrument`, `vocal`, `choral`), and 🎼 notes when it carries a `score`
 function hasType(c: Country, type: MusicType): boolean {
 	const { instrument, vocal, choral, score } = c.anthem
 	if (type === 'vocal') return !!vocal
 	if (type === 'choral') return !!choral
 	if (type === 'notes') return !!score
-	if (!instrument) return false
-	if (type === 'intro') return instrument.intro > 0
-	return true
+	return !!instrument
 }
 
 /*
@@ -151,32 +146,35 @@ const soundUrl = (kind: 'instrument' | 'vocal' | 'choral', code: string, rec: Re
 	`/sound/${kind}/${code}.aac?v=${rec.hash}`
 const melodyUrl = (code: string, score: Score) => `/melody/${code}.txt?v=${score.hash}`
 
-// What to play for a country in a given rendering. The three instrumental
-// renderings are windows into ONE recording (`/sound/instrument/<code>.aac`):
-// 🥁 intro is 0 → intro, 🎺 instrument is intro → end, 🥁🎺 is the whole file.
-// 🎤 vocal and 👥 choral are recordings of their own, each played from its own
-// intro, and 🎼 notes is synthesized live from the melody file.
-function clipFor(c: Country, type: MusicType): Clip {
+/*
+ * What to play for a country in a given rendering: the whole of it, intro
+ * included, unless ⚙️'s 👂 skips that kind of intro. 🎺, 🎤 and 👥 are each one
+ * recording, played from its start or, its intro skipped, from `intro`; 🎼
+ * notes is synthesized live from the melody file, its intro and its tune or,
+ * the intro skipped, the tune alone. A melody never carries a drum roll, so 🥁
+ * only ever skips into a recording.
+ */
+function clipFor(c: Country, type: MusicType, skipped: readonly IntroKind[] = []): Clip {
 	const { instrument, vocal, choral, score } = c.anthem
-	if (type === 'notes' && score) return { score: { tempo: score.tempo, url: melodyUrl(c.code, score) } }
-	const sung = type === 'vocal' ? vocal : type === 'choral' ? choral : undefined
-	if (sung && (type === 'vocal' || type === 'choral')) {
-		const url = soundUrl(type, c.code, sung)
-		return sung.intro > 0 ? { url, start: sung.intro } : url
+	const skips = (kind?: string) => kind !== undefined && (skipped as readonly string[]).includes(kind)
+	if (type === 'notes') {
+		if (!score) return ''
+		return { score: { tempo: score.tempo, url: melodyUrl(c.code, score), part: skips(score.introType) ? 'tune' : 'whole' } }
 	}
-	if (!instrument) return ''
-	const url = soundUrl('instrument', c.code, instrument)
-	if (type === 'intro') return { url, end: instrument.intro }
-	if (type === 'instrument') return instrument.intro > 0 ? { url, start: instrument.intro } : url
-	return url // introInstrument: the whole recording
+	const kind = type === 'vocal' || type === 'choral' ? type : 'instrument'
+	const rec = type === 'vocal' ? vocal : type === 'choral' ? choral : instrument
+	if (!rec) return ''
+	const url = soundUrl(kind, c.code, rec)
+	return rec.intro > 0 && skips(rec.introType) ? { url, start: rec.intro } : url
 }
 
 /*
  * A rendering as saha writes it, and back. The courtyard's ids are lowercase
- * letters, digits and hyphens — nothing else travels — so `introInstrument`
- * goes as `intro-instrument` and comes home through this app's own list. An
- * id no build recognises resolves to nothing rather than to a rendering
- * somebody else made up.
+ * letters, digits and hyphens — nothing else travels — so a rendering with a
+ * capital in its name would go hyphenated and come home through this app's
+ * own list. An id no build recognises — `intro` or `intro-instrument` from a
+ * build before 0.65.0 — resolves to nothing rather than to a rendering
+ * somebody else made up, and this child hears their own.
  */
 const sahaSound = (type: MusicType): string => type.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`)
 const musicOf = (id: string | null): MusicType | null =>
@@ -192,7 +190,7 @@ const INVITED_TO = new URLSearchParams(window.location.search).get('room') ?? un
 
 function App() {
 	// everything the build supports (after the beta feature flag)
-	const ALL_COUNTRIES: Country[] = [sy, iq, lb, ae, om, us, th, tr, gr, se, ad, al, ar, at, au, az, bd, be, bg, bo, br, ca, ch, cl, cn, co, cu, cz, de, dk, ec, ee, eg, es, fi, fr, gb, hr, hu, id, ie, india, ir, it, jp, kr, lr, lu, lv, mx, nl, no, nz, pe, pk, pl, pr, ps, pt, ro, rs, sk, tn, ua, uy, va, ve, hn, ht, md, pa, sm, sv, mt, mm, to, gt, kz, qa, sa, jo, ma].filter(isVisible)
+	const ALL_COUNTRIES: Country[] = [sy, iq, lb, ae, om, us, th, tr, gr, se, ad, al, ar, at, au, az, bd, be, bg, bo, br, ca, ch, cl, cn, co, cu, cz, de, dk, ec, ee, eg, es, fi, fr, gb, hr, hu, id, ie, india, ir, it, jp, kr, lr, lu, lv, mx, nl, no, nz, pe, pk, pl, pr, ps, pt, ro, rs, sk, tn, ua, uy, va, ve, hn, ht, md, pa, sm, sv, mt, mm, to, gt, kz, qa, sa, jo, ma, ru, gbSct].filter(isVisible)
 
 	// true while flight-mode downloads are in progress, to show it on the toggle
 	const [caching, setCaching] = useState(false)
@@ -238,13 +236,25 @@ function App() {
 		if (url.items) {
 			loaded = { ...loaded, hiddenCountries: hiddenFrom(ALL_COUNTRIES.map(c => c.code), url.items) }
 		}
-		if (url.sounds) setMusicType(url.sounds[0] as MusicType)
+		if (url.sounds) {
+			const chosen = url.sounds[0] as MusicType
+			setMusicType(chosen)
+			// a link to a rendering this device has unticked shows it for the visit
+			if (loaded.hiddenSounds.includes(chosen)) {
+				loaded = { ...loaded, hiddenSounds: loaded.hiddenSounds.filter(s => s !== chosen) }
+			}
+		} else {
+			// no link: start on 🎺, or on the first rendering still ticked
+			const first = MUSIC_TYPES.find(m => !loaded.hiddenSounds.includes(m.type))
+			if (first) setMusicType(first.type)
+		}
 		if (url.uiLanguage) loaded = { ...loaded, uiLanguage: url.uiLanguage as typeof loaded.uiLanguage }
 		if (url.theme) loaded = { ...loaded, theme: url.theme }
 		// (the rendering a link chose is not among them: it is not a setting, and
 		// baab does not keep it)
 		urlChose.current = new Set([
 			...(url.items ? ['hiddenCountries' as const] : []),
+			...(url.sounds ? ['hiddenSounds' as const] : []),
 			...(url.uiLanguage ? ['uiLanguage' as const] : []),
 			...(url.theme ? ['theme' as const] : []),
 		])
@@ -334,24 +344,35 @@ function App() {
 			audio.stopSound()
 		}
 
-		// flight mode: cache every available recording of every visible country.
-		// The instrumental renderings share one file, so de-duplicate the urls.
-		const visible = ALL_COUNTRIES.filter(c => !next.hiddenCountries.includes(c.code))
+		// the current rendering just unticked: move to the first one still ticked
+		if (next.hiddenSounds.includes(musicType)) {
+			const first = MUSIC_TYPES.find(m => !next.hiddenSounds.includes(m.type))
+			if (first) {
+				setMusicType(first.type)
+				audio.stopSound()
+			}
+		}
+
+		// flight mode: cache every recording of every visible country in every
+		// rendering ticked in 👂 — the ticks are what say what to download.
 		// (a score's file is its melody text, cached the same way)
-		const urlsFor = (countries: typeof visible) => [...new Set(
-			countries.flatMap(c => MUSIC_TYPES
+		const visible = ALL_COUNTRIES.filter(c => !next.hiddenCountries.includes(c.code))
+		const ticked = MUSIC_TYPES.filter(m => !next.hiddenSounds.includes(m.type))
+		const urlsFor = (countries: typeof visible, types: typeof ticked) => [...new Set(
+			countries.flatMap(c => types
 				.filter(m => hasType(c, m.type))
 				.map(m => clipUrl(clipFor(c, m.type)))
 				.filter((u): u is string => u !== null)))]
 		if (next.flightMode && !settings.flightMode) {
-			// just switched on: cache everything currently visible
-			cacheAudioUrls(urlsFor(visible))
+			// just switched on: cache everything currently visible and ticked
+			cacheAudioUrls(urlsFor(visible, ticked))
 		} else if (next.flightMode) {
-			// already on: cache only the countries that just became visible
+			// already on: the countries that just became visible, and the
+			// renderings that were just ticked again
 			const fresh = visible.filter(c => settings.hiddenCountries.includes(c.code))
-			if (fresh.length > 0) {
-				cacheAudioUrls(urlsFor(fresh))
-			}
+			const reticked = ticked.filter(m => settings.hiddenSounds.includes(m.type))
+			const urls = [...new Set([...urlsFor(fresh, ticked), ...urlsFor(visible, reticked)])]
+			if (urls.length > 0) cacheAudioUrls(urls)
 		}
 
 		setSettings(next)
@@ -400,7 +421,7 @@ function App() {
 	// the anthem sound file(s) of a country in the selected rendering (an array
 	// when it's a general-intro-then-instrument sequence)
 	// what to play for a country in the selected rendering
-	const anthemClip = (c: Country) => clipFor(c, musicType)
+	const anthemClip = (c: Country) => clipFor(c, musicType, settings.skippedIntros)
 	const byCode = (code: string) => ALL_COUNTRIES.find(c => c.code === code)
 
 	// the game: recognise the country from its anthem — the cards keep their
@@ -461,7 +482,7 @@ function App() {
 		// the clip of a dealt code, in the room's rendering when it holds one
 		promptUrl: (code, sound) => {
 			const country = byCode(code)
-			return country ? clipFor(country, musicOf(sound ?? null) ?? musicType) : ''
+			return country ? clipFor(country, musicOf(sound ?? null) ?? musicType, settings.skippedIntros) : ''
 		},
 		urlsOf: clip => {
 			const url = clipUrl(clip)
@@ -636,7 +657,7 @@ function App() {
 							audio.stopSound()
 						}}
 					>
-						{MUSIC_TYPES.map(m => (
+						{MUSIC_TYPES.filter(m => !settings.hiddenSounds.includes(m.type) || m.type === musicType).map(m => (
 							<option key={`music-${m.type}`} value={m.type}>{m.icon} {t(m.key)}</option>
 						))}
 					</select>
@@ -644,6 +665,13 @@ function App() {
 						settings={settings}
 						shareUrl={shareUrl}
 						countries={settingsCountries}
+						// every rendering, and how many of the countries shown have it —
+						// what ✈️ would download for each
+						sounds={MUSIC_TYPES.map(m => ({
+							type: m.type,
+							label: `${m.icon} ${t(m.key)}`,
+							count: ALL_COUNTRIES.filter(c => !settings.hiddenCountries.includes(c.code) && hasType(c, m.type)).length,
+						}))}
 						caching={caching}
 						cachedCount={cachedCount}
 						locked={game.roundOn || race.on}
@@ -715,7 +743,7 @@ function App() {
 							sweepReady: race.canSweep,
 							onReplay: () => {
 								const country = race.target ? byCode(race.target) : undefined
-								if (country) audio.play(clipFor(country, heard))
+								if (country) audio.play(clipFor(country, heard, settings.skippedIntros))
 							},
 							onGiveUp: race.skip,
 						} : {

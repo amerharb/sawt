@@ -33,8 +33,6 @@
 	"music.vocal": "ขับร้องเดี่ยว",
 	"music.choral": "ประสานเสียง",
 	"music.notes": "โน้ตเพลง (สด)",
-	"music.intro": "ดนตรีนำ",
-	"music.introInstrument": "ดนตรีนำ + บรรเลง",
 	"display.group": "การ์ดแสดง",
 	"display.flag": "ธง",
 	"display.name": "ชื่อ",
@@ -196,5 +194,13 @@
 	"baab.deleteYes": "ใช่ ลบทั้งหมด",
 	"baab.deleteCancel": "เก็บไว้",
 	"baab.deleted": "ลบบัญชีของคุณแล้ว",
-	"baab.privacy": "ความเป็นส่วนตัว"
+	"baab.privacy": "ความเป็นส่วนตัว",
+	"group.intros": "บทนำ",
+	"intro.drum": "รัวกลอง",
+	"intro.fanfare": "แตรฟันแฟร์",
+	"intro.prelude": "บทโหมโรง",
+	"intro.played": "เล่น",
+	"intro.skipped": "ข้าม",
+	"group.sounds": "เสียง",
+	"sound.countTitle": "ประเทศที่แสดงซึ่งมีเสียงนี้"
 }
