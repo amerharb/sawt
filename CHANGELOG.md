@@ -355,6 +355,27 @@ In this version so far:
     unticked one shows it for that visit. Kept as `hiddenSounds` and synced with
     baab, a saved list hiding all four passed over. Checked in the pane: with 👥
     alone ticked ✈️ cached 8 files, and ticking 🎤 again brought it to 11
+  · **Anthem adds Scotland** — "Flower of Scotland", its eighty-fourth entry and
+    its first anthem that is not one in law: Scotland has none of its own, the
+    United Kingdom's "God Save the King" being the official one, and this is Roy
+    Williamson's song for the Corries of 1965–67, sung as Scotland's anthem at
+    sporting events since 1974. Williamson died in 1990, so the song is in term
+    until the end of 2060 and its rights are still held; it is carried by
+    choice, 0.60.0's rule for national anthems stretched to an unofficial one,
+    as nationalanthems.info carries it — a decision put plainly and taken. 🎺 is
+    Keith Terrett's rendering from that site, CC BY 4.0 and credited, the one
+    free recording: F major at about 100, an introduction quoting the last three
+    bars, two verses and the last line again; 🥁 ends at 6.01 s in the file,
+    before "O", 7.02 s in the site's, picked by ear from three, with no silence
+    there to cut in. 🎼 is the site's sheet read by eye, one verse of 6/8
+    transposed from G to the rendering's F, at 100, chosen over 90 and 108, the
+    last three bars its intro. No 🎤 or 👥 and no free recording with bagpipes:
+    Commons' Royal Scots Dragoon Guards file is a YouTube album copy under a
+    licence its uploader could not give, and the Internet Archive's one take is
+    29 s of street playing under a non-commercial licence. No words: Wikipedia
+    does not print them, being in term; nationalanthems.info prints them in
+    English, Scots and Gaelic, which is open. Its code is `gb-sct`, as in Flag;
+    it is under Europe in ➕/➖ but in no region, as in Flag
 -->
 
 ## [0.64.0] 2026-12-18

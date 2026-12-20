@@ -459,6 +459,13 @@ using them and has to travel with the app:
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — the official
   recording; the first verse and its chorus joined to the third verse's final
   ending, and mixed down to mono for the app
+- 🎺 Scotland — "Flower of Scotland", rendered by Keith Terrett, from
+  [nationalanthems.info](https://nationalanthems.info/sco.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); trimmed and mixed
+  down to mono for the app
+- 🎼 Scotland — the melody transcribed from the sheet on
+  [nationalanthems.info](https://nationalanthems.info/sco.htm),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); transposed to F major
 - 🎼 Puerto Rico — the melody transcribed from the top line of the piano sheet
   on [nationalanthems.info](https://nationalanthems.info/pr.htm),
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); transposed to F minor
