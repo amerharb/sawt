@@ -200,5 +200,7 @@
 	"intro.fanfare": "Fanfare",
 	"intro.prelude": "Vorspiel",
 	"intro.played": "wird gespielt",
-	"intro.skipped": "wird übersprungen"
+	"intro.skipped": "wird übersprungen",
+	"group.sounds": "Klänge",
+	"sound.countTitle": "Angezeigte Länder, die es haben"
 }

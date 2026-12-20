@@ -345,6 +345,16 @@ In this version so far:
     saved list this build does not know is passed over. 📣 and 🎻 were picked from
     four candidates each. Checked in the pane: Russia's 🎺 from 0 s with 📣 on and
     from 2.55 s with it off
+  · **Anthem lists its renderings in 👂, for what to keep** — 🎺, 🎤, 👥 and 🎼, each
+    with a checkbox and the number of the countries shown that have it, 83, 3, 8
+    and 80 with every country shown, as the other apps list their languages. An
+    unticked rendering leaves the app bar's menu and what ✈️ downloads, so the
+    counts say what caching would take; ticking one again with ✈️ on fetches it.
+    The last one ticked cannot be unticked, so the menu is never empty;
+    unticking the one playing moves to the first still ticked; and a link to an
+    unticked one shows it for that visit. Kept as `hiddenSounds` and synced with
+    baab, a saved list hiding all four passed over. Checked in the pane: with 👥
+    alone ticked ✈️ cached 8 files, and ticking 🎤 again brought it to 11
 -->
 
 ## [0.64.0] 2026-12-18

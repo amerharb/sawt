@@ -105,7 +105,12 @@ Each plays the whole anthem, its intro included, unless ⚙️'s 👂 skips that
 of intro: three switches, 🥁 a drum roll, 📣 a fanfare and 🎻 a prelude, and a
 kind switched off starts the anthem after it, whatever the type. The drum roll
 starts off and the other two on.
-They are kept with the other settings and follow a signed-in player. Until
+They are kept with the other settings and follow a signed-in player, as is the
+list of the four types above them in 👂: each with a checkbox and the number of
+the countries shown that have it, an unticked type leaving the app bar's menu
+and what ✈️ downloads — so the counts say what caching would take. The last type
+ticked cannot be unticked, and a link to an unticked type shows it for that
+visit. Until
 0.65.0 there were also 🥁 **Intro**, the opening alone, and 🥁🎺 **Intro +
 Instrument**, and 🎺 started after the intro. 🎤 and 👥 apply to countries with that kind of sung
 recording, and 🎼 to those whose melody has been written out; a country without

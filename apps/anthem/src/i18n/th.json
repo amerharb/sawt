@@ -200,5 +200,7 @@
 	"intro.fanfare": "แตรฟันแฟร์",
 	"intro.prelude": "บทโหมโรง",
 	"intro.played": "เล่น",
-	"intro.skipped": "ข้าม"
+	"intro.skipped": "ข้าม",
+	"group.sounds": "เสียง",
+	"sound.countTitle": "ประเทศที่แสดงซึ่งมีเสียงนี้"
 }

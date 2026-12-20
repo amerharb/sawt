@@ -200,5 +200,7 @@
 	"intro.fanfare": "Φανφάρα",
 	"intro.prelude": "Πρελούδιο",
 	"intro.played": "παίζεται",
-	"intro.skipped": "παραλείπεται"
+	"intro.skipped": "παραλείπεται",
+	"group.sounds": "Ήχοι",
+	"sound.countTitle": "Χώρες στην οθόνη που το έχουν"
 }

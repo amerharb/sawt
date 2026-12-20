@@ -200,5 +200,7 @@
 	"intro.fanfare": "Fanfar",
 	"intro.prelude": "Förspel",
 	"intro.played": "spelas",
-	"intro.skipped": "hoppas över"
+	"intro.skipped": "hoppas över",
+	"group.sounds": "Ljud",
+	"sound.countTitle": "Visade länder som har det"
 }

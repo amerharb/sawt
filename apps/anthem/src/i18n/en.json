@@ -200,5 +200,7 @@
 	"intro.fanfare": "Fanfare",
 	"intro.prelude": "Prelude",
 	"intro.played": "played",
-	"intro.skipped": "skipped"
+	"intro.skipped": "skipped",
+	"group.sounds": "Sounds",
+	"sound.countTitle": "Countries shown that have it"
 }

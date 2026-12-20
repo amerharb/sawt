@@ -200,5 +200,7 @@
 	"intro.fanfare": "النفير",
 	"intro.prelude": "الافتتاحية",
 	"intro.played": "تُعزف",
-	"intro.skipped": "تُتخطّى"
+	"intro.skipped": "تُتخطّى",
+	"group.sounds": "الأصوات",
+	"sound.countTitle": "الدول المعروضة التي لديها"
 }

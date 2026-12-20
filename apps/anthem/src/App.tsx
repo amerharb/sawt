@@ -23,7 +23,7 @@ import {
 	toSaved,
 	fromSaved,
 } from './settingsStore'
-import type { IntroKind, SyncedKey } from './settingsStore'
+import type { IntroKind, Rendering, SyncedKey } from './settingsStore'
 import { ensureCached, idbCount, idbClear } from './audioCache'
 import { useAudio, clipUrl, Clip } from './useAudio'
 import { translator, UI_LANGUAGES, uiDirection } from './i18n'
@@ -117,7 +117,7 @@ import { ve } from './countries/ve'
 // sung solo and eight by a choir: a country without the chosen recording stays
 // on the board, greyed out, and a round deals only from those that have it.
 // 🎼 notes left beta long before.
-export type MusicType = 'instrument' | 'vocal' | 'choral' | 'notes'
+export type MusicType = Rendering
 const MUSIC_TYPE_DEFS: { type: MusicType, icon: string, key: string, beta?: boolean }[] = [
 	{ type: 'instrument', icon: '🎺', key: 'music.instrument' },
 	{ type: 'vocal', icon: '🎤', key: 'music.vocal' },
@@ -235,13 +235,25 @@ function App() {
 		if (url.items) {
 			loaded = { ...loaded, hiddenCountries: hiddenFrom(ALL_COUNTRIES.map(c => c.code), url.items) }
 		}
-		if (url.sounds) setMusicType(url.sounds[0] as MusicType)
+		if (url.sounds) {
+			const chosen = url.sounds[0] as MusicType
+			setMusicType(chosen)
+			// a link to a rendering this device has unticked shows it for the visit
+			if (loaded.hiddenSounds.includes(chosen)) {
+				loaded = { ...loaded, hiddenSounds: loaded.hiddenSounds.filter(s => s !== chosen) }
+			}
+		} else {
+			// no link: start on 🎺, or on the first rendering still ticked
+			const first = MUSIC_TYPES.find(m => !loaded.hiddenSounds.includes(m.type))
+			if (first) setMusicType(first.type)
+		}
 		if (url.uiLanguage) loaded = { ...loaded, uiLanguage: url.uiLanguage as typeof loaded.uiLanguage }
 		if (url.theme) loaded = { ...loaded, theme: url.theme }
 		// (the rendering a link chose is not among them: it is not a setting, and
 		// baab does not keep it)
 		urlChose.current = new Set([
 			...(url.items ? ['hiddenCountries' as const] : []),
+			...(url.sounds ? ['hiddenSounds' as const] : []),
 			...(url.uiLanguage ? ['uiLanguage' as const] : []),
 			...(url.theme ? ['theme' as const] : []),
 		])
@@ -331,24 +343,35 @@ function App() {
 			audio.stopSound()
 		}
 
-		// flight mode: cache every available recording of every visible country.
-		// The instrumental renderings share one file, so de-duplicate the urls.
-		const visible = ALL_COUNTRIES.filter(c => !next.hiddenCountries.includes(c.code))
+		// the current rendering just unticked: move to the first one still ticked
+		if (next.hiddenSounds.includes(musicType)) {
+			const first = MUSIC_TYPES.find(m => !next.hiddenSounds.includes(m.type))
+			if (first) {
+				setMusicType(first.type)
+				audio.stopSound()
+			}
+		}
+
+		// flight mode: cache every recording of every visible country in every
+		// rendering ticked in 👂 — the ticks are what say what to download.
 		// (a score's file is its melody text, cached the same way)
-		const urlsFor = (countries: typeof visible) => [...new Set(
-			countries.flatMap(c => MUSIC_TYPES
+		const visible = ALL_COUNTRIES.filter(c => !next.hiddenCountries.includes(c.code))
+		const ticked = MUSIC_TYPES.filter(m => !next.hiddenSounds.includes(m.type))
+		const urlsFor = (countries: typeof visible, types: typeof ticked) => [...new Set(
+			countries.flatMap(c => types
 				.filter(m => hasType(c, m.type))
 				.map(m => clipUrl(clipFor(c, m.type)))
 				.filter((u): u is string => u !== null)))]
 		if (next.flightMode && !settings.flightMode) {
-			// just switched on: cache everything currently visible
-			cacheAudioUrls(urlsFor(visible))
+			// just switched on: cache everything currently visible and ticked
+			cacheAudioUrls(urlsFor(visible, ticked))
 		} else if (next.flightMode) {
-			// already on: cache only the countries that just became visible
+			// already on: the countries that just became visible, and the
+			// renderings that were just ticked again
 			const fresh = visible.filter(c => settings.hiddenCountries.includes(c.code))
-			if (fresh.length > 0) {
-				cacheAudioUrls(urlsFor(fresh))
-			}
+			const reticked = ticked.filter(m => settings.hiddenSounds.includes(m.type))
+			const urls = [...new Set([...urlsFor(fresh, ticked), ...urlsFor(visible, reticked)])]
+			if (urls.length > 0) cacheAudioUrls(urls)
 		}
 
 		setSettings(next)
@@ -633,7 +656,7 @@ function App() {
 							audio.stopSound()
 						}}
 					>
-						{MUSIC_TYPES.map(m => (
+						{MUSIC_TYPES.filter(m => !settings.hiddenSounds.includes(m.type) || m.type === musicType).map(m => (
 							<option key={`music-${m.type}`} value={m.type}>{m.icon} {t(m.key)}</option>
 						))}
 					</select>
@@ -641,6 +664,13 @@ function App() {
 						settings={settings}
 						shareUrl={shareUrl}
 						countries={settingsCountries}
+						// every rendering, and how many of the countries shown have it —
+						// what ✈️ would download for each
+						sounds={MUSIC_TYPES.map(m => ({
+							type: m.type,
+							label: `${m.icon} ${t(m.key)}`,
+							count: ALL_COUNTRIES.filter(c => !settings.hiddenCountries.includes(c.code) && hasType(c, m.type)).length,
+						}))}
 						caching={caching}
 						cachedCount={cachedCount}
 						locked={game.roundOn || race.on}

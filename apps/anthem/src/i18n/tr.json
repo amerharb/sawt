@@ -200,5 +200,7 @@
 	"intro.fanfare": "Fanfar",
 	"intro.prelude": "Prelüd",
 	"intro.played": "çalınır",
-	"intro.skipped": "atlanır"
+	"intro.skipped": "atlanır",
+	"group.sounds": "Sesler",
+	"sound.countTitle": "Gösterilen ve buna sahip ülkeler"
 }

@@ -200,5 +200,7 @@
 	"intro.fanfare": "号角",
 	"intro.prelude": "序曲",
 	"intro.played": "播放",
-	"intro.skipped": "跳过"
+	"intro.skipped": "跳过",
+	"group.sounds": "声音",
+	"sound.countTitle": "显示的国家中拥有此声音的"
 }
