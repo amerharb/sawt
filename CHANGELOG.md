@@ -333,9 +333,12 @@ In this version so far:
     four choices in the menu, and 🎺 and 👥 starting Russia from 0 s
   · **Anthem plays or skips each kind of intro** — ⚙️'s 👂 has three switches, 🥁
     a drum roll, 📣 a fanfare and 🎻 a prelude, the three kinds every intro is
-    labelled with, all on to start. A kind switched off starts the anthem after
-    it, whatever the rendering: 🎺, 🎤 and 👥 from the recording's `intro`, 🎼 from
-    its tune; a melody never carries a drum roll, so 🥁 only skips into a
+    labelled with. The drum roll starts off, a few seconds of unpitched rolling
+    that tells a child nothing, and the fanfare and the prelude on, being the
+    anthem's own music; a player who never touched the switches, or whose
+    settings predate them, gets that. A kind switched off starts the anthem
+    after it, whatever the rendering: 🎺, 🎤 and 👥 from the recording's `intro`, 🎼
+    from its tune; a melody never carries a drum roll, so 🥁 only skips into a
     recording. Today 8 instrumental intros are drum rolls, 15 recordings and 8
     melodies open on a fanfare, and 18 recordings and 7 melodies on a prelude.
     Kept as `skippedIntros` with the other settings and synced with baab; a

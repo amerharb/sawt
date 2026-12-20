@@ -102,8 +102,9 @@ Sister project of [Flag](../flag),
   a few hundred bytes of text instead of a recording
 
 Each plays the whole anthem, its intro included, unless ⚙️'s 👂 skips that kind
-of intro: three switches, 🥁 a drum roll, 📣 a fanfare and 🎻 a prelude, all on
-to start, and a kind switched off starts the anthem after it, whatever the type.
+of intro: three switches, 🥁 a drum roll, 📣 a fanfare and 🎻 a prelude, and a
+kind switched off starts the anthem after it, whatever the type. The drum roll
+starts off and the other two on.
 They are kept with the other settings and follow a signed-in player. Until
 0.65.0 there were also 🥁 **Intro**, the opening alone, and 🥁🎺 **Intro +
 Instrument**, and 🎺 started after the intro. 🎤 and 👥 apply to countries with that kind of sung

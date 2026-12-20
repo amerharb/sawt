@@ -47,7 +47,9 @@ export type Settings = {
 	// covers every country, including hidden ones, so a card keeps its slot when shown.
 	randomOrder: string[],
 	// the kinds of intro not to play: a rendering whose intro is one of these
-	// starts after it. Empty — every intro played — is the default
+	// starts after it. The drum roll is skipped by default, a few seconds of
+	// unpitched rolling that tells a child nothing; a fanfare and a prelude
+	// are played, being the anthem's own music
 	skippedIntros: IntroKind[],
 }
 
@@ -60,7 +62,7 @@ export const DEFAULT_SETTINGS: Settings = {
 	roundLength: 20,
 	sortMode: 'code',
 	randomOrder: [],
-	skippedIntros: [],
+	skippedIntros: ['drum'],
 }
 
 const STORAGE_KEY = 'anthem:settings'
