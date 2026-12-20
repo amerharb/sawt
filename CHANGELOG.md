@@ -9,374 +9,174 @@ Each app also keeps its own `CHANGELOG.md`, covering the years it spent as a
 separate repository up to 0.17.0. Those files are frozen — everything from
 0.18.0 onwards is recorded here.
 
-## [0.65.0] (unreleased)
-<!--
-Deployment pendings, if still open by release time:
-  · production runs sada 0.13.1, saha 0.8.1 and baab 0.7.1, more than the
-    0.13.0, 0.8.0 and 0.7.0 that 0.47.0 to 0.65.0 need — the apps' open event,
-    Dino's rounds and 🏟️, the feedback sheet, sign-in's per-app settings,
-    deleting the account with a mailed code (baab's sudo, 0.5.0), the notice's
-    letters and sealed address (baab 0.6.0), and Time, which all three now know:
-    sada its opens, 💬 and language reports (0.13.0), baab its sign-in and
-    settings (0.7.0), saha its courtyard (0.8.0). Each reports its version at
-    /health, which is the check; all three answered on 2026-12-19
-  · after the merge, that Vercel started eleven production builds: 0.47.0's
-    merge started none, and 0.48.0's was the push that took both live; 0.49.0's
-    to 0.62.0's started all ten, and 0.63.0's and 0.64.0's all eleven, Time's
-    first among them in 0.63.0. The merge commit's statuses on GitHub show them,
-    and the Vercel CLI, logged in now, can see each project
-  · Vercel Install Commands: none of the eleven projects sets one, so each runs
-    Vercel's default install, which has built every release; the root
-    README's setup says to override it with `npm ci --include-workspace-root
-    --workspace=<app>`. One of the two is to change
-  · Face's home tile stays beta-gated by choice — its subdomain answers, so
-    it is a one-word change in apps/home/src/apps.ts
-  · Fly.io's data processing agreement: Fly offers it pre-signed, and it
-    becomes active only once the customer signs it (fly.io/documents). The
-    privacy notice says the four services handle the data under their own
-    data processing terms, which for Fly holds once it is signed
-  · a courtyard round on Week's timeline, open since 0.57.0, which local
-    dev cannot reach: a room of two new Weeks (23 names), and one with a Week from 0.56.0 in it
-    (the days alone, the months and seasons dimmed)
+## [0.65.0] 2026-12-20
 
-Open questions carried in:
-  · the feedback sheet's strings were machine-drafted in eight languages —
-    68 dictionaries, Week's Hebrew included — and have not had a native
-    reader. Arabic first, since it is in front of children; the keys are the
-    21 `feedback.*` in every app's i18n/<lang>.json. The sign-in strings
-    want the same reader: the 40 `baab.*` keys and `tab.profile`, drafted the
-    same way. Thirty were proofread once — the hash made a keyed one, not an
-    encrypted one, and Arabic's, Greek's and Hebrew's forms made neutral
-    rather than masculine — and the eight for deleting the account and the
-    privacy link and the two for the mail language not yet; none by anyone
-    whose language they are. The privacy notice's Arabic, German and Swedish
-    want one more than any of these, binding as much as its English. So do
-    Colour's Spanish and Turkish names and their `language.es` and
-    `language.tr` in eight dictionaries, drafted in 0.52.0 and 0.53.0,
-    Week's Spanish dictionary, all 172 keys, drafted in 0.59.0, Verb's 28
-    Spanish words with its `language.es` in eight dictionaries, drafted in
-    0.60.0, and Colour's fifteen and Week's 23 Portuguese names with their
-    `language.pt` in eight and ten dictionaries, drafted in 0.61.0
-  · six apps have no round length — color, week, face, number, verb and
-    dino — so their 🕹️ tab is the animals alone. Adding one is a real setting
-    with storage and url state behind it, and on a fifteen-colour board 20 and
-    50 would both mean the whole thing. Dino is one where it bites: ten
-    cards, so the board is the round every time. Number is the other since
-    0.56.0: in English and German, and in Swedish since 0.57.0, its board is
-    105 cards, and so is a round
-  · English 0–12 are still the recordings of an archive.org upload
-    (numbers0-100englishpronouciation) that states no licence, where thirteen
-    and up are Ava's, Edge's voice; the same upload's 21–100 were passed over
-    for that in 0.56.0. Recording 0–12 with Ava would make English one voice
-    and settle it, heard on a review page beside thirteen first
-  · German's 84 number words past twenty were machine-drafted in 0.56.0 and
-    heard on a review page, but have not been read by a German speaker. They
-    count as German is said, hundert and tausend rather than einhundert and
-    eintausend, by choice
-  · ARCHITECTURE.md §12 is two machines side by side and describes only the
-    solo one's states. It should be one drawing covering both — learn, alone's
-    ready/preparing/round, and hosting or joining a room with saha's four
-    phases inside each — and a table of what every control does in every
-    state. Drafted in 0.41.0 and reverted: the diagram sprawled and the table
-    was hard to read. Worth doing properly rather than quickly; the courtyard
-    doors belonging to *ready* since 0.42.0 leaves it one exception fewer
-  · §12's four solo states are still unnamed in `useGame`. Naming them,
-    keeping "a result is showing" beside them as a flag, and posting the edges
-    to sada by name is the step that section was written for
-  · the item lists still lock for the whole of a room, not just for a round.
-    saha 0.6.0's `retune` carries a pool as well as a sound, so the same
-    message would open them — if the board changing between rounds is wanted
-  · Australia's 🎤 is open. Peter Dawson's 1927 is public domain and is the
-    Australian voice for this anthem, but it runs 173 s against the 88 s of
-    the longest vocal in the app, and opens on an orchestral introduction none
-    of the others has — so it would have to be cut to one verse first
-  · China and Pakistan carry no words. Tian Han died in 1968, which frees his
-    in China, where the term is life plus fifty, and not until 2039 where it
-    is life plus seventy; Hafeez Jalandhari died in 1982, so Pakistan's wait
-    until 2033 at home and 2053 abroad. Iran's are carried here on Iranian law
-    with the places that reasoning fails written out beside them; China could
-    go the same way
-  · Pakistan, Finland, Brazil and Estonia have no 🎤 or 👥. The free sung
-    recordings found were all acoustic-era 78s (Finland's 1929 Odeons,
-    Brazil's 1917 Celestino, Estonia's of 1908 and 1927), judged too poor; the
-    clean ones are not free — Pakistan's 2022 re-recording and Brazil's
-    government recordings are tagged for the composition only, and IMSLP's
-    1955 Coral Paulistano is public domain in Brazil but not in the United
-    States until 2056
-  · Romania's words are the English Wikipedia's text of the law, the one
-    in its wording, which still differs from Law 75/1994's own in a little
-    punctuation and in "Viața-n" for "Viață-n". Kept as fetched, as every
-    country's are; Egypt is the one reshaped by hand
-  · Bangladesh's 🎼 rests on Johan Schoone's engraving, CC BY-SA 3.0 — the
-    first share-alike source in Anthem's credits. Only the voice line is
-    taken and Tagore's notes are public domain, so a credit is all it asks
-    here, but a share-alike source is new ground
-  · the Philippines is left out on Republic Act 8491, which forbids the
-    anthem "for mere recreation, amusement or entertainment" outside a short
-    list of occasions, and wants Julián Felipe's arrangement. Its words are
-    free — the act itself prints them — and the Navy Band's tape is public
-    domain; the law is the whole question
-  · the places on amerharb.com's visit page not in Anthem, looked at in 0.55.0:
-    Bulgaria and Slovakia joined; Bosnia and Herzegovina's music is Dušan
-    Šestić's (born 1946), its copyright the state's; Morocco's music (Léo
-    Morgan, died 1984) and words (Ali Squalli Houssaini, died 2018) are in term,
-    and it joined in 0.62.0 on the rule of 0.60.0; Gibraltar's anthem is God
-    Save the King, its own 1994 song in term; and Iceland's are free, but its
-    1983 anthem act forbids performing or publishing it in any form but the
-    original, or in trade, on pain of up to two years in prison — left out, like
-    the Philippines. Scotland has no anthem of its own
-  · Lithuania is left out on its anthem law, which says the anthem may not
-    be used "as applied music — for background, advertising, in
-    entertainment montages and similar purposes". Its words and music are
-    Vincas Kudirka's, who died in 1899, so the law is the whole question, as
-    it is for the Philippines and Iceland. The law's own page refuses
-    scripts; the sentence is quoted from it in two other sources, and the
-    Lithuanian encyclopedia says the same
-  · Azerbaijan's words are carried as Ahmad Javad's, as both anthem laws and
-    the president's site have them. Some scholars give them to Jamo bey
-    Jabrayilbeyli, who died in 1965, because the poem was first printed in
-    1919 over "Cəmo bəy". If so, they are in term until the end of 2035
-    where the term is seventy years after death, though not in Azerbaijan,
-    which leaves the anthem outside copyright, nor in the United States,
-    where they were published in 1919
-  · the Dominican Republic waits on a call about its law. José Reyes's music
-    (he died in 1905) and Emilio Prud'Homme's words (he died in 1932) are
-    free, but Law 210-19 of 2019 allows the anthem at solemn public or
-    private events "siempre que por su propia naturaleza la actividad
-    constituya una exaltación a los valores patrios", and counts changing
-    its words or its musical tempo as an outrage — the kind of question
-    Slovakia's act raised
-  · Costa Rica is left out on its law, like the Philippines. Ley 551 of
-    1949 says the anthem "sólo deberá ejecutarse en ocasión de actos
-    oficiales y celebraciones patrióticas", and the regulation of 2008
-    (decree 34616-MEP-C) lists the only other uses allowed: schools,
-    officially sponsored cultural and sports events, and broadcasts at the
-    start or end of programming. Its words (José María Zeledón, died 1949)
-    and music (Manuel María Gutiérrez, died 1887) are free, and the Navy
-    Band's recording is public domain; the law is the whole question
-  · Puerto Rico's 🎺 is the Navy Band's 1860s danza, chosen by ear over its
-    recording of the march Ley Núm. 2 has at government ceremonies, and its
-    🎼 was read from a 548 px sheet and checked against both Navy recordings,
-    not against a second score. Its words are the law's, shaped by hand
-    like Egypt's, so fetch-lyrics.py refuses to overwrite either
-  · Anthem's country names are Map's but for two older ones: Andorra's Greek,
-    Ανδόρρα where Map has Ανδόρα, and the United States' Swedish, USA where
-    Map and Flag have Amerikas förenta stater. Which way each should go is
-    open. Ecuador's Greek was matched to Map's Εκουαδόρ in 0.55.0, though
-    Greek often says Ισημερινός
-  · the Ghibli prompts were not recorded. `art/ghibli/README.md` leaves a
-    column for them; the eleventh animal is made in the same voice only if
-    they are found
-  · Window Seat's spacing in the join field — 0.25em as today, 0.1em, or the
-    font's own one-stroke gap — and where else it should go. Since 0.50.0 it
-    holds the capitals and - . / : \ as well as the digits, so these fit
-    whole: Number's cards (`face(n)`, the one place the digit is the content,
-    with a narrow no-break space from 1 000 up since 0.56.0), the courtyard
-    scoreboard's points, the score chip's `3 / 10`, `2` and `1`, and ⚙️'s
-    cache count. The timer fits only as `m:ss` — under a minute it says
-    `45 s`, and the small letters are not in the font — and the version's `v`
-    is not either. To be shown side by side with the system font before any is
-    chosen
-  · the mail provider: Resend, Inc. is a US company and sends through
-    Amazon Web Services, its subprocessor list says, even with the domain on
-    its Frankfurt region. Moving sign-in mail to a European provider on its
-    own infrastructure — Lettermint and Scaleway's Transactional Email the
-    closest fits — is in baab's TODO.md; the privacy notice's table changes
-    with it. The other services under sawt: Neon runs on AWS too (its EU
-    regions are AWS regions), Vercel's regions carry AWS's own names (fra1
-    is eu-central-1, arn1 eu-north-1), and Fly.io runs on its own hardware.
-    All four are US companies, which the notice says under its table
-  · Vercel's Node: `engines` (≥ 24) overrides each project's own setting —
-    Number's still says 20.x, which its builds log as not applying — and a
-    range takes the newest major Vercel offers, 24 today. The day Vercel adds
-    26 it moves there alone, where CI's `node-version: 24` moves only by
-    hand; `"node": "24.x"` would hold Vercel with CI, if that is wanted
-  · one ask of baab left of three: `/v1/verify` answers `{status:"ok"}`
-    where returning the profile would save every sign-in a round trip. baab
-    0.4.0 answered the other two — CORS allows `DELETE`, so the way out can
-    be called from an app, and settings are per app (`/v1/settings/{app}`),
-    which is what every app syncs with
-  · a session lasts 180 days from sign-in whatever its use: baab records
-    `last_seen_at` but never moves `expires_at`, so a daily player is signed
-    out on day 180 like one who never came back. Sliding it would be baab's
-    change, in `profile_by_session`
-  · San Marino plays the anthem as it stands. A constitutional law of
-    September 2025 left its music and words to an ordinary law, and the bill
-    for it, before the Council in 2026, would set an official instrumental
-    version and words revised from Carducci with a living co-author. When it
-    passes, the recording and 🎼 follow the official version and the words
-    are looked at again — nothing flags it, so it is checked by hand
-  · Tonga's and San Marino's 🎺 are renderings from nationalanthems.info,
-    not performances, as Palestine's is: the Navy Band never recorded either.
-    Tonga's is Keith Terrett's; San Marino's page names no maker. A played
-    recording, freely licensed, would replace either
-  · Myanmar's words rest on its 2019 copyright act, which leaves the
-    constitution unprotected, and the constitution sets them out: they are
-    U Sein Mya Maung's 1947 rework of Saya Tin's song, and his death year was
-    not found. Its 2010 anthem law forbids undignified use, read as a rule of
-    dignity rather than a block on a learning game. Dropping the words is two
-    lines if that reading is doubted
-  · Guatemala's decree 43-97 forbids singing a shortened version. The app
-    sings nothing — 🎺 and 🎼 play what the Navy Band plays, a stanza and the
-    chorus — so it is not read as a block
-  · Kazakhstan, since 0.60.0, is carried on Kazakh law, as Iran is on
-    Iran's: the anthem is a state symbol whose music and words are set out
-    in constitutional law 258-III, and article 8 of the copyright law leaves
-    state symbols and laws outside copyright. Where the term is life plus
-    seventy it is a song like any other — Qaldayaqov's music protected until
-    the end of 2062, Najimedenov's words until 2053, and Nazarbayev, who
-    revised them, living. The same law forbids building other works on the
-    anthem; 🎼 is the tune itself, so it is not read as a block. 🎼 rests on
-    Philip Schäfer's engraving, CC BY 4.0 on nationalanthems.info and CC
-    BY-SA 3.0 on Commons, credited both ways
-  · since 0.60.0 an anthem still in its author's term is carried by choice, as
-    the anthem sites carry it: Qatar and Saudi Arabia came in so, their files
-    saying it is a choice and not a licence, with the term written out.
-    Recordings are unchanged, carried only when the performance is free. Jordan
-    came in on it next, and Morocco in 0.62.0. The rule opens what was left on
-    terms alone — Bosnia and Herzegovina, and China's and Pakistan's words — but
-    not the countries left out on anthem laws (the Philippines, Iceland,
-    Lithuania, Costa Rica), nor Greenland, which has no free recording
-  · Qatar has no 🎼. nationalanthems.info's sheet is a 630 × 414 scan whose
-    tune cannot be read note by note, the Navy Band plays it inside full
-    harmony, and BitMidi's two files are the anthem of 1954 to 1996. A
-    legible sheet would settle it (midi/README.md, "Not yet sourced")
-  · Morocco's words are Wikipedia's with one word corrected by hand, line 8's
-    "ذِكْرَىٰ" to "ذِكْرُ", the "ذكر" of the official text in the annex to Dahir
-    1-05-99 of 2005, so fetch-lyrics.py refuses to overwrite them, as it does
-    Egypt's and Puerto Rico's. Its 🎼 MIDI stays out of the repository: the
-    Commons file is tagged PD-self, but its track names are those of the 1991
-    World Atlas set, so the tag is not trusted. The tune was checked against the
-    dahir's score, which is the source that settles it
-  · Time's Arabic display words, since 0.63.0: the on-the-hour "الساعة الرابعة",
-    and "والنصف إلا خمس دقائق" for 25 past and "والنصف وخمس دقائق" for 35, are
-    choices; they and Time's own Arabic interface strings want a reader
-  · Time's German, since 0.63.0: its 18 interface strings of its own and its
-    clips have not been read by a German speaker — the face was heard and kept,
-    the flip clock checked only in the pane
-  · a courtyard in Time races in fives, the flip clock's 1440 minutes being more
-    than saha takes a player, and without the solo hand's easy pairs, saha
-    dealing at random. A room with a face in it races the morning
-  · local dev keeps sada off in Time's `.env.local`, sada admitting localhost,
-    so 💬 is not drawn there; a sada running locally, as baab is, would bring it
-    back without touching production's numbers
-  · Time's Swedish, since 0.64.0: its 18 interface strings of its own and its
-    clips have not been reviewed, the strings not proofread and the clips not
-    heard. The three readings — "tjugo över fyra", "sexton noll fem" and
-    "klockan sexton" — were chosen before recording; "midnatt" for 00:00 only by
-    analogy with Arabic's 00 hour
-  · Edge refused most Swedish requests for a while on 2026-12-18, from both its
-    Swedish voices, while it went on answering English. The clips were then
-    recorded one at a time with retries, which `tools/regen-audio.py` does not
-    do on its own; it gives up on the first clip Edge will not say
+Time speaks Spanish. Anthem adds Russia and Scotland, takes 🎤 and 👥 out of beta,
+plays every rendering whole, lets each kind of intro be played or skipped, and
+lists its renderings for what to keep.
 
-In this version so far:
-  · **Time speaks Spanish, and in Spanish** — a fifth interface language and a
-    fifth voice, Elvira, from Spain, the one Week's, Colour's and Verb's Spanish
-    is in. The face puts the hour first, as Arabic does, and from twenty-five to
-    counts the next hour less the minutes, Spain's way: "las cuatro y cuarto",
-    "las cuatro y media", "las cinco menos veinte", "las cinco menos cuarto",
-    and on the hour "las cuatro en punto", one clip, "la una" singular. The flip
-    clock joins the minutes with "y", the hours feminine — "las dieciséis y
-    cinco", "las nueve y treinta", "las veintiuna y diez", "las cero y quince" —
-    and on the hour says "las dieciséis horas", as 24-hour times are announced,
-    one o'clock "la una". The four readings were chosen before recording, over
-    "veinte para las cinco", "son las cuatro", "las dieciséis cero cinco" and
-    "en punto" on the flip clock. The hours lead on on both clocks, and the
-    minutes open on "y", a vowel a cut finds no silence before, so every Spanish
-    hour is recorded by comma, "las cuatro," — `COMMA_LEADS` in the recording
-    tool. 35 and 107 clips, recorded one by one with retries. Of the 170
-    interface strings, 148 are the other apps' Spanish, Week's dictionary being
-    the only full one, and 21 are Time's own; `language.es` joins the other four
-  · **Anthem adds Russia** — Государственный гимн Российской Федерации, its
-    eighty-third country, carried on Russian law as Kazakhstan is on Kazakh law:
-    federal constitutional law 3-FKZ of 2000 makes the anthem an official state
-    symbol and the Civil Code, article 1259(6), leaves state symbols outside
-    copyright. Alexandrov's music (died 1946) is free everywhere; Mikhalkov's
-    words (died 2009) are in term until 2079 where the term is life plus seventy
-    and are carried there by choice. The law wants the anthem played exactly as
-    approved, lists its occasions without making them the only ones, and leaves
-    its use in other works to the President; the app plays the anthem itself and
-    🎼 is its tune, so none of these was read as a block, a reading weighed and
-    accepted before Russia went in. 🎺 is the Navy Band's, in C major at about
-    81, the official score's form: the opening chord under its fermata, the
-    verse and chorus once, the final ending; 🥁 ends at 2.55 s in the file, 2.59
-    s in the band's, picked by ear from three. 👥 is the Kremlin's official 2001
-    recording, the Presidential Orchestra and the State Kremlin Capella, CC BY
-    4.0 and credited: it sings three verses, so verse 1 and its chorus are
-    joined to verse 3's final ending at bar 19, which both sing alike, 75.5 s. 🎼
-    is the top line of the official score in the law's annex, ♩ = 76 as printed,
-    chosen by ear over 81 and 72, with the opening chord's top C as its intro;
-    the Commons MIDI was set aside, being the Soviet anthem's, with even eighths
-    where the 2000 edition is dotted and a held C where it leaps to F. The words
-    are the three verses with the chorus after each, as the annex prints them.
-    No 🎤
-  · **Anthem's 🎤 and 👥 come out of beta** — the sound menu offers the solo voice
-    and the choir in production, where until now they showed only in
-    development. Three countries are sung solo, Switzerland, Czechia and the
-    United States, and eight by a choir, Azerbaijan, Bangladesh, Chile, Czechia,
-    the United Kingdom, Indonesia, South Korea and, in this version, Russia. A
-    country without the chosen recording stays on the board greyed out, and a
-    round deals only from those that have it, as for 🥁; the labels were already
-    in all eight interface languages. The open question that kept them back,
-    that too few countries could answer in them, is closed by the choice
-  · **Anthem plays every rendering whole** — the sound menu loses 🥁 Intro and 🥁🎺
-    Intro + Instrument, and keeps 🎺, 🎤, 👥 and 🎼, each of which now plays the
-    whole anthem, its intro included: 🎺 no longer starts after the intro, 🎤 and
-    👥 no longer start at theirs, and 🎼 plays its melody file's intro and tune
-    both. The intro is to come back as a setting of its own, to play or skip it
-    whatever the rendering, so each recording's `intro` and the melody file's
-    empty line are kept. A link with `?s=intro` or `?s=introInstrument`, or a
-    courtyard held to either by an older build, is passed over and falls back to
-    the child's own rendering, as any unknown value does. `music.intro` and
-    `music.introInstrument` leave all eight dictionaries. Checked in the pane:
-    four choices in the menu, and 🎺 and 👥 starting Russia from 0 s
-  · **Anthem plays or skips each kind of intro** — ⚙️'s 👂 has three switches, 🥁
-    a drum roll, 📣 a fanfare and 🎻 a prelude, the three kinds every intro is
-    labelled with. The drum roll starts off, a few seconds of unpitched rolling
-    that tells a child nothing, and the fanfare and the prelude on, being the
-    anthem's own music; a player who never touched the switches, or whose
-    settings predate them, gets that. A kind switched off starts the anthem
-    after it, whatever the rendering: 🎺, 🎤 and 👥 from the recording's `intro`, 🎼
-    from its tune; a melody never carries a drum roll, so 🥁 only skips into a
-    recording. Today 8 instrumental intros are drum rolls, 15 recordings and 8
-    melodies open on a fanfare, and 18 recordings and 7 melodies on a prelude.
-    Kept as `skippedIntros` with the other settings and synced with baab; a
-    saved list this build does not know is passed over. 📣 and 🎻 were picked from
-    four candidates each. Checked in the pane: Russia's 🎺 from 0 s with 📣 on and
-    from 2.55 s with it off
-  · **Anthem lists its renderings in 👂, for what to keep** — 🎺, 🎤, 👥 and 🎼, each
-    with a checkbox and the number of the countries shown that have it, 83, 3, 8
-    and 80 with every country shown, as the other apps list their languages. An
-    unticked rendering leaves the app bar's menu and what ✈️ downloads, so the
-    counts say what caching would take; ticking one again with ✈️ on fetches it.
-    The last one ticked cannot be unticked, so the menu is never empty;
-    unticking the one playing moves to the first still ticked; and a link to an
-    unticked one shows it for that visit. Kept as `hiddenSounds` and synced with
-    baab, a saved list hiding all four passed over. Checked in the pane: with 👥
-    alone ticked ✈️ cached 8 files, and ticking 🎤 again brought it to 11
-  · **Anthem adds Scotland** — "Flower of Scotland", its eighty-fourth entry and
-    its first anthem that is not one in law: Scotland has none of its own, the
-    United Kingdom's "God Save the King" being the official one, and this is Roy
-    Williamson's song for the Corries of 1965–67, sung as Scotland's anthem at
-    sporting events since 1974. Williamson died in 1990, so the song is in term
-    until the end of 2060 and its rights are still held; it is carried by
-    choice, 0.60.0's rule for national anthems stretched to an unofficial one,
-    as nationalanthems.info carries it — a decision put plainly and taken. 🎺 is
-    Keith Terrett's rendering from that site, CC BY 4.0 and credited, the one
-    free recording: F major at about 100, an introduction quoting the last three
-    bars, two verses and the last line again; 🥁 ends at 6.01 s in the file,
-    before "O", 7.02 s in the site's, picked by ear from three, with no silence
-    there to cut in. 🎼 is the site's sheet read by eye, one verse of 6/8
-    transposed from G to the rendering's F, at 100, chosen over 90 and 108, the
-    last three bars its intro. No 🎤 or 👥 and no free recording with bagpipes:
-    Commons' Royal Scots Dragoon Guards file is a YouTube album copy under a
-    licence its uploader could not give, and the Internet Archive's one take is
-    29 s of street playing under a non-commercial licence. No words: Wikipedia
-    does not print them, being in term; nationalanthems.info prints them in
-    English, Scots and Gaelic, which is open. Its code is `gb-sct`, as in Flag;
-    it is under Europe in ➕/➖ but in no region, as in Flag
--->
+Needs saha ≥ 0.8.0, sada ≥ 0.13.0 and baab ≥ 0.7.0, unchanged from 0.64.0;
+production runs saha 0.8.1, sada 0.13.1 and baab 0.7.1 — each said so at
+`/health` on 2026-12-20.
+
+### Added
+- **Time speaks Spanish** — a fifth interface language and a fifth voice,
+  Elvira, from Spain, the one Week's, Colour's and Verb's Spanish is in. The
+  face puts the hour first, as Arabic does, and from twenty-five to counts the
+  next hour less the minutes, Spain's way: "las cuatro y cuarto", "las cuatro y
+  media", "las cinco menos veinte", and on the hour "las cuatro en punto", one
+  o'clock "la una". The flip clock joins the minutes with "y", the hours
+  feminine — "las dieciséis y cinco", "las cero y quince", "las veintiuna y
+  diez" — and on the hour says "las dieciséis horas", as 24-hour times are
+  announced. The four readings were chosen before recording. Every Spanish hour
+  leads on and the minutes open on "y", a vowel a cut finds no silence before,
+  so each hour is recorded as "las cuatro," with a comma (`COMMA_LEADS` in the
+  recording tool). 35 and 107 clips; of the 170 interface strings, 148 are the
+  other apps' Spanish and 21 Time's own
+- **Anthem adds Russia** — Государственный гимн Российской Федерации, carried on
+  Russian law as Kazakhstan is on Kazakh law: the anthem law of 2000 makes it an
+  official state symbol and the Civil Code leaves state symbols outside
+  copyright. Alexandrov's music is free everywhere; Mikhalkov's words are in
+  term until 2079 where the term is life plus seventy and are carried there by
+  choice. The law wants the anthem played exactly as approved, lists its
+  occasions without making them the only ones, and leaves its use in other works
+  to the President; the app plays the anthem itself and 🎼 is its tune, so none
+  of these was read as a block. 🎺 is the Navy Band's, C major, the official
+  form, its opening chord the 🥁, cut at 2.55 s. 👥 is the Kremlin's official 2001
+  recording, CC BY 4.0 and credited, verse 1 and its chorus joined to verse 3's
+  final ending at bar 19, which both sing alike. 🎼 is the top line of the
+  official score in the law's annex at its printed ♩ = 76, the Commons MIDI set
+  aside as the Soviet anthem's. The words are the three verses with the chorus
+  after each, as the annex prints them
+- **Anthem adds Scotland** — "Flower of Scotland", the first entry that is not
+  an anthem in law: Scotland has none of its own, and this is Roy Williamson's
+  song for the Corries, sung at sporting events since 1974, in term until the
+  end of 2060 and carried by choice, 0.60.0's rule stretched to an unofficial
+  anthem as nationalanthems.info carries it. 🎺 is Keith Terrett's rendering from
+  that site, CC BY 4.0 and credited, the one free recording: F major, an
+  introduction quoting the last three bars, cut at 6.01 s. 🎼 is the site's
+  sheet, one verse of 6/8 in the rendering's F at 100. No 🎤, 👥 or words, and no
+  free recording with bagpipes, which TODO.md now asks for. Its code is
+  `gb-sct`, as in Flag
+- **Anthem plays or skips each kind of intro** — ⚙️'s 👂 has three switches, 🥁 a
+  drum roll, 📣 a fanfare and 🎻 a prelude, the three kinds every intro is
+  labelled with. The drum roll starts off and the other two on. A kind switched
+  off starts the anthem after it, whatever the rendering: 🎺, 🎤 and 👥 from the
+  recording's `intro`, 🎼 from its tune. Eight instrumental intros are drum
+  rolls, fifteen recordings and eight melodies open on a fanfare, and eighteen
+  recordings and seven melodies on a prelude. Kept as `skippedIntros` and synced
+  with baab
+- **Anthem lists its renderings in 👂** — 🎺, 🎤, 👥 and 🎼, each with a checkbox and
+  the number of the countries shown that have it, as the other apps list their
+  languages. An unticked rendering leaves the app bar's menu and what ✈️
+  downloads, so the counts say what caching would take. The last one ticked
+  cannot be unticked, and a link to an unticked one shows it for that visit.
+  Kept as `hiddenSounds` and synced with baab
+
+### Changed
+- **Anthem's 🎤 and 👥 out of beta** — the solo voice and the choir show in
+  production: three countries sung solo and eight by a choir, Russia among them.
+  A country without the chosen recording stays on the board greyed out, and a
+  round deals only from those that have it
+- **Anthem plays every rendering whole** — the menu loses 🥁 Intro and 🥁🎺 Intro +
+  Instrument, and 🎺, 🎤, 👥 and 🎼 each play the whole anthem, intro included,
+  unless 👂's switches skip it. A link with `?s=intro` or `?s=introInstrument`,
+  or a courtyard held to either by an older build, falls back to the child's own
+  rendering
+
+Deployment notes: nothing to configure. After the merge, check that Vercel
+started eleven production builds, as 0.63.0's and 0.64.0's did; that Time offers
+Español in the bar and as its interface language and says a Spanish time on both
+clocks; and that Anthem lists Russia and Scotland, offers four renderings in its
+menu, 🎤 and 👥 among them, and in 👂 has the three intro switches, the drum roll
+off, and the renderings with their counts. New this version: Time's Spanish —
+its 21 interface strings of its own and its clips — has not been reviewed.
+Anthem's new labels, the intro switches and the renderings list, were written in
+its eight languages without a native reader for Arabic, Greek, Thai, Turkish or
+Chinese. Russia's 👥 is two verses joined, a recording re-cut, which its CC BY
+4.0 allows with the change said, as the credit does. Scotland's "Flower of
+Scotland" is an unofficial anthem and a song in term, carried by choice; its 🎺
+is a rendering, not a performance, and TODO.md asks for a free bagpipe recording
+to replace it; its words are open, Wikipedia not printing them and
+nationalanthems.info printing them in English, Scots and Gaelic. The Royal Scots
+Dragoon Guards' "Flower of Scotland" on Commons, shown on the Wikipedia article,
+is ℗ 2009 Scotdisc from YouTube's auto-generated Topic channel, mis-tagged CC
+BY-SA by its uploader, and could be reported there. Still open from 0.64.0:
+Time's Swedish — its 18 interface strings of its own and its clips — has not
+been reviewed, the strings not proofread and the clips not heard; the three
+readings were chosen before recording, "midnatt" for 00:00 among them only by
+analogy with Arabic's 00 hour. Edge refused most Swedish requests for a while on
+2026-12-18, from both its Swedish voices, while it went on answering English;
+the clips were then recorded one at a time with retries, which
+`tools/regen-audio.py` does not do on its own. Still open from 0.63.0: Time's
+Arabic display words — الساعة الرابعة on the hour, and والنصف إلا خمس دقائق and
+والنصف وخمس دقائق for 25 and 35 past — are choices that want a reader, as do its
+own Arabic interface strings; its German, the 18 interface strings of its own
+and the clips, has not been read by a German speaker, the face heard and kept,
+the flip clock checked in the pane. A courtyard in Time races in fives and
+without the solo hand's easy pairs, saha dealing at random. Local dev keeps sada
+off in Time's `.env.local`, sada admitting localhost, so 💬 is not drawn there.
+Still open from 0.62.0: Morocco's words carry a hand correction to the dahir's
+text, so a re-fetch with `--force` would undo it, as it would Egypt's and Puerto
+Rico's; Morocco's MIDI stays out of the repository, its PD-self tag on Commons
+not trusted. Still open from 0.61.0: Colour's fifteen and Week's 23 Portuguese
+names, and `language.pt` in eight and ten dictionaries, were machine-drafted and
+not heard by anyone who speaks Portuguese, and want a reader like the rest.
+Still open from 0.60.0: Kazakhstan rests on Kazakh law, which fails where the
+term is life plus seventy: Qaldayaqov's music is protected there until the end
+of 2062, Najimedenov's words until 2053, and Nazarbayev, who revised them, is
+living; its anthem law forbids building other works on the anthem, which 🎼,
+being the tune itself, is not read as doing. The new rule opens what was left on
+terms alone — Bosnia and Herzegovina, and China's and Pakistan's words, Morocco
+having come in on it in 0.62.0 — but not the countries left out on anthem laws,
+nor Greenland, which has no free recording. Qatar has no 🎼 until a legible sheet
+turns up; BitMidi's two files are the anthem of 1954 to 1996. Still open from
+0.57.0: a courtyard round on Week's timeline, which local dev cannot reach — a
+room of two new Weeks (23 names), and one with a Week from 0.56.0 in it (the
+days alone, the months and seasons dimmed). Still open from 0.58.0: San Marino
+plays the anthem as it stands, and its recording and 🎼 follow the official
+version when the bill before its Council is passed, which nothing flags, so it
+is checked by hand; Tonga's and San Marino's 🎺 are renderings, not performances;
+Myanmar's words rest on its 2019 copyright act leaving the constitution
+unprotected, U Sein Mya Maung's death year being unknown; and Guatemala's ban on
+singing a shortened version is not read as a block, the app singing nothing. The
+Install Command pending stands: none of the eleven Vercel projects sets one, so
+each runs Vercel's default install, where the root README says to override it
+with `npm ci --include-workspace-root --workspace=<app>`. Carried by choice:
+Face's home tile stays beta-gated, a one-word change in `apps/home/src/apps.ts`.
+Outside this repository: Fly.io's data processing agreement is pre-signed by Fly
+and active only once the customer signs it (fly.io/documents). Still open: the
+strings want a native reader, Arabic first — the feedback sheet's 21
+`feedback.*` and the sign-in sheet's 40 `baab.*` and `tab.profile`,
+machine-drafted in eight languages, 68 dictionaries with Week's Hebrew, and
+Week's Spanish dictionary besides — Verb's Spanish words, the notice's Arabic,
+German and Swedish, which bind as much as its English, and Colour's Spanish and
+Turkish names with their `language.es` and `language.tr`. English 0–12 in Number
+are still the recordings of an archive.org upload that states no licence, where
+thirteen and up are Ava's; German's 84 words past twenty were heard but not read
+by a German speaker. Six apps have no round length — color, week, face, number,
+verb and dino — so a round is the whole board: ten cards in Dino, 105 in
+Number's English, German and Swedish, and 23 in Week. ARCHITECTURE.md §12 wants
+one drawing for both machines, and §12's solo states are still unnamed in
+`useGame`; the item lists still lock for the whole of a room. Sign-in mail goes
+through Resend, a US company sending through Amazon Web Services; moving it to a
+European provider is in baab's TODO. Vercel takes its Node version from
+`engines`, whose range moves to a newer major the day Vercel adds one, where
+CI's `node-version: 24` moves only by hand. baab's `/v1/verify` still answers
+`{status:"ok"}` where the profile would save a round trip, and a session lasts
+180 days from sign-in whatever its use. Anthem: Australia's 🎤 is open, Peter
+Dawson's 1927 being too long and opening on an orchestral introduction; China
+and Pakistan carry no words, which the new rule now allows; Pakistan, Finland,
+Brazil and Estonia have no 🎤 or 👥 for want of a sung recording newer than a 78;
+Romania's words differ from the law's in a little punctuation; Bangladesh's 🎼
+rests on a share-alike engraving; Puerto Rico's 🎺 is the 1860s danza by choice
+and its 🎼 rests on one 548 px sheet; Azerbaijan's words are carried as Ahmad
+Javad's, as its laws have them; Andorra's Greek and the United States' Swedish
+names differ from Map's; the Dominican Republic waits on a call about Law
+210-19; and the Philippines, Iceland, Lithuania and Costa Rica are left out on
+their anthem laws. The Ghibli prompts were not recorded. Window Seat's spacing
+and placements are to be shown side by side with the system font before any is
+chosen.
 
 ## [0.64.0] 2026-12-18
 
