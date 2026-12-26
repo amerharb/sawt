@@ -172,6 +172,27 @@ SOURCES = {
 		       'is life plus seventy, Mikhalkov\'s words are protected until the end '
 		       'of 2079, and they are carried there by choice, as since 0.60.0'),
 	},
+	'uz': {
+		'lang': 'uz',
+		'wiki': 'en',
+		# the English article's first <poem> is the Latin-script text: the first
+		# verse, the chorus under a "Naqarot:" label, then the second verse with
+		# only the label after it. The chorus is sung after each verse, which
+		# `take` writes out
+		'site': 'wikipedia',
+		'page': 'State Anthem of Uzbekistan',
+		'poem': 0,
+		'take': [[1, 4], [6, 9], [10, 13], [6, 9]],
+		'stanzas': 4,
+		'expect_lines': 4,
+		'pd': ('NOT an author-death-year claim. Abdulla Oripov wrote the words and '
+		       'died in 2016; Mutal Burhonov, the composer, died in 2002. The ground '
+		       'is Uzbek law: the anthem is a state symbol (law 768-XII of 1992, '
+		       'article 2), and article 8 of the copyright law leaves official '
+		       'state symbols outside copyright. Where the term is life plus '
+		       'seventy, Oripov\'s words are protected until the end of 2086, and '
+		       'they are carried there by choice, as since 0.60.0'),
+	},
 	'ua': {
 		'lang': 'uk',
 		'wiki': 'en',
