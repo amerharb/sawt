@@ -289,6 +289,26 @@ Open questions carried in:
     there
 
 In this version so far:
+  · **Anthem adds Uzbekistan** — O'zbekiston Respublikasining Davlat Madhiyasi,
+    carried on Uzbek law as Kazakhstan's and Russia's are on theirs: law 768-XII
+    of 1992 makes the anthem a state symbol and the copyright law leaves state
+    symbols outside copyright. Mutal Burhonov's music (died 2002) and Abdulla
+    Oripov's words (died 2016) are in term where the term is life plus seventy,
+    until 2072 and 2086, and carried there by choice. The law lists occasions
+    without making them the only ones, wants the anthem played exactly as
+    approved, lets an instrumental play the verse and chorus once, and limits no
+    use in other works, so it was read as Russia's was, and accepted. 🎺 is the
+    Navy Band's of 2003, F major at about 86, its opening fanfare then the verse
+    and chorus twice, 145 s — the whole recording, kept over a 75 s one-pass cut
+    by choice; 🥁 is the fanfare and its fading echo, ending at 4.22 s in the
+    file, 4.30 s in the band's, just before the pickup at 4.35 s, picked by ear
+    from seven cuts. 🎼 is Jeromi Mikhael's engraving on Commons, PD-UZ-exempt,
+    read by eye past its watermark and transposed from G to the band's F, one
+    pass at 86, the band's pace, chosen from 80, 86 and 92; no intro. The words
+    are the two verses in Latin script with the chorus after each, from the
+    English Wikipedia. No 🎤 or 👥: gov.uz's recordings on Commons carry only the
+    state-symbol exemption, which covers the anthem, not its performers, as
+    Bulgaria's and Kazakhstan's choirs did
 -->
 
 ## [0.65.0] 2026-12-20
